@@ -45,14 +45,14 @@ export function landing() {
   </div>
 </section>
 
-<section class="band stats-band" aria-label="${esc(t('inSample'))}">
-  <div class="wrapw stats">
+<section class="stats-band" aria-label="${esc(t('inSample'))}">
+  <div class="wrapw"><div class="stats">
     <div class="stat"><b>${SITES.length}</b><span>${esc(t('statSites'))}</span></div>
     <div class="stat"><b>${srcs}</b><span>${esc(t('statSources'))}</span></div>
     <div class="stat"><b>${open}</b><span>${esc(t('statOpen'))}</span></div>
     <div class="stat"><b>${live}</b><span>${esc(t('statLive'))}</span></div>
   </div>
-  <p class="wrapw sub tiny">${esc(t('inSample'))}</p>
+  <p class="sub tiny">${esc(t('inSample'))}</p></div>
 </section>
 
 <section class="band" aria-labelledby="how-h">
@@ -102,10 +102,9 @@ export function landing() {
 </section>
 
 <section class="band alt" aria-labelledby="faq-h">
-  <div class="wrapw narrow-w">
-    <h2 id="faq-h" class="sec-h">${esc(t('faqH'))}</h2>
+  <div class="wrapw faq-split">
+    <div><h2 id="faq-h" class="sec-h">${esc(t('faqH'))}</h2><p class="lead">${kn() ? 'ಮಾದರಿ, ದತ್ತಾಂಶ ಮತ್ತು ಗೌಪ್ಯತೆ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು.' : 'Common questions about the prototype, the data and privacy.'}</p><a class="link-plain" href="#/help">${esc(t('moreQs'))} →</a></div>
     ${faqList(FAQ.slice(0, 5))}
-    <a href="#/help">${esc(t('moreQs'))} →</a>
   </div>
 </section>
 

@@ -499,3 +499,28 @@ main:focus { outline: none; }
   .wrapw { padding: 0 16px; } .page { padding: 20px 16px 48px; }
 }
 .hero-in > * { min-width: 0; }
+
+/* desktop polish */
+@media (min-width: 1001px) {
+  .hero-in { grid-template-areas: ". media" "top media" "rest media" ". media"; grid-template-rows: 1fr auto auto 1fr; min-height: min(640px, calc(100vh - 98px)); padding-top: 40px; padding-bottom: 72px; }
+  .hero-top { align-self: start; }
+}
+.stats-band { padding: 0; position: relative; z-index: 2; margin-top: -40px; }
+.stats-band .stats { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(22,35,42,.08); overflow: hidden; }
+.stats-band .stat { border: 0; border-radius: 0; padding: 20px 24px; border-left: 1px solid var(--line2); }
+.stats-band .stat:first-child { border-left: 0; }
+.stats-band .stat b { font-size: 34px; color: var(--lat); line-height: 1.1; }
+.stats-band > .wrapw > p { margin: 8px 2px 0; }
+.band { padding: 72px 0; }
+.sec-h { margin-bottom: 8px; } .sec-h + .lead { margin-top: 0; }
+.how, .feat, .who { margin-top: 28px; }
+.feat-card .photo-ph.sm { aspect-ratio: 16 / 9; min-height: 0; }
+.faq-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+.faq-split .faq { margin: 0; }
+.faq-split .link-plain { display: inline-block; margin-top: 4px; padding-left: 0; }
+.gate-strip { margin-top: 28px; }
+@media (max-width: 1000px) { .stats-band { margin-top: 0; padding-top: 20px; } .faq-split { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 640px) {
+  .stats-band .stats { grid-template-columns: 1fr 1fr; } .stats-band .stat:nth-child(3) { border-left: 0; } .stats-band .stat:nth-child(n+3) { border-top: 1px solid var(--line2); }
+  .stats-band .stat { padding: 14px 16px; } .stats-band .stat b { font-size: 28px; } .band { padding: 48px 0; }
+}
