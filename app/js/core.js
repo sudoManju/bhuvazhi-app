@@ -1,0 +1,216 @@
+import { STR } from './i18n.js';
+import { SEED_CASES, SITES, GATES, VERIFY_QUEUE } from './data.js';
+
+// ---------- store (localStorage) ----------
+const KEY = 'bhuvazhi-prototype-v1';
+const fresh = () => ({
+  lang: 'en', signedIn: false, onboarded: false, followed: ['CASE-KA-BLR-0142'],
+  cases: JSON.parse(JSON.stringify(SEED_CASES)), nextNo: 158,
+  queue: [
+    { id: 'q1', kind: 'Check', title: 'Hero stone, Hulimavu', meta: 'Today 10:42 · Neglected · 2 photos · 5.1 MB', status: 'saved' },
+    { id: 'q2', kind: 'Condition', title: 'Kalyani, Bommanahalli', meta: 'Today 09:15 · Encroachment threat · 2 photos', status: 'saved', urgent: true },
+    { id: 'q3', kind: 'Lead', title: 'Unlisted carved stone', meta: 'Yesterday 17:30 · 1 photo · note', status: 'saved' },
+  ],
+  verify: JSON.parse(JSON.stringify(VERIFY_QUEUE)), mergeIdx: 0, mergeDone: 0,
+  prefs: { whatsapp: true, showName: false, mobileData: false },
+});
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = fresh(); }
+(S.extraSites || []).forEach((x) => { if (!SITES.find((y) => y.id === x.id)) SITES.push(x); });
+export const store = {
+  get s() { return S; },
+  save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} },
+  reset() { S = fresh(); this.save(); location.hash = '#/tour'; location.reload(); },
+};
+
+export const getCase = (id) => S.cases.find((c) => c.id.toUpperCase() === String(id || '').toUpperCase());
+export const getSite = (id) => SITES.find((x) => x.id === id);
+
+// ---------- i18n ----------
+export const lang = () => S.lang;
+export const t = (k) => (STR[S.lang] && STR[S.lang][k]) || STR.en[k] || k;
+export const nm = (o) => (S.lang === 'kn' && o.kn ? o.kn : o.en || o.title);
+export const gateName = (n) => t('g' + n);
+
+// ---------- helpers ----------
+export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const go = (hash) => { if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; };
+export const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+export const todayFull = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+export const nowTime = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+let toastTimer;
+export function toast(msg, undo) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button" class="toast-undo">Undo</button>' : ''}`;
+  el.hidden = false;
+  if (undo) el.querySelector('.toast-undo').onclick = () => { undo(); el.hidden = true; };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 9000 : 4500);
+}
+
+// Emblem: five pieces lock in as gates 1-5 pass; gate 6 adds the glow.
+export function emblem(done = 0, live = false, size = 40, label = true) {
+  done = Math.max(0, Math.min(5, done)); live = live && done === 5;
+  const f = [], s = [], d = [];
+  for (let i = 1; i <= 5; i++) {
+    if (i <= done) { f[i] = '#A3431C'; s[i] = '#A3431C'; d[i] = 'none'; }
+    else if (i === done + 1) { f[i] = '#F6DCCD'; s[i] = '#A3431C'; d[i] = '4 3'; }
+    else { f[i] = '#FFFFFF'; s[i] = '#B9B2A5'; d[i] = '4 3'; }
+  }
+  const aria = live ? 'Emblem complete: all five pieces in place, site is live' : `${done} of 5 emblem pieces in place`;
+  return `<svg class="emblem${live ? ' emblem-live' : ''}" width="${size}" height="${Math.round(size * 140 / 120)}" viewBox="0 0 120 140" ${label ? `role="img" aria-label="${aria}"` : 'aria-hidden="true"'}>
+<circle cx="60" cy="74" r="62" fill="${live ? '#F8DCCB' : 'none'}"/>
+<path d="M40 42 V30 A20 20 0 0 1 80 30 V42 Z" fill="${f[5]}" stroke="${s[5]}" stroke-width="2.5" stroke-dasharray="${d[5]}" stroke-linejoin="round"/>
+<rect x="40" y="46" width="40" height="30" rx="2" fill="${f[4]}" stroke="${s[4]}" stroke-width="2.5" stroke-dasharray="${d[4]}"/>
+<path d="M31 80 H89 a7 7 0 0 1 4 1.3 L114 86 V93 H31 a7 7 0 0 1 0 -13 Z" fill="${f[3]}" stroke="${s[3]}" stroke-width="2.5" stroke-dasharray="${d[3]}" stroke-linejoin="round"/>
+<rect x="16" y="98" width="88" height="16" rx="8" fill="${f[2]}" stroke="${s[2]}" stroke-width="2.5" stroke-dasharray="${d[2]}"/>
+<rect x="8" y="118" width="104" height="16" rx="3" fill="${f[1]}" stroke="${s[1]}" stroke-width="2.5" stroke-dasharray="${d[1]}"/>
+</svg>`;
+}
+export const caseDone = (c) => (c.status === 'live' ? 5 : Math.min(5, (c.gate || 1) - 1));
+export const caseEmblem = (c, size = 40) => emblem(caseDone(c), c.status === 'live', size);
+
+export const logo = (dark = false) => `<span class="logo${dark ? ' logo-dark' : ''}">${emblem(5, false, 22, false)}<span class="logo-word">BhuVazhi</span><span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>`;
+
+export const pinGlyph = (prot, extra = '') => `<span class="pin-glyph pin-${prot} ${extra}" aria-hidden="true"></span>`;
+
+export const icon = (name, size = 20) => {
+  const p = {
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    cases: '<path d="M4 7h16v12H4zM9 7V5h6v2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12l5 5 9-10"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/>',
+    wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>',
+    wifiOff: '<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M2 9a15 15 0 0 1 4.5-2.8M14 10.3A10 10 0 0 1 19 13M17.5 6.2A15 15 0 0 1 22 9"/>',
+    upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', doc: '<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>',
+    pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    download: '<path d="M12 4v12m-5-5 5 5 5-5M4 20h16"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    alert: '<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/>',
+  }[name] || '';
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+};
+
+export const tierChip = (tier) => `<span class="chip tier-${tier}">${esc(t('t' + tier))}</span>`;
+export const protChip = (site) => `<span class="chip prot-${site.prot}">${pinGlyph(site.prot)}${esc(t(site.prot))}${site.protectedSince ? ' · ' + esc(site.protectedSince) : ''}</span>`;
+
+// ---------- geo ----------
+export function haversine(a, b) {
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+export function circlePoly(center, radiusM, steps = 64) {
+  const coords = [];
+  const [lng, lat] = center;
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * 2 * Math.PI;
+    const dx = (radiusM * Math.cos(a)) / (111320 * Math.cos((lat * Math.PI) / 180));
+    const dy = (radiusM * Math.sin(a)) / 110540;
+    coords.push([lng + dx, lat + dy]);
+  }
+  return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [coords] } };
+}
+// distance from point p to polyline line (metres, approx planar near Bengaluru)
+export function pointLineDist(p, line) {
+  const k = [111320 * Math.cos((p[1] * Math.PI) / 180), 110540];
+  const P = [p[0] * k[0], p[1] * k[1]];
+  let best = Infinity;
+  for (let i = 0; i < line.length - 1; i++) {
+    const A = [line[i][0] * k[0], line[i][1] * k[1]], B = [line[i + 1][0] * k[0], line[i + 1][1] * k[1]];
+    const ab = [B[0] - A[0], B[1] - A[1]], ap = [P[0] - A[0], P[1] - A[1]];
+    const tt = Math.max(0, Math.min(1, (ap[0] * ab[0] + ap[1] * ab[1]) / (ab[0] ** 2 + ab[1] ** 2 || 1)));
+    const q = [A[0] + ab[0] * tt, A[1] + ab[1] * tt];
+    best = Math.min(best, Math.hypot(P[0] - q[0], P[1] - q[1]));
+  }
+  return best;
+}
+
+// ---------- maps ----------
+export const OSM_STYLE = {
+  version: 8,
+  sources: {
+    osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' },
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#EFEBE3' } },
+    { id: 'osm', type: 'raster', source: 'osm', paint: { 'raster-saturation': -0.55, 'raster-contrast': -0.05, 'raster-brightness-min': 0.08 } },
+  ],
+};
+
+export function makeMap(container, opts = {}) {
+  if (!window.maplibregl) {
+    container.innerHTML = '<div class="map-fallback">The map could not load. The rest of the prototype still works.</div>';
+    return null;
+  }
+  try {
+    const map = new maplibregl.Map({
+      container, style: OSM_STYLE, center: opts.center || [77.61, 12.92], zoom: opts.zoom ?? 11.2,
+      attributionControl: { compact: true }, cooperativeGestures: !!opts.cooperative, maxZoom: 18,
+    });
+    const rm = map.remove.bind(map);
+    map.remove = () => { map._bvGone = true; rm(); };
+    if (opts.nav !== false) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    return map;
+  } catch (e) {
+    container.innerHTML = '<div class="map-fallback">This browser could not start the map (WebGL is off). The rest of the prototype still works.</div>';
+    return null;
+  }
+}
+
+export function onLoad(map, fn) {
+  if (!map || map._bvGone) return;
+  const run = () => { if (!map._bvGone) try { fn(); } catch (e) { console.warn(e); } };
+  if (map.isStyleLoaded()) run(); else map.once('load', run);
+}
+
+// Adds masked 1 km areas for masked sites, and returns markers for the rest.
+export function addSitePins(map, sites, onPick) {
+  if (!map) return [];
+  const markers = [];
+  const masked = sites.filter((x) => x.masked);
+  onLoad(map, () => {
+    const fc = { type: 'FeatureCollection', features: masked.map((x) => ({ ...circlePoly(x.ll, 1000), properties: { id: x.id } })) };
+    if (map.getSource('masked')) map.getSource('masked').setData(fc);
+    else {
+      map.addSource('masked', { type: 'geojson', data: fc });
+      map.addLayer({ id: 'masked-fill', type: 'fill', source: 'masked', paint: { 'fill-color': '#A3431C', 'fill-opacity': 0.12 } });
+      map.addLayer({ id: 'masked-line', type: 'line', source: 'masked', paint: { 'line-color': '#A3431C', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
+      map.on('click', 'masked-fill', (e) => onPick && onPick(e.features[0].properties.id));
+      map.on('mouseenter', 'masked-fill', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'masked-fill', () => (map.getCanvas().style.cursor = ''));
+    }
+  });
+  sites.filter((x) => !x.masked).forEach((x) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = `map-pin pin-${x.prot} tier${x.tier}${x.approx ? ' approx' : ''}`;
+    el.setAttribute('aria-label', nm(x));
+    el.dataset.id = x.id;
+    el.innerHTML = `<span class="pin-glyph pin-${x.prot}"></span>`;
+    el.addEventListener('click', (e) => { e.stopPropagation(); onPick && onPick(x.id); });
+    markers.push(new maplibregl.Marker({ element: el }).setLngLat(x.ll).addTo(map));
+  });
+  return markers;
+}
+
+export function maskOverlay(map, center, radius = 1000, id = 'area') {
+  onLoad(map, () => {
+    map.addSource(id, { type: 'geojson', data: circlePoly(center, radius) });
+    map.addLayer({ id: id + '-f', type: 'fill', source: id, paint: { 'fill-color': '#A3431C', 'fill-opacity': 0.14 } });
+    map.addLayer({ id: id + '-l', type: 'line', source: id, paint: { 'line-color': '#A3431C', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
+  });
+}
+
+export const visibleSites = () => SITES;
+export { SITES, GATES };
