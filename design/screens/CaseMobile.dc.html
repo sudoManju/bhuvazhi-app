@@ -31,7 +31,7 @@ a{color:#A3431C}a:hover{color:#7A2F12}
 <div style="height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #fff; border-bottom: 1px solid #E2DDD2; flex-shrink: 0"><a href="Cases.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="flex: 1; min-width: 0; font: 700 17px 'Space Grotesk', 'Noto Sans Kannada', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">CASE-KA-BLR-0142</div><button aria-label="Share progress card" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"></path></svg></button></div>
 <div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0px; overflow-y: auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <div style="background: #16232A; color: #fff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
-<div style="background: #F6F4EF; border-radius: 16px; padding: 12px 18px"><dc-import name="Emblem" done="{{ done }}" live="{{ live }}" size="{{ 120 }}" hint-size="120px,140px"></dc-import></div>
+<div style="background: #F6F4EF; border-radius: 16px; padding: 12px 18px"><dc-import name="Progress" done="{{ done }}" live="{{ live }}" size="{{ 120 }}" hint-size="120px,140px"></dc-import></div>
 <div style="font: 700 19px/1.3 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</div>
 <div style="font-size: 14px; color: #E4E9EB">{{ headline }}</div>
 <div style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #C9D2D6"><span>Prototype: gate</span>
@@ -94,7 +94,7 @@ const done = g === 6 ? 5 : g - 1;
 const unlocked = g >= 5;
 return {
 done: done, live: g === 6,
-headline: g === 6 ? 'All five pieces in place. The site is live.' : done + ' of 5 pieces in place · gate ' + g + ' of 6',
+headline: g === 6 ? 'All six gates passed. The site is live.' : done + ' of 6 gates passed · now at gate ' + g,
 nowTitle: NOW[g - 1][0], nowText: NOW[g - 1][1],
 jump: [1,2,3,4,5,6].map((n) => ({ n: n, label: 'Show gate ' + n, on: n === g, go: () => this.setState({ gate: n }), style: 'width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font: 700 12px Inter, sans-serif; ' + (n === g ? 'background: #E9875B; color: #16232A; border: 0' : 'background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35)') })),
 gates: G.map((x, i) => { const n = i + 1; const d = n < g || g === 6; const c = n === g && g !== 6;

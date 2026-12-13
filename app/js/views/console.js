@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, emblem, caseEmblem, caseDone, icon, pinGlyph, makeMap, addSitePins, onLoad, maskOverlay, circlePoly, haversine, pointLineDist, getCase, getSite, today, todayFull, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, makeMap, addSitePins, onLoad, maskOverlay, circlePoly, haversine, pointLineDist, getCase, getSite, today, todayFull, SITES, GATES } from '../core.js';
 import { MERGE_QUEUE } from '../data.js';
 
 export function guard(fn) {
@@ -12,7 +12,7 @@ function shell(active, body, opts = {}) {
   const nav = [['board', '#/console', 'Case board', open], ['checks', '#/console/checks', 'Citizen checks', s.verify.length], ['merge', '#/console/merge', 'Merge review', Math.max(0, MERGE_QUEUE.length - s.mergeDone)], ['planner', '#/console/planner', 'Planner view', '']];
   return `<div class="console">
   <aside class="side">
-    <a href="#/" class="brand">${emblem(5, false, 22, false)}<span class="logo-word">BhuVazhi</span></a>
+    <a href="#/" class="brand"><span class="logo-word">BhuVazhi</span></a>
     <div class="side-sub">Case console · Bengaluru Urban</div>
     <nav class="nav" aria-label="Console">${nav.map(([k, h, l, n]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span>${l}</span>${n !== '' ? `<span class="badge">${n}</span>` : ''}</a>`).join('')}</nav>
     <div class="side-foot"><div class="sub-inv">Signed in as <strong>[Your name]</strong><br>State coordinator · sample</div>
@@ -51,14 +51,14 @@ export function board() {
     const cs = shown.filter((c) => (c.status === 'live' ? 6 : c.gate) === g.n);
     return `<section class="lane"><header><div><strong>${g.n} · ${esc(g.en)}</strong><div class="kn-sub tiny" lang="kn">${esc(g.kn)}</div></div><span class="badge dark">${cs.length}</span></header>
       ${cs.map((c) => `<a class="kcard ${c.overdue ? 'overdue' : ''}" href="#/console/case/${c.id}">
-        <div class="row between"><span class="mono tiny">${esc(c.id)}</span>${caseEmblem(c, 24)}</div>
+        <div class="row between"><span class="mono tiny">${esc(c.id)}</span>${caseProgress(c, 24)}</div>
         <strong>${esc(c.title)}</strong>
         <div class="row gap6 wrap">${c.clock ? `<span class="chip">${esc(c.clock)}</span>` : ''}${c.urgent && c.gate === 1 && c.status === 'open' ? '<span class="chip chip-red">Urgent</span>' : ''}${c.overdue ? '<span class="chip chip-red">Overdue</span>' : ''}${c.track && c.gate >= 4 ? `<span class="chip">Track ${c.track}</span>` : ''}${c.paused ? '<span class="chip chip-amber">Paused</span>' : ''}${c.fromWeb ? '<span class="chip chip-green">Your report</span>' : ''}</div>
         <div class="sub tiny">Waiting on ${esc(c.waiting || '—')}</div></a>`).join('') || '<p class="sub tiny pad">No cases.</p>'}
     </section>`;
   }).join('')}</div>
   <section class="pane soft"><strong>Closed · ${closed.length}</strong><ul class="sub">${closed.map((c) => `<li><span class="mono">${esc(c.id)}</span> ${esc(c.title)}: ${esc(c.closedReason)}</li>`).join('')}</ul></section>
-  <p class="sub tiny">Each card's emblem shows how many of the five pieces are in place. Pieces lock when a gate is passed; the whole emblem lights up when the site goes live.</p>
+  <p class="sub tiny">Each card's ring shows how many of the six gates are passed. A full ring with a tick means the site is live.</p>
 </div>`;
   return {
     shell: 'console', title: 'Case board', html: shell('board', body),
@@ -84,9 +84,9 @@ const OPTS = {
   4: [['Final notification issued', 'Record the Gazette reference. The case moves to custody.', 'Notification recorded. The custodian has been sent a secure link to accept custody.'],
       ['Department asked for more information', "Returns the case to scholar review with the department's question.", "Sent back to scholar review with the department's question attached."],
       ['Department declined', 'Closes the track. You can switch tracks or file an RTI for the reasons.', 'Track closed. Switch tracks or file an RTI to ask for the reasons.']],
-  5: [['Custody confirmed', 'Both custodians have accepted, or the statutory custodian alone is enough. Prepares the public page.', 'Custody confirmed. The fifth piece of the emblem is in place. Prepare the public page.'],
+  5: [['Custody confirmed', 'Both custodians have accepted, or the statutory custodian alone is enough. Prepares the public page.', 'Custody confirmed. Five of six gates passed. Prepare the public page.'],
       ['Custodian declined', 'Choose another caretaker. The case stays at this gate.', 'Recorded. Pick another local caretaker and send them a link.']],
-  6: [['Publish and close the case', 'The site appears on the map and in every feed ticked above. The contributor gets the full emblem.', 'Live. The emblem is complete and the contributor and followers have been told.'],
+  6: [['Publish and close the case', 'The site appears on the map and in every feed ticked above. The contributor sees the case completed.', 'Live. All six gates are passed and the contributor and followers have been told.'],
       ['Schedule for when the signboard is installed', 'Publishes automatically once the custodian posts a photo of the sign.', 'Scheduled. It goes live when the custodian posts the signboard photo.']],
 };
 const TRACKS = [
@@ -181,7 +181,7 @@ function gateSpecific(c, n, isCur) {
   }
   if (n === 6) {
     return `<section class="pane"><h2 class="h2">Public page preview</h2><div class="preview"><div class="photo-ph sm">${icon('camera', 22)}</div><div><strong>${esc(c.title)}</strong>${c.kn ? `<div class="kn-sub" lang="kn">${esc(c.kn)}</div>` : ''}
-      <div class="chips"><span class="chip prot-st">${pinGlyph('st')}State protected</span><span class="chip tier-3">Scholar verified</span><span class="chip">Found by a citizen</span></div><p class="sub">[Verified summary: what the stone shows, what the inscription records, and how it was found and protected.]</p></div>${emblem(5, true, 56)}</div></section>
+      <div class="chips"><span class="chip prot-st">${pinGlyph('st')}State protected</span><span class="chip tier-3">Scholar verified</span><span class="chip">Found by a citizen</span></div><p class="sub">[Verified summary: what the stone shows, what the inscription records, and how it was found and protected.]</p></div>${progress(5, true, 56)}</div></section>
     <section class="pane"><h2 class="h2">Where it is published</h2><div class="opts">${FEEDS.map(([ti, d], i) => `<button type="button" class="opt check ${G.feeds[i] ? 'on' : ''}" data-act="feed" data-i="${i}" role="checkbox" aria-checked="${G.feeds[i]}" ${ro}><span class="box">${G.feeds[i] ? '✓' : ''}</span><span><strong>${esc(ti)}</strong><span class="sub block">${esc(d)}</span></span></button>`).join('')}</div></section>
     <div class="stats"><div class="stat"><b>${Math.max(0, Math.round((Date.now() - Date.parse(c.opened)) / 864e5)) || 0}</b><span>days from lead to live</span></div><div class="stat"><b>4</b><span>Officers acted by link</span></div><div class="stat"><b>${c.refs.ipgrs ? 1 : 0}</b><span>Grievances filed</span></div><div class="stat"><b>2</b><span>Scholar sign-offs</span></div></div>`;
   }
@@ -249,7 +249,7 @@ export function gate(id, q = {}) {
   const body = `<div class="page wide">
   <nav class="crumb"><a href="#/console">Case board</a> › <span class="mono">${esc(c.id)}</span></nav>
   <div class="case-head">
-    <div>${caseEmblem(c, 64)}</div>
+    <div>${caseProgress(c, 64)}</div>
     <div class="grow"><div class="eyebrow mono">${esc(c.id)} · Gate ${n} of 6 · ${GATES[n - 1].code}</div>
       <h1 class="h1">${esc(c.title)}</h1>
       <p class="sub">${esc(c.district)} · ${esc(c.taluk || '')} taluk · ${c.fromWeb ? 'From the public web form' : 'From a citizen lead'} · Opened ${esc(c.opened)}</p>
@@ -322,7 +322,7 @@ export function dossier(id) {
     <div class="row gap8"><button type="button" class="btn btn-p" data-act="print">${icon('download', 18)} Download PDF</button></div></div>
   <p class="sub tiny no-print">Uses your browser's "Save as PDF". Sample content only.</p>
   <article class="a4">
-    <header class="a4-head"><div>${emblem(5, false, 28, false)} <strong>BhuVazhi</strong><div class="tiny">Civic heritage case dossier · <span lang="kn">ಪರಂಪರೆ ಪ್ರಕರಣ ದಾಖಲೆ</span></div></div>
+    <header class="a4-head"><div><strong>BhuVazhi</strong><div class="tiny">Civic heritage case dossier · <span lang="kn">ಪರಂಪರೆ ಪ್ರಕರಣ ದಾಖಲೆ</span></div></div>
       <div class="right"><strong class="mono">${esc(c.id)}</strong><div class="tiny">Dossier v3 · ${esc(todayFull())}</div><div class="tiny mono">SHA-256 [hash]</div></div></header>
     <p class="restricted">RESTRICTED: contains the exact location of an unprotected heritage object. Not for public release. PROTOTYPE · SAMPLE DATA.</p>
     <h1>${c.track === 'B' ? 'Referral of temple property' : 'Proposal to declare'} ${esc(c.title.toLowerCase())} ${c.track === 'B' ? 'to the Muzrai Department' : 'a protected monument'}</h1>

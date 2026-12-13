@@ -36,7 +36,7 @@ Try the full loop: report a site, sign in as staff, and move your new case throu
 | Path | What it is |
 |---|---|
 | [`app/`](app/) | The clickable prototype: a static web app (no build step, no backend). See [app/README.md](app/README.md). |
-| [`design/`](design/) | The UX design: 30 boards covering mobile screens, web screens, officer links, the progress emblem and the case dossier. See [design/README.md](design/README.md). |
+| [`design/`](design/) | The UX design: 30 boards covering mobile screens, web screens, officer links, the case progress ring and the case dossier. See [design/README.md](design/README.md). |
 | [`docs/product-overview.md`](docs/product-overview.md) | The idea, users, principles and guardrails |
 | [`docs/screens-and-flows.md`](docs/screens-and-flows.md) | Every screen and the five end-to-end journeys |
 | [`docs/case-workflow.md`](docs/case-workflow.md) | The six-gate case workflow, case states and numbering |
@@ -65,7 +65,7 @@ Try the full loop: report a site, sign in as staff, and move your new case throu
 
 - **Design, documentation and images:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them, including commercially, **as long as you credit "BhuVazhi by Manju (github.com/sudoManju)"**, link to the licence and say what you changed.
 - **Source code** (the prototype in `app/`, and future code): [Apache License 2.0](LICENSES/Apache-2.0.txt). Bundled third-party code keeps its own licence (MapLibre GL JS, BSD-3-Clause, in `app/vendor/`).
-- **The name "BhuVazhi" and the Lingam progress emblem** are not licensed as trademarks. You may not use them to suggest that your project is BhuVazhi or is endorsed by it.
+- **The name "BhuVazhi"** is not licensed as a trademark. You may not use it to suggest that your project is BhuVazhi or is endorsed by it.
 - **Third-party material** (map data, records, photos, fonts) keeps its own licence. See [NOTICE](NOTICE) and [docs/data-sources-and-attribution.md](docs/data-sources-and-attribution.md).
 
 Copyright © 2026 Manju ([@sudoManju](https://github.com/sudoManju)) and BhuVazhi contributors.

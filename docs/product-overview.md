@@ -11,7 +11,7 @@ Karnataka has thousands of hero stones (*viragal*), inscriptions, stepped tanks 
 BhuVazhi is two things on one record:
 
 - **An aggregation layer.** It merges existing records into one "golden record" per site, with every source shown side by side and linked. Records within 150 m with closely matching names are merged automatically; uncertain pairs go to a scholar. BhuVazhi never edits a source; it points to it.
-- **A civic case engine.** A citizen's report about a site at risk becomes a numbered case that passes through six gates, from triage to discovery live, with each responsible office acting through a secure single-case link. The progress emblem shows how far a case has come. See [case-workflow.md](case-workflow.md).
+- **A civic case engine.** A citizen's report about a site at risk becomes a numbered case that passes through six gates, from triage to discovery live, with each responsible office acting through a secure single-case link. The case progress ring shows how far a case has come. See [case-workflow.md](case-workflow.md).
 
 The only new data citizens add is **condition** (intact, neglected, encroachment threat, renovation risk, missing), plus **leads** for unlisted stones, which go to scholars and never reach the public map directly.
 

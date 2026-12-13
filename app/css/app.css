@@ -196,7 +196,8 @@ select { width: auto; }
 .case-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
 .case-row { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
 .case-row:hover { border-color: var(--lat); color: var(--ink); }
-.emblem-live { filter: drop-shadow(0 0 10px rgba(163, 67, 28, .35)); }
+.progress-ring { flex-shrink: 0; }
+.hero-icon { width: 96px; height: 96px; border-radius: 28px; background: var(--lat-l); color: var(--lat); display: flex; align-items: center; justify-content: center; }
 
 /* sign-in, tour */
 .signin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 980px; }

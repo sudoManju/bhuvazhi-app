@@ -8,7 +8,7 @@ The design has 30 boards. Source files are in [`design/screens/`](../design/scre
 
 1. **Citizen explores:** choose a language, browse with or without an account, open a site, go offline.
    Consent → Discover → Nearby → Site → Sensitive
-2. **Citizen finds something and follows it:** check a site or report an unlisted stone, upload when back online, watch the emblem build, and escalate if an office stalls.
+2. **Citizen finds something and follows it:** check a site or report an unlisted stone, upload when back online, watch the case progress, and escalate if an office stalls.
    Capture → Queue → Cases → CaseMobile → Escalate → Profile
 3. **Citizen on the web:** the same map and reporting for people without the app, and anyone can follow a case by its number.
    WebHome → WebReport → WebTrack
@@ -23,7 +23,7 @@ The design has 30 boards. Source files are in [`design/screens/`](../design/scre
 |---|---|---|
 | `Flows.dc.html` | Overview | Every screen and flow (**start here**) |
 | `Main.dc.html` | Overview | Roles, information architecture, principles, guardrails |
-| `Emblem.dc.html` | Component | Lingam progress emblem |
+| `Progress.dc.html` | Component | Case progress ring |
 | `Consent.dc.html` | Mobile | Onboarding and DPDP consent |
 | `Discover.dc.html` | Mobile | Discovery map with era timeline |
 | `Nearby.dc.html` | Mobile | Nearby list and offline packs |
@@ -32,7 +32,7 @@ The design has 30 boards. Source files are in [`design/screens/`](../design/scre
 | `Capture.dc.html` | Mobile | Check a site (condition) or send a lead |
 | `Queue.dc.html` | Mobile | Offline upload queue and review outcomes |
 | `Cases.dc.html` | Mobile | My cases |
-| `CaseMobile.dc.html` | Mobile | Case detail with emblem |
+| `CaseMobile.dc.html` | Mobile | Case detail with progress |
 | `Escalate.dc.html` | Mobile | File a grievance (iPGRS, CPGRAMS, RTI) |
 | `Profile.dc.html` | Mobile | Profile and my data |
 | `WebHome.dc.html` | Web | Public map |

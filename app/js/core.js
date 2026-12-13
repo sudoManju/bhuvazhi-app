@@ -49,29 +49,35 @@ export function toast(msg, undo) {
   toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 9000 : 4500);
 }
 
-// Emblem: five pieces lock in as gates 1-5 pass; gate 6 adds the glow.
-export function emblem(done = 0, live = false, size = 40, label = true) {
-  done = Math.max(0, Math.min(5, done)); live = live && done === 5;
-  const f = [], s = [], d = [];
-  for (let i = 1; i <= 5; i++) {
-    if (i <= done) { f[i] = '#A3431C'; s[i] = '#A3431C'; d[i] = 'none'; }
-    else if (i === done + 1) { f[i] = '#F6DCCD'; s[i] = '#A3431C'; d[i] = '4 3'; }
-    else { f[i] = '#FFFFFF'; s[i] = '#B9B2A5'; d[i] = '4 3'; }
+// Case progress: a ring of six segments, one per gate. A segment fills when its gate is passed.
+function arc(cx, cy, r, a0, a1) {
+  const p = (a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+export function progressRing(filled, size = 40, label = true) {
+  filled = Math.max(0, Math.min(6, filled));
+  const gap = 0.12, seg = (2 * Math.PI) / 6;
+  let paths = '';
+  for (let i = 0; i < 6; i++) {
+    const on = i < filled, cur = i === filled;
+    const col = on ? '#A3431C' : cur ? '#E7B79E' : '#E2DDD2';
+    paths += `<path d="${arc(60, 60, 46, i * seg + gap, (i + 1) * seg - gap)}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="butt"/>`;
   }
-  const aria = live ? 'Emblem complete: all five pieces in place, site is live' : `${done} of 5 emblem pieces in place`;
-  return `<svg class="emblem${live ? ' emblem-live' : ''}" width="${size}" height="${Math.round(size * 140 / 120)}" viewBox="0 0 120 140" ${label ? `role="img" aria-label="${aria}"` : 'aria-hidden="true"'}>
-<circle cx="60" cy="74" r="62" fill="${live ? '#F8DCCB' : 'none'}"/>
-<path d="M40 42 V30 A20 20 0 0 1 80 30 V42 Z" fill="${f[5]}" stroke="${s[5]}" stroke-width="2.5" stroke-dasharray="${d[5]}" stroke-linejoin="round"/>
-<rect x="40" y="46" width="40" height="30" rx="2" fill="${f[4]}" stroke="${s[4]}" stroke-width="2.5" stroke-dasharray="${d[4]}"/>
-<path d="M31 80 H89 a7 7 0 0 1 4 1.3 L114 86 V93 H31 a7 7 0 0 1 0 -13 Z" fill="${f[3]}" stroke="${s[3]}" stroke-width="2.5" stroke-dasharray="${d[3]}" stroke-linejoin="round"/>
-<rect x="16" y="98" width="88" height="16" rx="8" fill="${f[2]}" stroke="${s[2]}" stroke-width="2.5" stroke-dasharray="${d[2]}"/>
-<rect x="8" y="118" width="104" height="16" rx="3" fill="${f[1]}" stroke="${s[1]}" stroke-width="2.5" stroke-dasharray="${d[1]}"/>
-</svg>`;
+  const mid = size < 44 ? (filled === 6 ? '<circle cx="60" cy="60" r="16" fill="#A3431C"/>' : '') : filled === 6
+    ? '<path d="M44 61l11 11 22-24" fill="none" stroke="#A3431C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+    : `<text x="60" y="70" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="30" fill="#16232A">${filled}/6</text>`;
+  const aria = filled === 6 ? 'All six gates passed, site is live' : `${filled} of 6 gates passed`;
+  return `<svg class="progress-ring" width="${size}" height="${size}" viewBox="0 0 120 120" ${label ? `role="img" aria-label="${aria}"` : 'aria-hidden="true"'}>${paths}${mid}</svg>`;
+}
+// progress(done 0-5, live) kept as the call shape used by the views: live means all six.
+export function progress(done = 0, live = false, size = 40, label = true) {
+  return progressRing(live && done >= 5 ? 6 : Math.min(5, done), size, label);
 }
 export const caseDone = (c) => (c.status === 'live' ? 5 : Math.min(5, (c.gate || 1) - 1));
-export const caseEmblem = (c, size = 40) => emblem(caseDone(c), c.status === 'live', size);
+export const caseProgress = (c, size = 40) => progress(caseDone(c), c.status === 'live', size);
 
-export const logo = (dark = false) => `<span class="logo${dark ? ' logo-dark' : ''}">${emblem(5, false, 22, false)}<span class="logo-word">BhuVazhi</span><span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>`;
+export const logo = (dark = false) => `<span class="logo${dark ? ' logo-dark' : ''}"><span class="logo-word">BhuVazhi</span><span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>`;
 
 export const pinGlyph = (prot, extra = '') => `<span class="pin-glyph pin-${prot} ${extra}" aria-hidden="true"></span>`;
 

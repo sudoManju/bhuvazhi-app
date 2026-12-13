@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case progress ring</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+
+</style>
+</helmet>
+<div style="width: {{ wpx }}; height: {{ hpx }}; position: relative; font-family: Inter, sans-serif; display: flex; align-items: center; justify-content: center">
+<svg width="{{ wpx }}" height="{{ wpx }}" viewBox="0 0 120 120" role="img" aria-label="{{ label }}">
+<path d="{{ d0 }}" fill="none" stroke="{{ c0 }}" stroke-width="14"></path>
+<path d="{{ d1 }}" fill="none" stroke="{{ c1 }}" stroke-width="14"></path>
+<path d="{{ d2 }}" fill="none" stroke="{{ c2 }}" stroke-width="14"></path>
+<path d="{{ d3 }}" fill="none" stroke="{{ c3 }}" stroke-width="14"></path>
+<path d="{{ d4 }}" fill="none" stroke="{{ c4 }}" stroke-width="14"></path>
+<path d="{{ d5 }}" fill="none" stroke="{{ c5 }}" stroke-width="14"></path>
+<text x="60" y="70" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="30" fill="#16232A" opacity="{{ textOp }}">{{ count }}</text>
+<path d="M44 61l11 11 22-24" fill="none" stroke="#A3431C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="{{ tickOp }}"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"done": {"editor": "int", "default": 3, "min": 0, "max": 5}, "live": {"editor": "boolean", "default": false}, "size": {"editor": "int", "default": 160, "min": 24, "max": 400}, "$preview": {"width": 160, "height": 187}}'>
+class Component extends DCLogic {
+renderVals() {
+// One segment per gate. done = gates 1-5 passed (0-5); live = gate 6 passed too.
+const done = Math.max(0, Math.min(5, this.props.done ?? 3));
+const filled = (this.props.live ?? false) && done === 5 ? 6 : done;
+const size = this.props.size ?? 160;
+const v = { wpx: size + 'px', hpx: Math.round(size * 140 / 120) + 'px' };
+const seg = Math.PI / 3, gap = 0.12;
+const pt = (a) => (60 + 46 * Math.sin(a)).toFixed(2) + ' ' + (60 - 46 * Math.cos(a)).toFixed(2);
+for (let i = 0; i < 6; i++) {
+  v['d' + i] = 'M' + pt(i * seg + gap) + ' A46 46 0 0 1 ' + pt((i + 1) * seg - gap);
+  v['c' + i] = i < filled ? '#A3431C' : i === filled ? '#E7B79E' : '#E2DDD2';
+}
+const small = size < 44;
+v.count = filled + '/6';
+v.textOp = small || filled === 6 ? '0' : '1';
+v.tickOp = filled === 6 ? '1' : '0';
+v.label = filled === 6 ? 'All six gates passed, site is live' : filled + ' of 6 gates passed';
+return v;
+}
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, emblem, caseEmblem, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
 import { ERAS } from '../data.js';
 
 const kn = () => store.s.lang === 'kn';
@@ -16,7 +16,7 @@ function siteCard(x) {
     ${x.masked ? `<p class="note note-warn">${icon('lock', 16)} ${esc(t('masked'))}. No exact point or directions are shown.</p>` : x.approx ? `<p class="note">${icon('pin', 16)} ${esc(t('approx'))}.</p>` : ''}
     <p class="sub">${esc(x.story)}</p>
     <p class="sub"><strong>${esc(t('condition'))}:</strong> ${esc(x.cond)} · checked ${esc(x.condWhen)}</p>
-    ${c && c.status === 'open' ? `<a class="case-strip" href="#/track/${c.id}">${caseEmblem(c, 26)}<span><strong>${esc(c.id)}</strong><br><span class="sub">${esc(t('caseOpen'))} · gate ${c.gate} of 6</span></span></a>` : ''}
+    ${c && c.status === 'open' ? `<a class="case-strip" href="#/track/${c.id}">${caseProgress(c, 26)}<span><strong>${esc(c.id)}</strong><br><span class="sub">${esc(t('caseOpen'))} · gate ${c.gate} of 6</span></span></a>` : ''}
     <div class="row gap8 wrap">
       <a class="btn btn-p" href="#/site/${x.id}">${esc(t('openSite'))}</a>
       <a class="btn btn-g" href="#/report?site=${x.id}">${esc(t('reportProblem'))}</a>
@@ -146,7 +146,7 @@ export function site(id) {
         <p class="sub">Checked ${esc(x.condWhen)} · ${x.checks} citizen checks this year</p>
         <a class="btn btn-p full" href="#/m/capture?site=${x.id}">${esc(t('checkSite'))}</a>
         <p class="sub tiny">Condition is the one thing BhuVazhi records itself. Urgent reports go to DAMH and the INTACH Bengaluru chapter.</p></section>
-      ${c ? `<section class="pane"><h2 class="h2">Protection case</h2><a class="case-strip" href="#/track/${c.id}">${caseEmblem(c, 36)}<span><strong>${esc(c.id)}</strong><br><span class="sub">${c.status === 'live' ? 'Protected and live' : 'Gate ' + c.gate + ' of 6 · ' + esc(GATES[c.gate - 1].en)}</span></span></a></section>` : ''}
+      ${c ? `<section class="pane"><h2 class="h2">Protection case</h2><a class="case-strip" href="#/track/${c.id}">${caseProgress(c, 36)}<span><strong>${esc(c.id)}</strong><br><span class="sub">${c.status === 'live' ? 'Protected and live' : 'Gate ' + c.gate + ' of 6 · ' + esc(GATES[c.gate - 1].en)}</span></span></a></section>` : ''}
       <section class="pane"><h2 class="h2">${esc(t('visiting'))}</h2><p class="sub">${esc(x.visiting)}</p>
         <div id="smap" class="map map-sm" aria-label="Location map"></div>
         ${x.masked ? `<p class="note note-warn">${icon('lock', 16)} ${esc(t('masked'))}</p>` : x.approx ? `<p class="note">${icon('pin', 16)} ${esc(t('approx'))}. Directions are hidden for sample sites.</p>` : `<a class="btn btn-g full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${x.ll[1]},${x.ll[0]}">${icon('pin', 18)} ${esc(t('directions'))}</a>`}
@@ -227,9 +227,9 @@ export function report(q = {}) {
     <p class="sub tiny">Prototype: nothing leaves your browser. Do not enter real personal details.</p>`;
   } else {
     const c = getCase(R.created);
-    body = `<div class="done-box">${emblem(0, false, 72)}
+    body = `<div class="done-box">${progress(0, false, 72)}
       <div class="eyebrow">${esc(t('caseOpened'))}</div><h2 class="h1 mono">${esc(c.id)}</h2>
-      <p>Thank you. Your report is at gate 1, triage. ${c.urgent ? 'Because you ticked a danger, a moderator will look at it within 24 hours.' : 'A moderator will look at it within 3 days.'} Each time a gate is passed, a piece of the emblem locks in and we tell you.</p>
+      <p>Thank you. Your report is at gate 1, triage. ${c.urgent ? 'Because you ticked a danger, a moderator will look at it within 24 hours.' : 'A moderator will look at it within 3 days.'} Each time a gate is passed, the progress ring fills a step and we tell you.</p>
       <div class="row gap8 wrap center"><a class="btn btn-p" href="#/track/${c.id}">${esc(t('trackThis'))}</a><a class="btn btn-g" href="#/">${esc(t('backToMap'))}</a></div>
       <p class="sub tiny">Want to see the other side? <a href="#/signin">Sign in as staff</a> and move this case through the six gates.</p></div>`;
   }
@@ -252,7 +252,7 @@ export function report(q = {}) {
           const s = store.s; const no = String(s.nextNo++).padStart(4, '0');
           const id = 'CASE-KA-BLR-' + no;
           const urgent = R.danger.length > 0;
-          s.cases.unshift({ id, title: (KINDS[R.kind] === 'Not sure' ? 'Reported heritage find' : KINDS[R.kind].replace(/ or .*/, '')) + ' (your report)', district: 'Bengaluru Urban', taluk: 'Bengaluru East',
+          s.cases.unshift({ id, title: ['Carved or inscribed stone', 'Temple or shrine', 'Stepped tank or well', 'Fort, wall or gate', 'Reported heritage find'][R.kind] + ' (your report)', district: 'Bengaluru Urban', taluk: 'Bengaluru East',
             gate: 1, status: 'open', opened: todayFull(), kind: KINDS[R.kind], area: [+(R.ll[0]).toFixed(2), +(R.ll[1]).toFixed(2)], exact: R.ll, urgent, mine: true,
             note: R.note || '(no note)', photos: R.photos.slice(), waiting: 'Moderator', clock: 'New', passed: {}, refs: {}, fromWeb: true,
             log: [[today(), `Report sent from the web${R.photos.length ? ' with ' + R.photos.length + ' photo(s)' : ''}.`], [today(), 'Automatic checks ran.' + (urgent ? ' Marked urgent.' : '')]] });
@@ -319,13 +319,13 @@ export function track(id) {
   }
   const done = caseDone(c), live = c.status === 'live';
   const following = s.followed.includes(c.id);
-  const summary = c.status === 'closed' ? c.closedReason : live ? 'Protected, cared for and now on the public map. All five pieces of the emblem are in place.' : `Now at gate ${c.gate} of 6: ${GATES[c.gate - 1].en.toLowerCase()}. ${done} of 5 emblem pieces are in place.`;
+  const summary = c.status === 'closed' ? c.closedReason : live ? 'Protected, cared for and now on the public map. All six gates are passed.' : `Now at gate ${c.gate} of 6: ${GATES[c.gate - 1].en.toLowerCase()}. ${done} of 6 gates passed.`;
   return {
     active: 'track', title: c.id,
     html: `<div class="page">${search}
   <div class="track-grid">
     <section class="pane track-head">
-      <div class="emblem-big">${caseEmblem(c, 120)}</div>
+      <div class="progress-big">${caseProgress(c, 120)}</div>
       <div>
         <div class="eyebrow mono">${esc(c.id)} · public view</div>
         <h1 class="h1">${esc(nm(c))}</h1>
@@ -366,7 +366,7 @@ const trackActions = {
 };
 
 export function caseRow(c, href) {
-  return `<li><a class="case-row" href="${href}">${caseEmblem(c, 34)}<span class="grow"><span class="mono sub">${esc(c.id)}</span><strong class="block">${esc(nm(c))}</strong>
+  return `<li><a class="case-row" href="${href}">${caseProgress(c, 34)}<span class="grow"><span class="mono sub">${esc(c.id)}</span><strong class="block">${esc(nm(c))}</strong>
     <span class="sub">${c.status === 'closed' ? esc(c.closedReason) : c.status === 'live' ? 'Discovery live · protected and on the map' : 'Gate ' + c.gate + ' · ' + esc(GATES[c.gate - 1].en) + ' · waiting on ' + esc(c.waiting || '')}</span></span>
     ${c.overdue ? '<span class="chip chip-red">Overdue</span>' : c.urgent && c.status === 'open' && c.gate === 1 ? '<span class="chip chip-red">Urgent</span>' : ''}</a></li>`;
 }
@@ -409,7 +409,7 @@ export function signin() {
 export function tour() {
   const j = [
     ['Citizen explores', 'Choose a language, browse with or without an account, open a site, go offline.', [['Onboarding', '#/m/onboard'], ['Explore map', '#/m/explore'], ['Nearby', '#/m/nearby'], ['Site', '#/m/site/begur-panchalingeshwara'], ['Sensitive site', '#/m/sensitive/anekal-megalith']]],
-    ['Citizen finds something and follows it', 'Check a site or report an unlisted stone, upload when back online, watch the emblem build, escalate if an office stalls.', [['Capture', '#/m/capture'], ['Upload queue', '#/m/queue'], ['My cases', '#/m/cases'], ['Case detail', '#/m/case/CASE-KA-BLR-0142'], ['Escalate', '#/m/escalate/CASE-KA-BLR-0147'], ['Profile', '#/m/profile']]],
+    ['Citizen finds something and follows it', 'Check a site or report an unlisted stone, upload when back online, watch the case progress, escalate if an office stalls.', [['Capture', '#/m/capture'], ['Upload queue', '#/m/queue'], ['My cases', '#/m/cases'], ['Case detail', '#/m/case/CASE-KA-BLR-0142'], ['Escalate', '#/m/escalate/CASE-KA-BLR-0147'], ['Profile', '#/m/profile']]],
     ['Citizen on the web', 'The same map and reporting for people without the app. Anyone can follow a case by its number.', [['Public map', '#/'], ['Report a site', '#/report'], ['Public tracker', '#/track/CASE-KA-BLR-0142']]],
     ['A case through every gate', 'Staff sign in by link; officers act from secure single-case links without accounts.', [['Staff sign in', '#/signin'], ['Case board', '#/console'], ['Gate 1 triage', '#/console/case/CASE-KA-BLR-0157'], ['Tahsildar link', '#/officer/tahsildar?case=CASE-KA-BLR-0149'], ['Gate 4 government action', '#/console/case/CASE-KA-BLR-0142'], ['Dossier', '#/console/case/CASE-KA-BLR-0142/dossier'], ['DAMH link', '#/officer/damh?case=CASE-KA-BLR-0142'], ['Custodian link', '#/officer/custodian?case=CASE-KA-BLR-0128'], ['Gate 5 custody', '#/console/case/CASE-KA-BLR-0128']]],
     ['Keeping the record clean', 'Condition checks on known sites, merging duplicates from different sources, and the planner overlay.', [['Citizen checks', '#/console/checks'], ['Merge review', '#/console/merge'], ['Planner', '#/console/planner']]],
@@ -417,11 +417,11 @@ export function tour() {
   return {
     active: '', title: 'Tour',
     html: `<div class="page">
-  <div class="tour-hero">${emblem(5, true, 84)}<div><h1 class="h1">Welcome to the BhuVazhi prototype</h1>
+  <div class="tour-hero"><div><h1 class="h1">Welcome to the BhuVazhi prototype</h1>
   <p class="lead">A clickable, front-end-only prototype. Every screen works with fictional sample data kept in your browser. Nothing is sent anywhere.</p>
-  <p class="sub">Try the full loop: <a href="#/report">report a site</a>, then <a href="#/signin">sign in as staff</a> and move your new case through all six gates. Each passed gate locks a piece of the emblem.</p></div></div>
+  <p class="sub">Try the full loop: <a href="#/report">report a site</a>, then <a href="#/signin">sign in as staff</a> and move your new case through all six gates. Each passed gate fills one step of the progress ring.</p></div></div>
   <div class="tour-grid">${j.map(([h, d, links], i) => `<section class="pane"><div class="eyebrow">Journey ${i + 1}</div><h2 class="h2">${esc(h)}</h2><p class="sub">${esc(d)}</p><ol class="tour-links">${links.map(([l, href]) => `<li><a href="${href}">${esc(l)}</a></li>`).join('')}</ol></section>`).join('')}
-  <section class="pane"><div class="eyebrow">Gates</div><h2 class="h2">Six gates, five pieces</h2>
+  <section class="pane"><div class="eyebrow">Gates</div><h2 class="h2">Six gates</h2>
     <table class="t"><thead><tr><th>#</th><th>Gate</th><th>Owner</th><th>Limit (assumed)</th></tr></thead><tbody>${GATES.map((g) => `<tr><td>${g.n}</td><td><strong>${esc(g.en)}</strong><br><span class="sub mono tiny">${g.code}</span></td><td>${esc(g.owner)}</td><td>${esc(g.limit)}</td></tr>`).join('')}</tbody></table></section>
   </div>
   <section class="pane soft"><h2 class="h2">About this prototype</h2>

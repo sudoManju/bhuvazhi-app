@@ -56,7 +56,7 @@ body{background:#F6F4EF}
 <main style="flex: 999 1 640px; min-width: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="font-size: 13px; color: #4E5A60"><a href="CaseBoard.dc.html">Case board</a> › CASE-KA-BLR-0142</div>
 <div class="pane" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-<div style="flex-shrink: 0; width: 84px; display: flex; justify-content: center"><dc-import name="Emblem" done="{{ 4 }}" live="{{ false }}" size="{{ 84 }}" hint-size="84px,98px"></dc-import></div>
+<div style="flex-shrink: 0; width: 84px; display: flex; justify-content: center"><dc-import name="Progress" done="{{ 4 }}" live="{{ false }}" size="{{ 84 }}" hint-size="84px,98px"></dc-import></div>
 <div style="flex: 1 1 360px; min-width: 0">
 <div class="eyebrow">CASE-KA-BLR-0142 · Gate 5 of 6 · CUSTODY_ASSIGNED</div>
 <h1 style="margin: 4px 0 8px; font: 700 26px/1.2 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</h1>
@@ -133,7 +133,7 @@ renderVals() {
 const s = this.state;
 const optOn = 'border: 2px solid #A3431C; background: #FFF8F3';
 const optOff = 'border: 1px solid #DAD5CB; background: #fff';
-const O = [{"title": "Custody confirmed", "desc": "Both custodians have accepted or the statutory custodian alone is enough. Prepares the public page.", "toast": "Custody confirmed. The fifth piece of the emblem is in place. Prepare the public page."}, {"title": "Custodian declined", "desc": "Choose another caretaker. The case stays at this gate.", "toast": "Recorded. Pick another local caretaker and send them a link."}];
+const O = [{"title": "Custody confirmed", "desc": "Both custodians have accepted or the statutory custodian alone is enough. Prepares the public page.", "toast": "Custody confirmed. Five of six gates passed. Prepare the public page."}, {"title": "Custodian declined", "desc": "Choose another caretaker. The case stays at this gate.", "toast": "Recorded. Pick another local caretaker and send them a link."}];
 const v = {
 opts: O.map((o, i) => ({ title: o.title, desc: o.desc, on: s.pick === i, style: s.pick === i ? optOn : optOff, pick: () => this.setState({ pick: i, done: false }) })),
 notDone: !s.done, advanced: s.done && s.pick === 0, closedOther: s.done && s.pick !== 0,
