@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500 line:6%
+About BhuVazhi · ಭೂವಳಿ: Find the history around you. Help protect it. A short tour for everyone: citizens, moderators, scholars, government officers, custodians, planners and visitors.
+
+2
+00:00:06.110 --> 00:00:10.610 line:6%
+What it is: BhuVazhi brings every record of a heritage site in Karnataka onto one page, with each source side by side, in Kannada and English.
+
+3
+00:00:10.610 --> 00:00:16.960 line:6%
+What it is: When a hero stone, inscription, kalyani or fort wall is at risk, a report becomes a numbered case that moves step by step until someone is formally responsible for it.
+
+4
+00:00:16.960 --> 00:00:21.960 line:6%
+Six steps: Every case passes six steps: triage, revenue check, scholar review, government action, custody, and public discovery. Each step has an owner and a time limit.
+
+5
+00:00:23.470 --> 00:00:32.390 line:6%
+Citizens and visitors: Explore the map. A pin's shape and colour show protection: ASI, State protected, or unprotected. At-risk sites show only an area, never an exact spot.
+
+6
+00:00:32.400 --> 00:00:38.690 line:6%
+Citizens and visitors: Each site page shows the story, the inscription and the condition today, plus every source that records it, linked back to ASI, DAMH, Wikidata and others.
+
+7
+00:00:39.700 --> 00:00:44.480 line:6%
+Citizen app: The phone app works offline. No account is needed to explore.
+
+8
+00:00:44.480 --> 00:00:56.490 line:6%
+Citizen app: At a site, tap Check: say how it looks today and take two photos. Each photo keeps its time and place so scholars can date it.
+
+9
+00:00:56.500 --> 00:01:01.390 line:6%
+Citizen app: No signal? It is saved on the phone and uploads by itself when you are back online. An urgent condition opens a case.
+
+10
+00:01:02.800 --> 00:01:13.730 line:6%
+Report a site: Found a stone that is not on any record? Report it in four short steps: where it is, what it is, photos, and how to reach you.
+
+11
+00:01:13.730 --> 00:01:18.050 line:6%
+Report a site: You get a case number, CASE-KA-BLR-0161. Anyone can follow it. The ring fills one segment for each step passed.
+
+12
+00:01:19.050 --> 00:01:27.860 line:6%
+Moderators: Staff sign in with a one-time link. The case board shows every case, what each one is waiting on, and which deadlines are close.
+
+13
+00:01:27.860 --> 00:01:34.290 line:6%
+Moderators · Step 1: Triage: the photos and location are checked, and any record within 150 metres is merged so the same stone is never filed twice.
+
+14
+00:01:34.290 --> 00:01:46.210 line:6%
+Revenue officer · Step 2: Officers need no account. A secure link opens this one case. The Tahsildar confirms the land status and survey number, and signs.
+
+15
+00:01:46.220 --> 00:01:52.120 line:6%
+Scholars · Step 3: Two scholars date the find and read any inscription against Epigraphia Carnatica. Over 100 years old means it qualifies for protection.
+
+16
+00:01:52.130 --> 00:01:56.630 line:6%
+DAMH, ASI or Muzrai · Step 4: Government action. Track A sends a protection proposal to the State Archaeology department (DAMH) or ASI. Track B sends temple property to Muzrai.
+
+17
+00:01:56.630 --> 00:02:01.860 line:6%
+DAMH, ASI or Muzrai · Step 4: BhuVazhi prepares the dossier: photos, land record, scholar verdict and map, ready to sign and send.
+
+18
+00:02:01.860 --> 00:02:10.040 line:6%
+DAMH, ASI or Muzrai · Step 4: The department answers from its own secure link, and the notification reference is saved on the case.
+
+19
+00:02:10.040 --> 00:02:15.970 line:6%
+Custodian · Step 5: A custodian, such as the department or the panchayat, accepts responsibility. Only then is the exact location released.
+
+20
+00:02:15.980 --> 00:02:22.090 line:6%
+Visitors and tourism · Step 6: Discovery live: the site joins the public map, with its story and sources, and is shared with tourism and transit listings.
+
+21
+00:02:22.100 --> 00:02:26.600 line:6%
+Everyone: The citizen who reported it sees the full ring: the stone is protected, has a custodian, and is on the map.
+
+22
+00:02:26.600 --> 00:02:36.360 line:6%
+When a case stalls: If a step passes its time limit, the citizen can file a grievance on iPGRS, Janaspandana, CPGRAMS or RTI, and save the acknowledgement number on the case.
+
+23
+00:02:36.370 --> 00:02:41.370 line:6%
+Planners: Planners check a road, pipeline or building footprint against protected and recorded sites before work starts, and export the result.
+
+24
+00:02:41.880 --> 00:02:47.390 line:6%
+Open source · Kannada and English: BhuVazhi Prototype with sample data. Not a government service. Try it: sudomanju.github.io/bhuvazhi-app

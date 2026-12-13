@@ -1,5 +1,6 @@
 import { store, t, nm, esc, go, toast, progress, caseProgress, icon, pinGlyph, getCase, getSite, SITES, GATES } from '../core.js';
 import { FAQ, PAGES } from '../content.js';
+import { VIDEO } from '../video.js';
 
 const REPO = 'https://github.com/sudoManju/bhuvazhi-app';
 const kn = () => store.s.lang === 'kn';
@@ -56,6 +57,8 @@ export function landing() {
   </div>
   <p class="wrapw sub tiny">${esc(t('inSample'))}</p>
 </section>
+
+${videoBlock('band alt')}
 
 <section class="band" aria-labelledby="how-h">
   <div class="wrapw">
@@ -117,10 +120,38 @@ export function landing() {
 </section>`,
     mainClass: 'main-landing',
     actions: {
+      ...videoActions,
       heroSearch(el) { const q = new FormData(el.closest('form')).get('q') || ''; go('#/explore' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : '')); },
     },
   };
 }
+
+// ======================= ABOUT VIDEO =======================
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+export function videoBlock(cls = 'band') {
+  const k = kn();
+  return `<section class="${cls} video-band" aria-labelledby="vid-h">
+  <div class="wrapw">
+    <h2 id="vid-h" class="sec-h">${k ? `ಭೂವಳಿ, ${mmss(VIDEO.duration)} ನಿಮಿಷಗಳಲ್ಲಿ` : `BhuVazhi in ${mmss(VIDEO.duration)}`}</h2>
+    <p class="lead">${k ? 'ಇದು ಏನು, ಮತ್ತು ಪ್ರತಿಯೊಬ್ಬರೂ ಹೇಗೆ ಬಳಸುತ್ತಾರೆ: ನಾಗರಿಕರು, ಮಾಡರೇಟರ್‌ಗಳು, ವಿದ್ವಾಂಸರು, ಅಧಿಕಾರಿಗಳು, ಸುಪರ್ದಿದಾರರು, ಯೋಜಕರು ಮತ್ತು ಪ್ರವಾಸಿಗರು.' : 'What it is, and how each person uses it: citizens, moderators, scholars, government officers, custodians, planners and visitors.'}</p>
+    <div class="video-grid">
+      <div class="video-wrap"><video id="about-video" controls preload="none" playsinline poster="media/about-poster.jpg" aria-describedby="vid-note">
+        <source src="media/about-bhuvazhi.mp4" type="video/mp4">
+        <track kind="captions" srclang="kn" label="ಕನ್ನಡ (draft)" src="media/about.kn.vtt"${k ? ' default' : ''}>
+        <track kind="captions" srclang="en" label="English" src="media/about.en.vtt">
+        <a href="media/about-bhuvazhi.mp4">Download the video (MP4)</a>
+      </video>
+      <p id="vid-note" class="sub tiny">${k ? 'ಧ್ವನಿ ಇಲ್ಲ; ವಿವರಣೆ ಪರದೆಯ ಮೇಲೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ. ಕನ್ನಡ ಉಪಶೀರ್ಷಿಕೆ (ಕರಡು) CC ಬಟನ್‌ನಲ್ಲಿ.' : 'No sound: the explanation is on screen. Kannada captions (draft) are under the CC button.'} ${k ? 'ಮಾದರಿ ದತ್ತಾಂಶ.' : 'Sample data.'}</p></div>
+      <nav class="chapters" aria-label="${k ? 'ಅಧ್ಯಾಯಗಳು' : 'Chapters'}"><h3 class="h3">${k ? 'ಅಧ್ಯಾಯಗಳು' : 'Chapters'}</h3><ol>${VIDEO.chapters.map((c) => `<li><button type="button" data-act="seek" data-t="${c.t}"><span class="mono">${mmss(c.t)}</span> ${esc(k ? c.kn : c.en)}</button></li>`).join('')}</ol></nav>
+    </div>
+    <details class="transcript"><summary>${k ? 'ಪಠ್ಯ ರೂಪ ಓದಿ' : 'Read the transcript'}</summary>
+      <ol>${VIDEO.cues.map((c) => `<li><button type="button" class="link-btn mono" data-act="seek" data-t="${c.t}">${mmss(c.t)}</button> <strong>${esc(k ? c.knRole : c.role)}.</strong> ${esc(k ? c.kn : c.en)}</li>`).join('')}</ol></details>
+  </div>
+</section>`;
+}
+export const videoActions = {
+  seek(el) { const v = document.getElementById('about-video'); if (!v) return; v.preload = 'auto'; const t = +el.dataset.t + 0.05; const go = () => { v.currentTime = t; v.play().catch(() => {}); }; if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } v.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
+};
 
 export const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 
@@ -134,6 +165,7 @@ export function infoPage(name) {
   <nav class="crumb" aria-label="Breadcrumb"><a href="#/">${esc(t('home'))}</a> › <span aria-current="page">${esc(p.title)}</span></nav>
   <h1 class="h1">${esc(p.title)}</h1><div class="kn-sub" lang="kn">${esc(p.kn)}</div>
   <p class="lead">${p.lead}</p>
+  ${name === 'about' ? videoBlock('about-video') : ''}
   ${p.faq ? faqList(FAQ) : ''}
   ${p.sections.map(([h, paras]) => `<section><h2 class="h2">${esc(h)}</h2>${paras.length > 1 ? `<ul>${paras.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<p>${paras[0]}</p>`}</section>`).join('')}
   ${p.form ? (sent ? `<div class="pane soft" role="status"><strong>Thank you.</strong><p class="sub">In the built app your message would go to the team. In this prototype nothing was sent.</p><button type="button" class="link-btn" data-act="again">Send another</button></div>` :
@@ -149,6 +181,7 @@ export function infoPage(name) {
   <p class="sub tiny">Last updated 13 Dec 2026 · Draft for review</p>
 </div>`,
     actions: {
+      ...videoActions,
       again() { infoState.sent = false; return 'render'; },
       sendMsg(el) {
         const f = el.closest('form'); const c = f.contact.value.trim(), m = f.msg.value.trim();
