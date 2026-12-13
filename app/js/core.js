@@ -77,7 +77,8 @@ export function progress(done = 0, live = false, size = 40, label = true) {
 export const caseDone = (c) => (c.status === 'live' ? 5 : Math.min(5, (c.gate || 1) - 1));
 export const caseProgress = (c, size = 40) => progress(caseDone(c), c.status === 'live', size);
 
-export const logo = (dark = false) => `<span class="logo${dark ? ' logo-dark' : ''}"><span class="logo-word">BhuVazhi</span><span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>`;
+export const mark = (size = 28) => `<svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 3C18.7 3 8 13.6 8 26.8 8 44.6 32 61 32 61s24-16.4 24-34.2C56 13.6 45.3 3 32 3z" fill="#A3431C"/><path d="M23.5 50.5C20 43 40 40.5 33 31.5 28.6 26 30.2 20 33.2 15.5h3.2C34.5 20.3 34.4 25.6 38.2 30.5 46.5 41.4 29.5 44.5 34.5 50.5z" fill="#F6F4EF"/><circle cx="34.8" cy="12.6" r="3.4" fill="#16232A"/></svg>`;
+export const logo = (dark = false) => `<span class="logo${dark ? ' logo-dark' : ''}">${mark(30)}<span class="logo-word">BhuVazhi</span><span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>`;
 
 export const pinGlyph = (prot, extra = '') => `<span class="pin-glyph pin-${prot} ${extra}" aria-hidden="true"></span>`;
 

@@ -1,4 +1,4 @@
-import { store, esc, toast, progress, icon, makeMap, maskOverlay, getCase, today, todayFull, GATES } from '../core.js';
+import { store, esc, toast, progress, icon, makeMap, maskOverlay, getCase, today, todayFull, GATES, mark } from '../core.js';
 
 const ROLES = {
   tahsildar: { short: 'Tahsildar', title: 'Tahsildar', ask: 'Please confirm the land status for this heritage find (Form-R)', until: '14 days from sending', sofar: 'Photos checked; no listed site within 150 m', formTitle: 'Land status',
@@ -55,7 +55,7 @@ export function officer(role, q = {}) {
     shell: 'officer', title: 'Officer link',
     html: `<div class="officer">
   <div class="proto-bar"><span class="tiny">Prototype: officer</span><div class="row gap6 wrap">${chip('tahsildar', 'Tahsildar')}${chip('damh', 'DAMH')}${chip('muzrai', 'Muzrai')}${chip('custodian', 'Custodian')}${chip('expired', 'Expired link')}</div></div>
-  <header class="officer-head"><strong>BhuVazhi</strong><span class="chip">${icon('lock', 12)} Secure link</span></header>
+  <header class="officer-head">${mark(24)}<strong>BhuVazhi</strong><span class="chip">${icon('lock', 12)} Secure link</span></header>
   <div class="officer-sub">Request for ${esc(r.title)}</div>
   ${main}
   <p class="sub tiny center">Prototype · sample data. BhuVazhi is not a government service.</p>

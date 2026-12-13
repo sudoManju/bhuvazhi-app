@@ -19,6 +19,8 @@ Live: https://sudomanju.github.io/bhuvazhi-app/
 - Maps: MapLibre GL JS (vendored) with OpenStreetMap raster tiles.
 - Sample data in `js/data.js` is fictional. Protected monuments use public, approximate positions; unprotected sample sites are rounded to about 1 km and at-risk sites show only a 1 km area.
 - Web basics: skip link, focus moved to the page on every route change, page titles and descriptions, Open Graph preview image, app icons and `manifest.webmanifest` (installable), `sw.js` offline cache of the app shell, `404.html` that redirects deep paths into the app, print and reduced-motion styles, a one-time notice that data stays in this browser.
+- About video: `media/about-bhuvazhi.mp4` (1:45, persona by persona) with an "I am a…" persona chooser, transcript and English / Kannada (draft) captions on the home and About pages. Re-make it with `tools/video/` (see its README).
+- Logo: the path pin (`favicon.svg`, concepts in `design/logo/`).
 - Mobile basics: permissions priming after onboarding, simulated offline mode (Profile) with an offline banner, notifications from case activity, help, about and legal screens, empty states.
 - Kannada UI copy is a draft (`js/i18n.js`) and needs native review.
 
