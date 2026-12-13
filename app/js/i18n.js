@@ -22,7 +22,7 @@ export const STR = {
     nearby: 'Nearby', offlinePacks: 'Offline packs', myCases: 'My cases', profile: 'Profile', uploads: 'Uploads',
     tagline: 'The history around you, told by people who know it.', chooseLang: 'Choose language · ಭಾಷೆ ಆರಿಸಿ',
     startExploring: 'Start exploring', contribute: 'I want to contribute', noAccount: 'No account needed to explore.',
-    emblemPieces: 'of 5 emblem pieces in place', live: 'Live', now: 'Now',
+    gatesPassed: 'of 6 gates passed', live: 'Live', now: 'Now',
   },
   kn: {
     banner: 'ಮಾದರಿ ದತ್ತಾಂಶ ಮಾತ್ರ. ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ.', disclaimer: 'ಹಕ್ಕು ನಿರಾಕರಣೆ', tour: 'ಪರಿಚಯ',
@@ -45,6 +45,6 @@ export const STR = {
     nearby: 'ಹತ್ತಿರದ ತಾಣಗಳು', offlinePacks: 'ಆಫ್‌ಲೈನ್ ಪ್ಯಾಕ್‌ಗಳು', myCases: 'ನನ್ನ ಪ್ರಕರಣಗಳು', profile: 'ಪ್ರೊಫೈಲ್', uploads: 'ಅಪ್‌ಲೋಡ್‌ಗಳು',
     tagline: 'ನಿಮ್ಮ ಸುತ್ತಲಿನ ಇತಿಹಾಸ, ಅದನ್ನು ಬಲ್ಲವರಿಂದ.', chooseLang: 'ಭಾಷೆ ಆರಿಸಿ · Choose language',
     startExploring: 'ಅನ್ವೇಷಣೆ ಆರಂಭಿಸಿ', contribute: 'ನಾನು ಕೊಡುಗೆ ನೀಡಬಯಸುತ್ತೇನೆ', noAccount: 'ಅನ್ವೇಷಿಸಲು ಖಾತೆ ಬೇಕಿಲ್ಲ.',
-    emblemPieces: '/5 ಲಾಂಛನ ತುಣುಕುಗಳು ಸ್ಥಾಪಿತ', live: 'ಸಾರ್ವಜನಿಕ', now: 'ಈಗ',
+    gatesPassed: '/6 ಹಂತಗಳು ಪೂರ್ಣ', live: 'ಸಾರ್ವಜನಿಕ', now: 'ಈಗ',
   },
 };

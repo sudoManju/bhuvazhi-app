@@ -46,7 +46,7 @@ body{background:#F6F4EF}
 <main style="width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
 <form style="display: flex; gap: 8px; flex-wrap: wrap" onSubmit="{{ noSubmit }}"><label class="fld" style="flex: 1 1 320px">Case number<input value="CASE-KA-BLR-0142" style="font-family: ui-monospace, Menlo, monospace"></label><button class="btn btn-d" style="align-self: flex-end">Find case</button></form>
 <div class="pane" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-<div style="width: 150px; flex-shrink: 0"><dc-import name="Emblem" done="{{ done }}" live="{{ live }}" size="{{ 150 }}" hint-size="150px,175px"></dc-import></div>
+<div style="width: 150px; flex-shrink: 0"><dc-import name="Progress" done="{{ done }}" live="{{ live }}" size="{{ 150 }}" hint-size="150px,175px"></dc-import></div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div class="eyebrow">CASE-KA-BLR-0142 · public view</div>
 <h1 style="margin: 0; font: 700 28px/1.2 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</h1>
@@ -92,7 +92,7 @@ const G = [
 ['Custody assigned', 'ಸುಪರ್ದಿ ನಿಯೋಜನೆ', 'Next', 'A custodian takes charge and decides when the location can be shown.'],
 ['Discovery live', 'ಸಾರ್ವಜನಿಕ ಅನ್ವೇಷಣೆ', 'Last', 'The site gets a public page, directions and a place in tourism listings.']];
 const done = g === 6 ? 5 : g - 1;
-const summary = g === 6 ? 'Protected, cared for and now on the public map. All five pieces of the emblem are in place.' : 'Now at gate ' + g + ' of 6: ' + G[g - 1][0].toLowerCase() + '. ' + done + ' of 5 emblem pieces are in place.';
+const summary = g === 6 ? 'Protected, cared for and now on the public map. All six gates are passed.' : 'Now at gate ' + g + ' of 6: ' + G[g - 1][0].toLowerCase() + '. ' + done + ' of 6 gates passed.';
 return {
 done: done, live: g === 6, stage: G[g - 1][0], summary: summary, noSubmit: (e) => e.preventDefault(),
 jump: [1,2,3,4,5,6].map((n) => ({ n: n, on: n === g, go: () => this.setState({ gate: n }), style: 'width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font: 700 13px Inter, sans-serif; ' + (n === g ? 'background: #16232A; color: #fff; border: 1px solid #16232A' : 'background: #fff; color: #16232A; border: 1px solid #DAD5CB') })),

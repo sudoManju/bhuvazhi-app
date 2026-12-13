@@ -2,7 +2,7 @@
 
 > Prototype design. Statutes and procedures below are **informational, not legal advice**, and several are unverified working assumptions. See the [DISCLAIMER](../DISCLAIMER.md). All sample cases are fictional.
 
-A citizen report about a site at risk becomes a case. A case moves forward only when its current gate is passed. Each of the first five gates locks one piece of the **Lingam progress emblem** (base plinth, pitha, spout tier, shaft, crown). When gate 6 passes, the whole emblem glows.
+A citizen report about a site at risk becomes a case. A case moves forward only when its current gate is passed. Each passed gate fills one of the six steps of the **case progress ring**. When gate 6 passes, the ring is full and shows a tick.
 
 **Exact coordinates stay hidden from the public until custody is assigned.**
 

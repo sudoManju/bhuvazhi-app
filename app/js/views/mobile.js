@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, emblem, caseEmblem, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
 import { ERAS } from '../data.js';
 import { caseRow } from './public.js';
 
@@ -10,7 +10,7 @@ function frame(inner, opts = {}) {
   const tabs = [['explore', 'map', 'tab1'], ['nearby', 'list', 'tab2'], ['capture', 'camera', 'tab3'], ['cases', 'cases', 'tab4'], ['profile', 'user', 'tab5']];
   return `<div class="m-stage">
   <div class="m-info">
-    <a href="#/" class="brand-inv">${emblem(5, false, 22, false)} BhuVazhi</a>
+    <a href="#/" class="brand-inv">BhuVazhi</a>
     <h1 class="h1">Citizen app</h1>
     <p>This is the mobile app for citizens: explore offline, check a site, report an unlisted stone and follow your cases. On a phone it fills the screen.</p>
     <p class="tiny">Prototype · sample data. Your location is simulated near Bommanahalli, Bengaluru.</p>
@@ -39,7 +39,7 @@ export function screen(name, id, q) {
 const OB = { step: 0, showName: false, contact: false };
 function onboard() {
   let html;
-  if (OB.step === 0) html = `<div class="m-pad m-hero">${emblem(5, true, 96)}<h1 class="m-title">BhuVazhi</h1><div class="kn-sub big" lang="kn">ಭೂವಳಿ</div><p class="lead">${esc(t('tagline'))}</p>
+  if (OB.step === 0) html = `<div class="m-pad m-hero"><span class="hero-icon">${icon('map', 56)}</span><h1 class="m-title">BhuVazhi</h1><div class="kn-sub big" lang="kn">ಭೂವಳಿ</div><p class="lead">${esc(t('tagline'))}</p>
     <p class="sub">${esc(t('chooseLang'))}</p><div class="seg big"><button type="button" class="${kn() ? 'on' : ''}" data-act="setLang" data-l="kn" lang="kn">ಕನ್ನಡ</button><button type="button" class="${!kn() ? 'on' : ''}" data-act="setLang" data-l="en">English</button></div>
     <button type="button" class="btn btn-p full" data-act="start">${esc(t('startExploring'))}</button><button type="button" class="btn btn-g full" data-act="contrib">${esc(t('contribute'))}</button><p class="sub tiny center">${esc(t('noAccount'))}</p></div>`;
   else if (OB.step === 1) html = `${mhead('Become a contributor')}<form class="m-pad" data-submit="code">
@@ -296,7 +296,7 @@ function cases() {
     ${waiting ? `<a class="pane soft row gap8" href="#/m/queue">${icon('wifiOff', 20)}<span><strong>${waiting} reports waiting to upload.</strong><span class="sub tiny block">They become cases when you are back online.</span></span></a>` : ''}
     <div class="seg"><button type="button" class="${CS.tab === 'open' ? 'on' : ''}" data-act="tab" data-t="open">Open · ${open.length}</button><button type="button" class="${CS.tab === 'closed' ? 'on' : ''}" data-act="tab" data-t="closed">Closed · ${closed.length}</button></div>
     <ul class="case-list">${list.map((c) => caseRow(c, '#/m/case/' + c.id)).join('') || '<li class="sub">Nothing here yet.</li>'}</ul>
-    <p class="sub tiny">Each case builds the five-piece emblem. A piece locks in when a gate is passed. All five plus the glow means the site is protected and live.</p></div>`,
+    <p class="sub tiny">The ring shows each case's progress: one step fills each time a gate is passed. A full ring with a tick means the site is protected and live.</p></div>`,
     actions: { tab(el) { CS.tab = el.dataset.t; return 'render'; } } };
 }
 
@@ -305,9 +305,9 @@ function mCase(id) {
   const c = getCase(id);
   if (!c) return { redirect: '#/m/cases' };
   const live = c.status === 'live', g = c.gate;
-  const now = c.status === 'closed' ? [c.closedReason, c.closedNote || ''] : live ? ['Protected and live', 'All five pieces are in place. Thank you.'] : [`Gate ${g} · ${GATES[g - 1].en}`, `Waiting on ${c.waiting || '—'}. ${c.clock || ''}`];
+  const now = c.status === 'closed' ? [c.closedReason, c.closedNote || ''] : live ? ['Protected and live', 'All six gates are passed. Thank you.'] : [`Gate ${g} · ${GATES[g - 1].en}`, `Waiting on ${c.waiting || '—'}. ${c.clock || ''}`];
   return { title: c.id, tab: 'cases',
-    html: `${mhead(c.id, true)}<div class="m-pad"><div class="center">${caseEmblem(c, 110)}<h1 class="m-title sm">${esc(nm(c))}</h1><p class="sub">${live ? 'All 5 pieces in place' : caseDone(c) + ' ' + esc(t('emblemPieces'))}</p></div>
+    html: `${mhead(c.id, true)}<div class="m-pad"><div class="center">${caseProgress(c, 110)}<h1 class="m-title sm">${esc(nm(c))}</h1><p class="sub">${live ? '6 ' + esc(t('gatesPassed')) : caseDone(c) + ' ' + esc(t('gatesPassed'))}</p></div>
     <section class="pane soft"><div class="eyebrow">${esc(t('now'))}</div><strong>${esc(now[0])}</strong><p class="sub tiny">${esc(now[1])}</p></section>
     <ol class="vsteps sm">${GATES.map((x) => { const done = c.passed[x.n] || (live && x.n === 6); const cur = !done && x.n === g && c.status === 'open'; return `<li class="${done ? 'done' : cur ? 'cur' : ''}"><span class="dot">${done ? '✓' : x.n}</span><div><strong>${esc(kn() ? x.kn : x.en)}</strong><div class="sub tiny">${done ? 'Passed ' + esc(c.passed[x.n] || '') : cur ? 'In progress' : 'Not started'}</div></div></li>`; }).join('')}</ol>
     <section class="pane"><strong>Location</strong><p class="sub tiny">${g >= 6 || live ? 'Custody is assigned; the custodian decides when the exact point is shown.' : 'Hidden from the public until a custodian is assigned. You and the reviewers can see it.'}</p></section>
