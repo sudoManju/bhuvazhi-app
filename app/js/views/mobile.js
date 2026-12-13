@@ -1,6 +1,8 @@
 import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
 import { ERAS } from '../data.js';
 import { caseRow } from './public.js';
+import { FAQ, PAGES } from '../content.js';
+import { faqList } from './landing.js';
 
 const ME = [77.625, 12.905]; // sample "you are here" for the prototype
 const kn = () => store.s.lang === 'kn';
@@ -14,10 +16,11 @@ function frame(inner, opts = {}) {
     <h1 class="h1">Citizen app</h1>
     <p>This is the mobile app for citizens: explore offline, check a site, report an unlisted stone and follow your cases. On a phone it fills the screen.</p>
     <p class="tiny">Prototype · sample data. Your location is simulated near Bommanahalli, Bengaluru.</p>
-    <div class="col gap8"><a href="#/tour">Tour of every journey</a><a href="#/">Public website</a><button type="button" class="link-btn inv" data-act="lang">${esc(t('langBtn'))}</button></div>
+    <div class="col gap8"><a href="#/tour">Tour of every journey</a><a href="#/">Public website</a><a href="#/m/help">Help</a><button type="button" class="link-btn inv" data-act="lang">${esc(t('langBtn'))}</button></div>
   </div>
   <div class="phone"><div class="phone-notch" aria-hidden="true"></div>
     <div class="phone-status" aria-hidden="true"><span>${nowTime()}</span><span>${store.s.offline ? 'No signal' : '4G'} ▮▮▮</span></div>
+    ${store.s.offline ? `<div class="m-offline" role="status">${icon('wifiOff', 14)} ${esc(t('offlineBanner'))}</div>` : ''}
     <div class="phone-screen ${opts.cls || ''}">${inner}</div>
     ${opts.tab ? `<nav class="tabbar" aria-label="App">${tabs.map(([k, ic, l]) => `<a href="#/m/${k}" class="${opts.tab === k ? 'on' : ''}" ${opts.tab === k ? 'aria-current="page"' : ''}>${icon(ic, 22)}<span>${esc(t(l))}</span></a>`).join('')}</nav>` : ''}
   </div>
@@ -28,7 +31,7 @@ const mhead = (title, back = true, right = '') => `<header class="m-head">${back
 export function entry() { return { redirect: store.s.onboarded ? '#/m/explore' : '#/m/onboard' }; }
 
 export function screen(name, id, q) {
-  const f = { onboard, explore, nearby, site: mSite, sensitive, capture, queue, cases, 'case': mCase, escalate, profile }[name];
+  const f = { onboard, perms, notifs, help: mHelp, legal, explore, nearby, site: mSite, sensitive, capture, queue, cases, 'case': mCase, escalate, profile }[name];
   if (!f) return { redirect: '#/m' };
   const v = f(id, q);
   if (v.redirect) return v;
@@ -44,7 +47,7 @@ function onboard() {
     <button type="button" class="btn btn-p full" data-act="start">${esc(t('startExploring'))}</button><button type="button" class="btn btn-g full" data-act="contrib">${esc(t('contribute'))}</button><p class="sub tiny center">${esc(t('noAccount'))}</p></div>`;
   else if (OB.step === 1) html = `${mhead('Become a contributor')}<form class="m-pad" data-submit="code">
     <label class="fld">Phone number or email<input type="text" autocomplete="off" placeholder="Do not use real details in the prototype"></label>
-    <section class="pane soft"><strong>What we keep, and why</strong><ul class="sub"><li><strong>Phone or email</strong>: to sign you in and tell you about reviews</li><li><strong>Photos with location and time</strong>: so scholars can find and date the site</li><li><strong>Not kept</strong>: phone model, contacts, other photo data</li></ul><a href="#/tour">Read the full privacy notice (ಕನ್ನಡ / English)</a></section>
+    <section class="pane soft"><strong>What we keep, and why</strong><ul class="sub"><li><strong>Phone or email</strong>: to sign you in and tell you about reviews</li><li><strong>Photos with location and time</strong>: so scholars can find and date the site</li><li><strong>Not kept</strong>: phone model, contacts, other photo data</li></ul><a href="#/m/legal/privacy">Read the full privacy notice (ಕನ್ನಡ / English)</a></section>
     <p class="sub tiny">Optional. You can change these any time in Profile.</p>
     <label class="tick"><input type="checkbox"> Show my display name on sites I help document</label><label class="tick"><input type="checkbox"> Let verified researchers contact me about my submissions</label>
     <p class="sub tiny">Under the DPDP Act 2023 you can download or delete your data from Profile › My data. Deleting your account keeps verified heritage records but removes your name from them.</p>
@@ -53,10 +56,10 @@ function onboard() {
     <label class="fld">Code<input inputmode="numeric" maxlength="6" placeholder="123456" class="code-input" value="246810"></label><button class="btn btn-p full" type="submit">Verify</button></form>`;
   return { title: 'Welcome', html, actions: {
     setLang(el) { store.s.lang = el.dataset.l; store.save(); return 'render'; },
-    start() { store.s.onboarded = true; store.save(); go('#/m/explore'); },
+    start() { store.s.onboarded = true; store.save(); go(store.s.permsAsked ? '#/m/explore' : '#/m/perms'); },
     contrib() { OB.step = 1; return 'render'; },
     code() { OB.step = 2; return 'render'; },
-    verify() { store.s.onboarded = true; store.s.contributor = true; store.save(); OB.step = 0; toast('Signed in as a contributor.'); go('#/m/explore'); },
+    verify() { store.s.onboarded = true; store.s.contributor = true; store.save(); OB.step = 0; toast('Signed in as a contributor.'); go(store.s.permsAsked ? '#/m/explore' : '#/m/perms'); },
     back() { OB.step = Math.max(0, OB.step - 1); return 'render'; },
   } };
 }
@@ -114,6 +117,7 @@ function explore() {
         document.getElementById('eralbl').textContent = EX.from === 0 && EX.to === 6 ? (kn() ? 'ಎಲ್ಲಾ' : 'All') : EX.from === EX.to ? E(EX.from) : E(EX.from) + ' – ' + E(EX.to);
         document.getElementById('xcount').textContent = `${vis.length} ${kn() ? 'ತಾಣಗಳು' : 'sites'}`;
         if (!vis.find((x) => x.id === EX.sel)) v.actions._pick(vis[0] ? vis[0].id : null); else v.actions._pick(EX.sel);
+        if (!vis.length) document.getElementById('xsheet').innerHTML = `<div class="grab"></div><div class="m-empty" role="status">${icon('search', 28)}<strong>No sites match</strong><p class="sub tiny">Try another spelling, widen the era, or switch off "Within 5 km".</p></div>`;
       };
       v.actions._refresh();
       return () => map && map.remove();
@@ -292,10 +296,10 @@ function cases() {
   const waiting = s.queue.filter((x) => x.status === 'saved').length;
   const list = CS.tab === 'open' ? open : closed;
   return { title: 'My cases', tab: 'cases',
-    html: `${mhead(t('myCases'), false, `<a class="icon-btn" href="#/m/queue" aria-label="${esc(t('uploads'))}">${icon('upload')}</a>`)}<div class="m-pad">
+    html: `${mhead(t('myCases'), false, `<span class="row"><a class="icon-btn bell" href="#/m/notifs" aria-label="${esc(t('notifications'))}${unread() ? ', ' + unread() + ' new' : ''}">${icon('bell')}${unread() ? `<span class="dot" aria-hidden="true">${unread()}</span>` : ''}</a><a class="icon-btn" href="#/m/queue" aria-label="${esc(t('uploads'))}">${icon('upload')}</a></span>`)}<div class="m-pad">
     ${waiting ? `<a class="pane soft row gap8" href="#/m/queue">${icon('wifiOff', 20)}<span><strong>${waiting} reports waiting to upload.</strong><span class="sub tiny block">They become cases when you are back online.</span></span></a>` : ''}
     <div class="seg"><button type="button" class="${CS.tab === 'open' ? 'on' : ''}" data-act="tab" data-t="open">Open · ${open.length}</button><button type="button" class="${CS.tab === 'closed' ? 'on' : ''}" data-act="tab" data-t="closed">Closed · ${closed.length}</button></div>
-    <ul class="case-list">${list.map((c) => caseRow(c, '#/m/case/' + c.id)).join('') || '<li class="sub">Nothing here yet.</li>'}</ul>
+    <ul class="case-list">${list.map((c) => caseRow(c, '#/m/case/' + c.id)).join('') || (CS.tab === 'open' ? `<li class="m-empty">${icon('cases', 28)}<strong>No open cases yet</strong><p class="sub tiny">Check a site you visit, or report a stone that is not on the map. You can also follow any case from its page.</p><a class="btn btn-p btn-sm" href="#/m/capture">${esc(t('checkSite'))}</a></li>` : `<li class="m-empty"><strong>No closed cases</strong><p class="sub tiny">Cases you follow move here once they are closed.</p></li>`)}</ul>
     <p class="sub tiny">The ring shows each case's progress: one step fills each time a gate is passed. A full ring with a tick means the site is protected and live.</p></div>`,
     actions: { tab(el) { CS.tab = el.dataset.t; return 'render'; } } };
 }
@@ -361,20 +365,77 @@ function profile() {
     <section class="pane"><div class="row between"><strong>Language · ಭಾಷೆ</strong><div class="seg sm"><button type="button" class="${kn() ? 'on' : ''}" data-act="setLang" data-l="kn" lang="kn">ಕನ್ನಡ</button><button type="button" class="${!kn() ? 'on' : ''}" data-act="setLang" data-l="en">English</button></div></div>
       <a class="row between plain" href="#/m/nearby"><span>Offline maps</span><span class="sub tiny">1 district saved ›</span></a>
       <button type="button" class="switch-row" data-act="pref" data-k="whatsapp" role="switch" aria-checked="${s.prefs.whatsapp}"><span class="grow">Case updates on WhatsApp</span><span class="switch ${s.prefs.whatsapp ? 'on' : ''}"><span></span></span></button>
+      <button type="button" class="switch-row" data-act="offline" role="switch" aria-checked="${!!s.offline}"><span class="grow">Prototype: simulate no signal<span class="sub tiny block">See how the app behaves offline</span></span><span class="switch ${s.offline ? 'on' : ''}"><span></span></span></button>
+      <a class="row between plain" href="#/m/perms"><span>Location and camera access</span><span class="sub tiny">${s.perms ? [s.perms.loc ? 'Location on' : 'Location off', s.perms.cam ? 'Camera on' : 'Camera off'].join(' · ') : 'Not set'} ›</span></a>
       <button type="button" class="switch-row" data-act="pref" data-k="showName" role="switch" aria-checked="${s.prefs.showName}"><span class="grow">Show my name on sites I found</span><span class="switch ${s.prefs.showName ? 'on' : ''}"><span></span></span></button></section>
     <section class="pane"><strong>My data · DPDP Act 2023</strong>
       <button type="button" class="row between plain" data-act="download"><span>Download my data<span class="sub tiny block">Everything this prototype stored in your browser, as JSON</span></span>${icon('download', 18)}</button>
-      <a class="row between plain" href="#/tour"><span>Privacy notice</span><span class="sub tiny">ಕನ್ನಡ / English ›</span></a>
+      <a class="row between plain" href="#/m/legal/privacy"><span>Privacy notice</span><span class="sub tiny">ಕನ್ನಡ / English ›</span></a>
       ${PF.confirmDelete ? `<div class="pane soft"><strong>Delete my account?</strong><p class="sub tiny">Your name and contact are removed. Verified heritage records and open cases stay, credited to "a citizen". This cannot be undone. (Prototype: this resets the demo data.)</p><div class="row gap8"><button type="button" class="btn btn-red btn-sm" data-act="del">Delete</button><button type="button" class="btn btn-g btn-sm" data-act="keep">Keep</button></div></div>`
       : '<button type="button" class="row between plain danger" data-act="askDel"><span>Delete my account</span>›</button>'}</section>
-    <section class="pane"><a class="row between plain" href="#/tour"><span>Help and how cases work</span>›</a><a class="row between plain" href="#/signin"><span>Staff or officer? Use the web console</span>›</a></section>
-    <p class="sub tiny center">BhuVazhi 1.0 · prototype · <button type="button" class="link-btn" data-act="signout">Sign out</button></p></div>`,
+ <section class="pane"><a class="row between plain" href="#/m/help"><span>Help and questions</span>›</a><a class="row between plain" href="#/m/legal/contact"><span>Contact and feedback</span>›</a><a class="row between plain" href="#/m/legal/about"><span>About BhuVazhi</span>›</a><a class="row between plain" href="#/m/legal/terms"><span>Terms of use</span>›</a><a class="row between plain" href="#/m/legal/accessibility"><span>Accessibility</span>›</a><a class="row between plain" href="https://github.com/sudoManju/bhuvazhi-app/blob/main/NOTICE" target="_blank" rel="noopener"><span>Open-source licences</span>↗</a><a class="row between plain" href="#/signin"><span>Staff or officer? Use the web console</span>›</a></section>
+    <p class="sub tiny center">BhuVazhi 1.0 (prototype build) · <button type="button" class="link-btn" data-act="signout">Sign out</button></p></div>`,
     actions: {
       setLang(el) { s.lang = el.dataset.l; store.save(); return 'render'; },
       pref(el) { s.prefs[el.dataset.k] = !s.prefs[el.dataset.k]; store.save(); return 'render'; },
+      offline() { s.offline = !s.offline; store.save(); toast(s.offline ? 'Offline. Checks and reports save on your phone.' : 'Back online.'); return 'render'; },
       download() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' })); a.download = 'bhuvazhi-my-data.json'; a.click(); },
       askDel() { PF.confirmDelete = true; return 'render'; }, keep() { PF.confirmDelete = false; return 'render'; },
       del() { PF.confirmDelete = false; store.reset(); },
       signout() { s.onboarded = false; s.contributor = false; store.save(); go('#/m/onboard'); },
     } };
+}
+
+// ---------- Permissions priming ----------
+function perms() {
+  const s = store.s; const p = s.perms || { loc: false, cam: false };
+  const card = (k, ic, h, why) => `<section class="pane perm"><div class="row gap12">${icon(ic, 26)}<div class="grow"><strong>${h}</strong><p class="sub tiny">${why}</p></div></div>
+    ${p[k] ? `<span class="chip chip-green">Allowed</span> <button type="button" class="link-btn" data-act="toggle" data-k="${k}">Turn off</button>` : `<button type="button" class="btn btn-d btn-sm" data-act="toggle" data-k="${k}">Allow</button>`}</section>`;
+  return { title: 'Permissions',
+    html: `${mhead('Before you start', true)}<div class="m-pad"><p class="lead">BhuVazhi asks for two things, only when you use them. You can change this later in Profile.</p>
+    ${card('loc', 'pin', 'Your location', 'To show sites near you and match a check to the right site. Used only while the app is open. Never shared with other users.')}
+    ${card('cam', 'camera', 'Camera', 'To take the two photos for a site check. Photos keep their time and place so scholars can date them. Other photo data is removed.')}
+    <p class="sub tiny">Prototype: nothing is really requested from your device. Your location is simulated near Bommanahalli.</p>
+    <button type="button" class="btn btn-p full" data-act="done">Continue</button><button type="button" class="btn btn-g full" data-act="skip">Not now</button></div>`,
+    actions: {
+      toggle(el) { p[el.dataset.k] = !p[el.dataset.k]; s.perms = p; store.save(); return 'render'; },
+      done() { s.perms = p; s.permsAsked = true; store.save(); go('#/m/explore'); },
+      skip() { s.permsAsked = true; store.save(); toast('You can allow these later in Profile.'); go('#/m/explore'); },
+    } };
+}
+
+// ---------- Notifications (built from case activity) ----------
+function myIds() { const s = store.s; return s.cases.filter((c) => c.mine || s.followed.includes(c.id)).map((c) => c.id); }
+function notifList() {
+  const out = [];
+  myIds().forEach((id) => { const c = getCase(id); (c.log || []).slice(-3).forEach((l, i) => out.push({ id: id + ':' + (c.log.length - 3 + i), c, when: l[0], text: l[1] })); });
+  return out.reverse().slice(0, 30);
+}
+const unread = () => { const seen = store.s.notifSeen || []; return notifList().filter((n) => !seen.includes(n.id)).length; };
+function notifs() {
+  const s = store.s; const list = notifList(); const seen = s.notifSeen || [];
+  return { title: 'Notifications', tab: 'cases',
+    html: `${mhead(t('notifications'), true, list.length ? `<button type="button" class="link-btn" data-act="readAll">Mark read</button>` : '')}<div class="m-pad">
+    ${list.length ? `<ul class="m-list">${list.map((n) => `<li><a href="#/m/case/${n.c.id}" class="${seen.includes(n.id) ? '' : 'unread'}">${caseProgress(n.c, 36)}<span class="grow"><strong>${esc(n.c.title)}</strong><span class="sub tiny block">${esc(n.text)}</span><span class="sub tiny">${esc(n.when)} · <span class="mono">${esc(n.c.id)}</span></span></span></a></li>`).join('')}</ul>`
+    : `<div class="m-empty">${icon('bell', 28)}<strong>No notifications yet</strong><p class="sub tiny">When a case you follow moves to a new step, you will see it here${s.prefs.whatsapp ? ' and on WhatsApp' : ''}.</p></div>`}
+    <a class="row between plain" href="#/m/profile"><span>Notification settings</span>›</a></div>`,
+    actions: { readAll() { s.notifSeen = list.map((n) => n.id); store.save(); return 'render'; } },
+    mount() { setTimeout(() => { s.notifSeen = Array.from(new Set([...(s.notifSeen || []), ...list.map((n) => n.id)])); store.save(); }, 1500); return null; } };
+}
+
+// ---------- Help & legal ----------
+function mHelp() {
+  return { title: 'Help', tab: 'profile',
+    html: `${mhead(t('help'), true)}<div class="m-pad"><p class="sub">Answers to common questions. Still stuck? <a href="#/m/legal/contact">Contact us</a>.</p>${faqList(FAQ)}
+    <section class="pane soft"><strong>How a case moves</strong><ol class="sub tiny">${GATES.map((g) => `<li>${esc(kn() ? g.kn : g.en)} · ${esc(g.owner)}</li>`).join('')}</ol></section></div>` };
+}
+const LG = { sent: false };
+function legal(name) {
+  const p = PAGES[name]; if (!p) return { redirect: '#/m/profile' };
+  return { title: p.title, tab: 'profile',
+    html: `${mhead(p.title, true)}<div class="m-pad prose m-prose"><div class="kn-sub" lang="kn">${esc(p.kn)}</div><p>${p.lead}</p>
+    ${p.sections.map(([h, paras]) => `<h2 class="h3">${esc(h)}</h2>${paras.length > 1 ? `<ul>${paras.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<p>${paras[0]}</p>`}`).join('')}
+    ${p.form ? (LG.sent ? `<div class="pane soft" role="status"><strong>Thank you.</strong><p class="sub tiny">In the prototype nothing was sent.</p></div>` : `<form class="pane" data-submit="send"><label class="fld">Message<textarea name="msg" rows="4" required></textarea></label><p class="sub tiny">Prototype: nothing is sent.</p><button class="btn btn-p full" type="submit">Send</button></form>`) : ''}
+    <p class="sub tiny">Last updated 13 Dec 2026 · Draft for review</p></div>`,
+    actions: { send(el) { const f = el.closest('form'); if (!f.msg.value.trim()) { f.msg.setAttribute('aria-invalid', 'true'); f.msg.focus(); return; } LG.sent = true; return 'render'; } } };
 }

@@ -3,13 +3,16 @@ import * as P from './views/public.js';
 import * as C from './views/console.js';
 import * as M from './views/mobile.js';
 import * as O from './views/officer.js';
+import * as L from './views/landing.js';
 
 const root = document.getElementById('app');
 let current = null; // { view, cleanup }
 
 // Route table: [regex, builder(params, query)]
 const routes = [
-  [/^\/?$/, () => P.home()],
+  [/^\/?$/, () => L.landing()],
+  [/^\/explore$/, (m, q) => P.home(q)],
+  [/^\/(about|privacy|terms|accessibility|contact|help)$/, (m) => L.infoPage(m[1])],
   [/^\/site\/([\w-]+)$/, (m) => P.site(m[1])],
   [/^\/report$/, () => P.report()],
   [/^\/track(?:\/([\w-]+))?$/, (m) => P.track(m[1])],
@@ -39,7 +42,7 @@ function publicHeader(active) {
   <a href="#/" class="brand" aria-label="BhuVazhi home">${logo()}</a>
   <button class="icon-btn menu-btn" type="button" data-act="toggleMenu" aria-label="${esc(t('menu'))}" aria-expanded="false">${icon('menu')}</button>
   <nav class="topnav" aria-label="Main">
-    ${link('/', 'navExplore', 'home')}${link('/report', 'navReport', 'report')}${link('/track', 'navTrack', 'track')}${link('/m', 'navApp', 'app')}
+    ${link('/explore', 'navExplore', 'explore')}${link('/report', 'navReport', 'report')}${link('/track', 'navTrack', 'track')}${link('/m', 'navApp', 'app')}${link('/about', 'navAbout', 'about')}
   </nav>
   <div class="top-right">
     <button type="button" class="btn btn-g btn-sm lang-btn" data-act="lang" lang="${s.lang === 'en' ? 'kn' : 'en'}">${esc(t('langBtn'))}</button>
@@ -48,7 +51,7 @@ function publicHeader(active) {
 </header>`;
 }
 
-export function render() {
+export function render(nav = false) {
   const { path, q } = parse();
   let view = null;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { view = fn(m, q); break; } }
@@ -60,11 +63,17 @@ export function render() {
   document.body.className = 'shell-' + (view.shell || 'public');
   let html = view.html;
   if ((view.shell || 'public') === 'public') html = publicHeader(view.active) + `<main id="main" class="pub-main ${view.mainClass || ''}">${view.html}</main>`;
+  if ((view.shell || 'public') === 'public') html = `<a class="skip-link" href="#main" data-act="skip">${esc(t('skip'))}</a>` + html.replace('<main id="main"', '<main id="main" tabindex="-1"') + (view.noFooter ? '' : L.footer());
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', view.desc || DEFAULT_DESC);
   root.innerHTML = html;
   document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
   current = { view, cleanup: view.mount ? view.mount(root) : null };
   if (!view.keepScroll) window.scrollTo(0, 0);
+  // Move focus to the new page for keyboard and screen-reader users (not on first load).
+  if (nav && !view.keepFocus) { const f = root.querySelector('main, .phone-screen, [role="main"]'); if (f) { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
 }
+const DEFAULT_DESC = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
 
 // Re-render the current route, keeping the scroll position.
 export function rerender() {
@@ -82,6 +91,7 @@ const globalActions = {
   lang() { store.s.lang = store.s.lang === 'en' ? 'kn' : 'en'; store.save(); rerender(); },
   toggleMenu(el) { const open = document.body.classList.toggle('menu-open'); el.setAttribute('aria-expanded', open); },
   reset() { store.reset(); toast('Demo data reset.'); go('#/tour'); },
+  skip() { const m = document.getElementById('main'); if (m) m.focus(); },
   back() { history.length > 1 ? history.back() : go('#/'); },
 };
 
@@ -93,7 +103,7 @@ function dispatch(kind, ev) {
   const fn = acts[name] || (kind === 'act' ? globalActions[name] : null);
   if (!fn) return;
   if (kind === 'act' && (el.tagName === 'A' || el.type === 'submit')) ev.preventDefault();
-  const r = fn(el, ev);
+  const r = fn.call(acts[name] ? acts : globalActions, el, ev);
   if (r === 'render') rerender();
 }
 root.addEventListener('click', (e) => dispatch('act', e));
@@ -104,5 +114,17 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-act][role="button"]')) { e.preventDefault(); e.target.click(); }
 });
 
-window.addEventListener('hashchange', () => { document.body.classList.remove('menu-open'); render(); });
+window.addEventListener('hashchange', () => { document.body.classList.remove('menu-open'); render(true); });
+
+// Offline support: cache the app shell so it opens without a network.
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// One-time notice: this prototype keeps data only in this browser.
+if (!localStorage.getItem('bhuvazhi-storage-notice')) {
+  const n = document.createElement('div');
+  n.className = 'store-notice'; n.setAttribute('role', 'region'); n.setAttribute('aria-label', 'Storage notice');
+  n.innerHTML = '<p>This prototype saves your demo changes in this browser only. No cookies, no tracking, nothing is sent to a server. <a href="#/privacy">Privacy</a></p><button type="button" class="btn btn-d btn-sm">OK</button>';
+  n.querySelector('button').onclick = () => { localStorage.setItem('bhuvazhi-storage-notice', '1'); n.remove(); };
+  document.body.appendChild(n);
+}
 render();

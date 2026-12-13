@@ -24,11 +24,12 @@ function siteCard(x) {
   </div>`;
 }
 
-export function home() {
+export function home(q = {}) {
   const s = homeState;
+  if (q.q !== undefined) s.q = q.q;
   const filters = ['filterAsi', 'filterState', 'filterUn', 'filterUnchecked'];
   return {
-    active: 'home', mainClass: 'main-map', title: 'Explore map', keepScroll: true,
+    active: 'explore', mainClass: 'main-map', title: 'Explore map', noFooter: true, desc: 'Map of heritage sites in the sample data, with filters by protection status.', keepScroll: true,
     html: `<div class="map-layout">
   <aside class="map-side" aria-label="Sites">
     <form class="search" role="search" data-submit="noop">
@@ -80,13 +81,14 @@ export function home() {
         document.getElementById('count').textContent = `${vis.length} ${t('sitesInView')} · Bengaluru Urban`;
         document.getElementById('list').innerHTML = vis.map((x) => `<li><button type="button" class="site-item ${s.sel === x.id ? 'on' : ''}" data-act="pick" data-id="${x.id}">
           ${x.masked ? '<span class="pin-glyph pin-mask"></span>' : pinGlyph(x.prot, x.tier === 1 ? 'dashed' : '')}
-          <span><strong>${esc(nm(x))}</strong><span class="sub block">${esc(x.type)} · ${esc(t(x.prot))}${x.caseId && getCase(x.caseId)?.status === 'open' ? ' · ' + esc(t('caseOpen')) : ''}</span></span></button></li>`).join('') || `<li class="sub pad">No sites match. Try turning a filter back on.</li>`;
+          <span><strong>${esc(nm(x))}</strong><span class="sub block">${esc(x.type)} · ${esc(t(x.prot))}${x.caseId && getCase(x.caseId)?.status === 'open' ? ' · ' + esc(t('caseOpen')) : ''}</span></span></button></li>`).join('') || `<li class="sub pad" role="status">No sites match “${esc(s.q)}”. Check the spelling, try a village name, or turn a filter back on.</li>`;
         markers.forEach((m) => m.remove());
         markers = addSitePins(map, vis, (id) => v.actions._pick(id, false));
         if (map) onLoad(map, () => { const src = map.getSource('masked'); if (!src) return; });
       };
       v.actions._refresh();
-      v.actions._pick(s.sel, false);
+      const first = SITES.filter(keep)[0];
+      if (s.q.trim() && first && !keep(getSite(s.sel))) v.actions._pick(first.id, true); else v.actions._pick(s.sel, false);
       if (window.innerWidth < 860) document.getElementById('selcard').classList.remove('open');
       return () => map && map.remove();
     },
@@ -105,7 +107,7 @@ export function site(id) {
   return {
     active: 'home', title: x.en,
     html: `<div class="page">
-  <a href="#/" class="crumb">${icon('back', 16)} ${esc(t('navExplore'))}</a>
+  <a href="#/explore" class="crumb">${icon('back', 16)} ${esc(t('navExplore'))}</a>
   <div class="site-hero">
     <div class="photo-ph" role="img" aria-label="Photo placeholder"><span>${icon('camera', 28)}</span><small>Photo: Wikimedia Commons · [author] · CC-BY-SA 4.0</small></div>
     <div class="site-head">
@@ -230,7 +232,7 @@ export function report(q = {}) {
     body = `<div class="done-box">${progress(0, false, 72)}
       <div class="eyebrow">${esc(t('caseOpened'))}</div><h2 class="h1 mono">${esc(c.id)}</h2>
       <p>Thank you. Your report is at gate 1, triage. ${c.urgent ? 'Because you ticked a danger, a moderator will look at it within 24 hours.' : 'A moderator will look at it within 3 days.'} Each time a gate is passed, the progress ring fills a step and we tell you.</p>
-      <div class="row gap8 wrap center"><a class="btn btn-p" href="#/track/${c.id}">${esc(t('trackThis'))}</a><a class="btn btn-g" href="#/">${esc(t('backToMap'))}</a></div>
+      <div class="row gap8 wrap center"><a class="btn btn-p" href="#/track/${c.id}">${esc(t('trackThis'))}</a><a class="btn btn-g" href="#/explore">${esc(t('backToMap'))}</a></div>
       <p class="sub tiny">Want to see the other side? <a href="#/signin">Sign in as staff</a> and move this case through the six gates.</p></div>`;
   }
   const canNext = R.step === 1 ? !!R.ll : R.step === 2 ? R.photos.length > 0 || R.note.trim().length > 5 : true;
@@ -410,7 +412,7 @@ export function tour() {
   const j = [
     ['Citizen explores', 'Choose a language, browse with or without an account, open a site, go offline.', [['Onboarding', '#/m/onboard'], ['Explore map', '#/m/explore'], ['Nearby', '#/m/nearby'], ['Site', '#/m/site/begur-panchalingeshwara'], ['Sensitive site', '#/m/sensitive/anekal-megalith']]],
     ['Citizen finds something and follows it', 'Check a site or report an unlisted stone, upload when back online, watch the case progress, escalate if an office stalls.', [['Capture', '#/m/capture'], ['Upload queue', '#/m/queue'], ['My cases', '#/m/cases'], ['Case detail', '#/m/case/CASE-KA-BLR-0142'], ['Escalate', '#/m/escalate/CASE-KA-BLR-0147'], ['Profile', '#/m/profile']]],
-    ['Citizen on the web', 'The same map and reporting for people without the app. Anyone can follow a case by its number.', [['Public map', '#/'], ['Report a site', '#/report'], ['Public tracker', '#/track/CASE-KA-BLR-0142']]],
+    ['Citizen on the web', 'The same map and reporting for people without the app. Anyone can follow a case by its number.', [['Home page', '#/'], ['Public map', '#/explore'], ['Report a site', '#/report'], ['Public tracker', '#/track/CASE-KA-BLR-0142']]],
     ['A case through every gate', 'Staff sign in by link; officers act from secure single-case links without accounts.', [['Staff sign in', '#/signin'], ['Case board', '#/console'], ['Gate 1 triage', '#/console/case/CASE-KA-BLR-0157'], ['Tahsildar link', '#/officer/tahsildar?case=CASE-KA-BLR-0149'], ['Gate 4 government action', '#/console/case/CASE-KA-BLR-0142'], ['Dossier', '#/console/case/CASE-KA-BLR-0142/dossier'], ['DAMH link', '#/officer/damh?case=CASE-KA-BLR-0142'], ['Custodian link', '#/officer/custodian?case=CASE-KA-BLR-0128'], ['Gate 5 custody', '#/console/case/CASE-KA-BLR-0128']]],
     ['Keeping the record clean', 'Condition checks on known sites, merging duplicates from different sources, and the planner overlay.', [['Citizen checks', '#/console/checks'], ['Merge review', '#/console/merge'], ['Planner', '#/console/planner']]],
   ];
@@ -435,5 +437,5 @@ export function tour() {
 }
 
 export function notFound() {
-  return { title: 'Not found', html: `<div class="page narrow"><h1 class="h1">Page not found</h1><p><a href="#/">Back to the map</a> or <a href="#/tour">open the tour</a>.</p></div>` };
+  return { title: 'Not found', html: `<div class="page narrow"><h1 class="h1">Page not found</h1><p><a href="#/">Go to the home page</a>, <a href="#/explore">open the map</a> or <a href="#/tour">open the tour</a>.</p></div>` };
 }
