@@ -3,8 +3,8 @@
 **A civic heritage map and case tracker for Karnataka, in Kannada and English.**
 
 > [!WARNING]
-> **Prototype. UX design only. Not a working product.**
-> This repository has design mockups and documentation. It has no running app, no backend and no real data.
+> **Prototype. Not a working product.**
+> This repository has design mockups, documentation and a clickable front-end prototype with fictional sample data. It has no backend and no real data.
 > Everything here is provided **"as is", with no warranty of any kind**. Read the full [DISCLAIMER](DISCLAIMER.md) before using or sharing anything from this repository.
 
 > [!IMPORTANT]
@@ -23,10 +23,19 @@ The one thing citizens add is **current condition**: is the site intact, neglect
 
 Read more in [docs/product-overview.md](docs/product-overview.md).
 
+## Try the clickable prototype
+
+**https://sudomanju.github.io/bhuvazhi-app/** (published from [`app/`](app/) by GitHub Pages)
+
+Every screen and journey from the design works in the browser: the public map, site pages, reporting a site, the public case tracker, the staff case console with all six gates, the dossier, officer secure links, and the citizen mobile app (shown in a phone frame on desktop, full screen on a phone). Kannada and English. Start with the **Tour** link in the yellow banner.
+
+Try the full loop: report a site, sign in as staff, and move your new case through all six gates until it goes live on the map. Everything is fictional sample data kept in your own browser; nothing is sent anywhere.
+
 ## What's in this repository
 
 | Path | What it is |
 |---|---|
+| [`app/`](app/) | The clickable prototype: a static web app (no build step, no backend). See [app/README.md](app/README.md). |
 | [`design/`](design/) | The UX design: 30 boards covering mobile screens, web screens, officer links, the progress emblem and the case dossier. See [design/README.md](design/README.md). |
 | [`docs/product-overview.md`](docs/product-overview.md) | The idea, users, principles and guardrails |
 | [`docs/screens-and-flows.md`](docs/screens-and-flows.md) | Every screen and the five end-to-end journeys |
@@ -47,6 +56,7 @@ Read more in [docs/product-overview.md](docs/product-overview.md).
 ## Status
 
 - ✅ UX design v1 (13 Dec 2026), covering all screens and journeys
+- ✅ Clickable front-end prototype on GitHub Pages, with sample data
 - ⏳ Native Kannada review of the UI copy
 - ⏳ Legal review of the statutory workflow (see open questions in [docs/case-workflow.md](docs/case-workflow.md))
 - ⏳ App code (this repo) and engine (separate repo)
@@ -54,7 +64,7 @@ Read more in [docs/product-overview.md](docs/product-overview.md).
 ## Licence
 
 - **Design, documentation and images:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them, including commercially, **as long as you credit "BhuVazhi by Manju (github.com/sudoManju)"**, link to the licence and say what you changed.
-- **Source code, when added:** [Apache License 2.0](LICENSES/Apache-2.0.txt).
+- **Source code** (the prototype in `app/`, and future code): [Apache License 2.0](LICENSES/Apache-2.0.txt). Bundled third-party code keeps its own licence (MapLibre GL JS, BSD-3-Clause, in `app/vendor/`).
 - **The name "BhuVazhi" and the Lingam progress emblem** are not licensed as trademarks. You may not use them to suggest that your project is BhuVazhi or is endorsed by it.
 - **Third-party material** (map data, records, photos, fonts) keeps its own licence. See [NOTICE](NOTICE) and [docs/data-sources-and-attribution.md](docs/data-sources-and-attribution.md).
 

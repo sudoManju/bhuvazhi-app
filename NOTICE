@@ -1,7 +1,8 @@
 BhuVazhi app
 Copyright (c) 2026 Manju (https://github.com/sudoManju) and BhuVazhi contributors
 
-This product is a prototype. It contains UX design and documentation only.
+This product is a prototype. It contains UX design, documentation and a
+clickable front-end prototype (app/) that uses fictional sample data only.
 See DISCLAIMER.md: provided "AS IS", without warranty of any kind. Not
 affiliated with or endorsed by ASI, DAMH, Muzrai, KSTDC or any government body.
 
@@ -12,8 +13,8 @@ the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See LICE
 Required attribution: "BhuVazhi by Manju (github.com/sudoManju), CC BY 4.0",
 with a link to https://github.com/sudoManju/bhuvazhi-app and a note of any changes.
 
-Source code added to this repository in future is licensed under the Apache
-License, Version 2.0. See LICENSES/Apache-2.0.txt.
+Source code in this repository (the prototype in app/, and any code added
+later) is licensed under the Apache License, Version 2.0. See LICENSES/Apache-2.0.txt.
 
 The name "BhuVazhi" and the Lingam progress emblem are not licensed under
 either licence for use as a trademark, name or logo of another product.
@@ -21,7 +22,14 @@ either licence for use as a trademark, name or logo of another product.
 THIRD-PARTY MATERIAL
 --------------------
 This repository does not include or redistribute third-party datasets, map
-tiles, photographs or font files. The design refers to the following, which
+tiles, photographs or font files. It bundles one third-party library:
+
+- MapLibre GL JS 4.7.1, (c) MapLibre contributors, BSD 3-Clause licence.
+  Copy and licence in app/vendor/maplibre-gl/.
+
+The prototype loads OpenStreetMap raster tiles from tile.openstreetmap.org at
+view time, under the OpenStreetMap tile usage policy, with attribution shown
+on every map. The design refers to the following, which
 remain the property of their owners and are licensed under their own terms:
 
 - Fonts referenced by the mockups and loaded from Google Fonts at view time:

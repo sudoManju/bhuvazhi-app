@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BhuVazhi · Prototype</title>
+<meta name="description" content="BhuVazhi clickable prototype: discover heritage sites, report a site at risk, and follow its protection case through six gates. Sample data only.">
+<meta name="theme-color" content="#16232A">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="proto-banner" role="note">
+  <strong>Prototype</strong><span class="pb-sep">·</span><span class="pb-short">sample data</span><span class="pb-long" data-i18n="banner">Sample data only. Not an official government service.</span>
+  <a href="https://github.com/sudoManju/bhuvazhi-app/blob/main/DISCLAIMER.md" target="_blank" rel="noopener" data-i18n="disclaimer">Disclaimer</a>
+  <a href="#/tour" data-i18n="tour">Tour</a>
+</div>
+<div id="app" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript.</p></noscript>
+<script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
