@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, progress, caseProgress, icon, pinGlyph, getCase, getSite, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, progress, caseProgress, icon, mark, pinGlyph, getCase, getSite, SITES, GATES } from '../core.js';
 import { FAQ, PAGES } from '../content.js';
 import { VIDEO } from '../video.js';
 
@@ -9,7 +9,7 @@ export function footer() {
   const col = (h, links) => `<div><h2 class="foot-h">${esc(h)}</h2><ul>${links.map(([l, href, ext]) => `<li><a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site-foot" role="contentinfo">
   <div class="foot-grid">
-    <div class="foot-brand"><span class="logo-word">BhuVazhi</span> <span class="logo-kn" lang="kn">ಭೂವಳಿ</span>
+    <div class="foot-brand"><span class="foot-logo">${mark(34)}<span class="logo-word">BhuVazhi</span> <span class="logo-kn" lang="kn">ಭೂವಳಿ</span></span>
       <p>Find, understand and protect the heritage around you. An independent, open-source prototype. Not a government service.</p>
       <button type="button" class="btn btn-ghost btn-sm" data-act="lang">${esc(t('langBtn'))}</button></div>
     ${col(t('footExplore'), [[t('navExplore'), '#/explore'], [t('navReport'), '#/report'], [t('navTrack'), '#/track'], [t('navApp'), '#/m']])}
@@ -118,7 +118,7 @@ ${videoBlock('band alt')}
   <div class="wrapw center"><h2 class="sec-h">${esc(t('ctaH'))}</h2><p class="lead center-x">${esc(t('ctaSub'))}</p>
     <div class="row gap8 wrap center-row"><a class="btn btn-p" href="#/report">${esc(t('navReport'))}</a><a class="btn btn-g" href="#/tour">${esc(t('takeTour'))}</a></div></div>
 </section>`,
-    mainClass: 'main-landing',
+    mainClass: 'main-landing', mount: (root) => videoMount(root),
     actions: {
       ...videoActions,
       heroSearch(el) { const q = new FormData(el.closest('form')).get('q') || ''; go('#/explore' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : '')); },
@@ -130,10 +130,14 @@ ${videoBlock('band alt')}
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 export function videoBlock(cls = 'band') {
   const k = kn();
+  const L = (c) => esc(k ? c.kn : c.en);
+  const btn = (c) => `<button type="button" class="pchip" data-act="seek" data-t="${c.t}" data-ch="${c.id}"><span class="mono">${mmss(c.t)}</span> ${L(c)}</button>`;
+  const group = (g) => VIDEO.chapters.filter((c) => c.group === g).map(btn).join('');
+  const overview = VIDEO.chapters.filter((c) => !c.group && c.id !== 'outro').map(btn).join('');
   return `<section class="${cls} video-band" aria-labelledby="vid-h">
   <div class="wrapw">
     <h2 id="vid-h" class="sec-h">${k ? `ಭೂವಳಿ, ${mmss(VIDEO.duration)} ನಿಮಿಷಗಳಲ್ಲಿ` : `BhuVazhi in ${mmss(VIDEO.duration)}`}</h2>
-    <p class="lead">${k ? 'ಇದು ಏನು, ಮತ್ತು ಪ್ರತಿಯೊಬ್ಬರೂ ಹೇಗೆ ಬಳಸುತ್ತಾರೆ: ನಾಗರಿಕರು, ಮಾಡರೇಟರ್‌ಗಳು, ವಿದ್ವಾಂಸರು, ಅಧಿಕಾರಿಗಳು, ಸುಪರ್ದಿದಾರರು, ಯೋಜಕರು ಮತ್ತು ಪ್ರವಾಸಿಗರು.' : 'What it is, and how each person uses it: citizens, moderators, scholars, government officers, custodians, planners and visitors.'}</p>
+    <p class="lead">${k ? 'ಇದು ಏನು, ಮತ್ತು ಪ್ರತಿಯೊಬ್ಬರೂ ಹೇಗೆ ಬಳಸುತ್ತಾರೆ. ನಿಮ್ಮ ಪಾತ್ರ ಆರಿಸಿ, ವೀಡಿಯೊ ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ.' : 'What it is, and how each person uses it. Pick who you are and the video jumps to your part.'}</p>
     <div class="video-grid">
       <div class="video-wrap"><video id="about-video" controls preload="none" playsinline poster="media/about-poster.jpg" aria-describedby="vid-note">
         <source src="media/about-bhuvazhi.mp4" type="video/mp4">
@@ -141,16 +145,29 @@ export function videoBlock(cls = 'band') {
         <track kind="captions" srclang="en" label="English" src="media/about.en.vtt">
         <a href="media/about-bhuvazhi.mp4">Download the video (MP4)</a>
       </video>
-      <p id="vid-note" class="sub tiny">${k ? 'ಧ್ವನಿ ಇಲ್ಲ; ವಿವರಣೆ ಪರದೆಯ ಮೇಲೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ. ಕನ್ನಡ ಉಪಶೀರ್ಷಿಕೆ (ಕರಡು) CC ಬಟನ್‌ನಲ್ಲಿ.' : 'No sound: the explanation is on screen. Kannada captions (draft) are under the CC button.'} ${k ? 'ಮಾದರಿ ದತ್ತಾಂಶ.' : 'Sample data.'}</p></div>
-      <nav class="chapters" aria-label="${k ? 'ಅಧ್ಯಾಯಗಳು' : 'Chapters'}"><h3 class="h3">${k ? 'ಅಧ್ಯಾಯಗಳು' : 'Chapters'}</h3><ol>${VIDEO.chapters.map((c) => `<li><button type="button" data-act="seek" data-t="${c.t}"><span class="mono">${mmss(c.t)}</span> ${esc(k ? c.kn : c.en)}</button></li>`).join('')}</ol></nav>
+      <p id="vid-note" class="sub tiny">${k ? 'ಧ್ವನಿ ಇಲ್ಲ; ವಿವರಣೆ ಪರದೆಯ ಮೇಲಿದೆ. ಕನ್ನಡ ಉಪಶೀರ್ಷಿಕೆ (ಕರಡು) CC ಬಟನ್‌ನಲ್ಲಿ. ಮಾದರಿ ದತ್ತಾಂಶ.' : 'No sound: the explanation is on screen. Kannada captions (draft) are under the CC button. Sample data.'}</p></div>
+      <nav class="persona-pick" aria-label="${k ? 'ನಿಮ್ಮ ಪಾತ್ರ ಆರಿಸಿ' : 'Pick who you are'}">
+        <h3 class="pp-h">${k ? 'ನಾನು ಒಬ್ಬ…' : 'I am a…'}</h3>
+        <div class="pp-g cit"><span class="pp-l">${k ? 'ನಾಗರಿಕ' : 'Citizen'}</span>${group('citizen')}</div>
+        <div class="pp-g ins"><span class="pp-l">${k ? 'ಸಂಸ್ಥೆ' : 'Institution'}</span>${group('institution')}</div>
+        <div class="pp-g"><span class="pp-l">${k ? 'ಅವಲೋಕನ' : 'Overview'}</span>${overview}</div>
+      </nav>
     </div>
     <details class="transcript"><summary>${k ? 'ಪಠ್ಯ ರೂಪ ಓದಿ' : 'Read the transcript'}</summary>
       <ol>${VIDEO.cues.map((c) => `<li><button type="button" class="link-btn mono" data-act="seek" data-t="${c.t}">${mmss(c.t)}</button> <strong>${esc(k ? c.knRole : c.role)}.</strong> ${esc(k ? c.kn : c.en)}</li>`).join('')}</ol></details>
   </div>
 </section>`;
 }
+// Highlights the chapter that is playing.
+export function videoMount(root) {
+  const v = root.querySelector('#about-video'); if (!v) return null;
+  const chips = [...root.querySelectorAll('.pchip')];
+  const on = () => { const t = v.currentTime; let cur = null; for (const c of VIDEO.chapters) if (t >= c.t - 0.05) cur = c.id; chips.forEach((b) => { const a = b.dataset.ch === cur && !v.paused; b.classList.toggle('on', a); if (a) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
+  v.addEventListener('timeupdate', on); v.addEventListener('pause', on);
+  return () => { v.removeEventListener('timeupdate', on); v.removeEventListener('pause', on); };
+}
 export const videoActions = {
-  seek(el) { const v = document.getElementById('about-video'); if (!v) return; v.preload = 'auto'; const t = +el.dataset.t + 0.05; const go = () => { v.currentTime = t; v.play().catch(() => {}); }; if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } v.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
+  seek(el) { const v = document.getElementById('about-video'); if (!v) return; v.preload = 'auto'; const t = +el.dataset.t + 0.05; const go = () => { v.currentTime = t; v.play().catch(() => {}); }; if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
 };
 
 export const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
@@ -160,7 +177,7 @@ export function infoPage(name) {
   const p = PAGES[name];
   const sent = infoState.sent;
   return {
-    active: name, title: p.title, desc: p.lead.replace(/<[^>]+>/g, ''),
+    active: name, title: p.title, desc: p.lead.replace(/<[^>]+>/g, ''), mount: (root) => videoMount(root),
     html: `<div class="page narrow prose">
   <nav class="crumb" aria-label="Breadcrumb"><a href="#/">${esc(t('home'))}</a> › <span aria-current="page">${esc(p.title)}</span></nav>
   <h1 class="h1">${esc(p.title)}</h1><div class="kn-sub" lang="kn">${esc(p.kn)}</div>

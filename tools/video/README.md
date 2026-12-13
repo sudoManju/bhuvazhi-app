@@ -1,19 +1,25 @@
 # About BhuVazhi video
 
-The home page and About page show a 2 min 48 s walkthrough of the prototype for every role: citizens and visitors, the citizen app, moderators, the Tahsildar, scholars, DAMH / ASI / Muzrai, custodians, planners, and what happens when a case stalls. It has no sound. The explanation is shown on screen in English, and Kannada captions (draft, needs native review) are available as a caption track.
+The home page and About page show a 1 min 45 s animated explainer, split by persona:
 
-The video is recorded from the prototype itself, so it can be re-made whenever the screens change.
+- **Citizens:** visitor or student, local contributor, citizen reporter, and what to do when a case stalls.
+- **Institutions:** moderator, Tahsildar, scholar, DAMH / ASI / Muzrai, custodian, urban planner, tourism and transit.
+
+Beside the video, a "I am a…" chooser jumps to each persona's part and highlights the part that is playing. The video has no sound. Text is on screen in English with Kannada names. Kannada captions (draft, needs native review) are a caption track, and the page has a full transcript.
+
+The video is made from real screens of the prototype, so it can be re-made whenever the screens change:
 
 ```sh
-# 1. Serve the prototype
-cd app && python3 -m http.server 8000 &
-# 2. Record (needs Node and Playwright with Chromium). With internet access, map tiles load from OpenStreetMap.
-node tools/video/record.js http://localhost:8000/ tools/video/out
-#    No internet? Add STUB_TILES=path/to/any-256px.png to draw a plain map background instead.
-# 3. Trim, compress and write the site files (needs ffmpeg)
-node tools/video/make.js tools/video/out
+cd app && python3 -m http.server 8000 &             # 1. serve the prototype
+python3 tools/video/basemap.py /tmp/tiles            # 2. optional: illustrative map tiles, for machines with no internet
+TILES=/tmp/tiles node tools/video/shots.js http://localhost:8000/ tools/video/out   # 3. capture screens (leave TILES out to use OpenStreetMap)
+node tools/video/record.js tools/video/out           # 4. play and record the explainer
+node tools/video/make.js tools/video/out             # 5. trim, compress (ffmpeg) and write the site files
 ```
 
-`make.js` writes `app/media/about-bhuvazhi.mp4`, `about-poster.jpg`, `about.en.vtt`, `about.kn.vtt` and `app/js/video.js` (chapters and transcript). On-screen text lives in `record.js`; Kannada captions in `captions.kn.json` (one entry per caption, same order).
+- `scenes.js`: the storyboard (persona, English and Kannada lines, screens, timing). Edit text here.
+- `explainer.html`: the animated scenes. `record.js` loads the logo from `app/favicon.svg`.
+- `make.js` writes `app/media/about-bhuvazhi.mp4`, `about-poster.jpg`, `about.en.vtt`, `about.kn.vtt` and `app/js/video.js` (chapters and transcript).
+- Test seeking with a server that supports range requests (GitHub Pages does; `python3 -m http.server` does not).
 
-The video shows fictional sample data. It is licensed CC BY 4.0, like the rest of the design.
+`basemap.py` draws an illustrative map (rough lakes, parks and roads near Bengaluru, not real geography). The video shows fictional sample data and is licensed CC BY 4.0, like the rest of the design.

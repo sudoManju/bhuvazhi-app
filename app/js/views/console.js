@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, makeMap, addSitePins, onLoad, maskOverlay, circlePoly, haversine, pointLineDist, getCase, getSite, today, todayFull, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, makeMap, addSitePins, onLoad, maskOverlay, circlePoly, haversine, pointLineDist, getCase, getSite, today, todayFull, SITES, GATES, mark } from '../core.js';
 import { MERGE_QUEUE } from '../data.js';
 
 export function guard(fn) {
@@ -12,7 +12,7 @@ function shell(active, body, opts = {}) {
   const nav = [['board', '#/console', 'Case board', open], ['checks', '#/console/checks', 'Citizen checks', s.verify.length], ['merge', '#/console/merge', 'Merge review', Math.max(0, MERGE_QUEUE.length - s.mergeDone)], ['planner', '#/console/planner', 'Planner view', '']];
   return `<div class="console">
   <aside class="side">
-    <a href="#/" class="brand"><span class="logo-word">BhuVazhi</span></a>
+    <a href="#/" class="brand">${mark(26)}<span class="logo-word">BhuVazhi</span></a>
     <div class="side-sub">Case console · Bengaluru Urban</div>
     <nav class="nav" aria-label="Console">${nav.map(([k, h, l, n]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span>${l}</span>${n !== '' ? `<span class="badge">${n}</span>` : ''}</a>`).join('')}</nav>
     <div class="side-foot"><div class="sub-inv">Signed in as <strong>[Your name]</strong><br>State coordinator · sample</div>
@@ -322,7 +322,7 @@ export function dossier(id) {
     <div class="row gap8"><button type="button" class="btn btn-p" data-act="print">${icon('download', 18)} Download PDF</button></div></div>
   <p class="sub tiny no-print">Uses your browser's "Save as PDF". Sample content only.</p>
   <article class="a4">
-    <header class="a4-head"><div><strong>BhuVazhi</strong><div class="tiny">Civic heritage case dossier · <span lang="kn">ಪರಂಪರೆ ಪ್ರಕರಣ ದಾಖಲೆ</span></div></div>
+    <header class="a4-head"><div><strong class="row gap6">${mark(22)} BhuVazhi</strong><div class="tiny">Civic heritage case dossier · <span lang="kn">ಪರಂಪರೆ ಪ್ರಕರಣ ದಾಖಲೆ</span></div></div>
       <div class="right"><strong class="mono">${esc(c.id)}</strong><div class="tiny">Dossier v3 · ${esc(todayFull())}</div><div class="tiny mono">SHA-256 [hash]</div></div></header>
     <p class="restricted">RESTRICTED: contains the exact location of an unprotected heritage object. Not for public release. PROTOTYPE · SAMPLE DATA.</p>
     <h1>${c.track === 'B' ? 'Referral of temple property' : 'Proposal to declare'} ${esc(c.title.toLowerCase())} ${c.track === 'B' ? 'to the Muzrai Department' : 'a protected monument'}</h1>

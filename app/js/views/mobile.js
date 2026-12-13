@@ -1,4 +1,4 @@
-import { store, t, nm, esc, go, toast, progress, caseProgress, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
+import { store, t, nm, esc, go, toast, mark, progress, caseProgress, caseDone, icon, pinGlyph, tierChip, protChip, makeMap, addSitePins, onLoad, maskOverlay, haversine, getCase, getSite, today, todayFull, nowTime, SITES, GATES } from '../core.js';
 import { ERAS } from '../data.js';
 import { caseRow } from './public.js';
 import { FAQ, PAGES } from '../content.js';
@@ -12,7 +12,7 @@ function frame(inner, opts = {}) {
   const tabs = [['explore', 'map', 'tab1'], ['nearby', 'list', 'tab2'], ['capture', 'camera', 'tab3'], ['cases', 'cases', 'tab4'], ['profile', 'user', 'tab5']];
   return `<div class="m-stage">
   <div class="m-info">
-    <a href="#/" class="brand-inv">BhuVazhi</a>
+    <a href="#/" class="brand-inv">${mark(26)} BhuVazhi</a>
     <h1 class="h1">Citizen app</h1>
     <p>This is the mobile app for citizens: explore offline, check a site, report an unlisted stone and follow your cases. On a phone it fills the screen.</p>
     <p class="tiny">Prototype · sample data. Your location is simulated near Bommanahalli, Bengaluru.</p>
@@ -42,7 +42,7 @@ export function screen(name, id, q) {
 const OB = { step: 0, showName: false, contact: false };
 function onboard() {
   let html;
-  if (OB.step === 0) html = `<div class="m-pad m-hero"><span class="hero-icon">${icon('map', 56)}</span><h1 class="m-title">BhuVazhi</h1><div class="kn-sub big" lang="kn">ಭೂವಳಿ</div><p class="lead">${esc(t('tagline'))}</p>
+  if (OB.step === 0) html = `<div class="m-pad m-hero"><span class="hero-mark">${mark(84)}</span><h1 class="m-title">BhuVazhi</h1><div class="kn-sub big" lang="kn">ಭೂವಳಿ</div><p class="lead">${esc(t('tagline'))}</p>
     <p class="sub">${esc(t('chooseLang'))}</p><div class="seg big"><button type="button" class="${kn() ? 'on' : ''}" data-act="setLang" data-l="kn" lang="kn">ಕನ್ನಡ</button><button type="button" class="${!kn() ? 'on' : ''}" data-act="setLang" data-l="en">English</button></div>
     <button type="button" class="btn btn-p full" data-act="start">${esc(t('startExploring'))}</button><button type="button" class="btn btn-g full" data-act="contrib">${esc(t('contribute'))}</button><p class="sub tiny center">${esc(t('noAccount'))}</p></div>`;
   else if (OB.step === 1) html = `${mhead('Become a contributor')}<form class="m-pad" data-submit="code">
