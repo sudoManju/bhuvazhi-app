@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discovery map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.pinbtn{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;font:600 13px Inter,'Noto Sans Kannada',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;color:#4E5A60;font:600 11px Inter,'Noto Sans Kannada',sans-serif;background:none;border:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EDE8DD; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+
+<svg width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0" aria-hidden="true">
+<rect width="390" height="844" fill="#EDE8DD"></rect>
+<path d="M-10 260 C 80 240, 140 300, 230 270 S 360 220, 400 250" fill="none" stroke="#B9D3E0" stroke-width="10"></path>
+<ellipse cx="300" cy="420" rx="46" ry="28" fill="#C6DDE8"></ellipse>
+<ellipse cx="80" cy="610" rx="38" ry="24" fill="#C6DDE8"></ellipse>
+<path d="M0 520 L 390 450" stroke="#fff" stroke-width="9"></path>
+<path d="M180 0 L 205 844" stroke="#fff" stroke-width="11"></path>
+<path d="M0 360 L 390 390" stroke="#fff" stroke-width="6"></path>
+<path d="M40 0 L 120 844" stroke="#fff" stroke-width="5"></path>
+<path d="M330 0 L 300 844" stroke="#fff" stroke-width="5"></path>
+<rect x="140" y="180" width="60" height="44" rx="6" fill="#D5E3C8"></rect>
+<rect x="230" y="600" width="90" height="60" rx="8" fill="#D5E3C8"></rect>
+</svg>
+
+<sc-if value="{{ radiusOn }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 65px; top: 250px; width: 260px; height: 260px; border-radius: 50%; border: 2px dashed #A3431C; background: rgba(163,67,28,0.06); box-sizing: border-box"></div>
+</sc-if>
+
+<div style="position: absolute; left: 266px; top: 524px; width: 84px; height: 84px; border-radius: 50%; background: rgba(179,38,30,0.14); border: 1.5px dashed #B3261E; box-sizing: border-box"></div>
+<a href="Sensitive.dc.html" aria-label="{{ t.maskedLabel }}" style="position: absolute; left: 286px; top: 550px; min-height: 32px; padding: 0 8px; border-radius: 6px; background: #fff; color: #8E1D17; font-size: 11px; font-weight: 700; display: flex; align-items: center; text-decoration: none; border: 1px solid #E8C4C0">{{ t.masked }}</a>
+
+<div style="position: absolute; left: 187px; top: 372px; width: 16px; height: 16px; border-radius: 50%; background: #1D5FA6; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(29,95,166,0.2)"></div>
+
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+<button class="pinbtn" style="{{ p.pos }}" onClick="{{ p.pick }}" aria-label="{{ p.name }}">
+<sc-if value="{{ p.isAsi }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#1D5FA6" stroke="#fff" stroke-width="2.5"></circle></svg></sc-if>
+<sc-if value="{{ p.isState }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="3" fill="#9A5300" stroke="#fff" stroke-width="2.5"></rect></svg></sc-if>
+<sc-if value="{{ p.isUnprot }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="#fff" stroke="{{ p.ringColor }}" stroke-width="3.5" stroke-dasharray="{{ p.dash }}"></circle></svg></sc-if>
+</button>
+</sc-for>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 8px">
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(22,35,42,0.12)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5A60" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" placeholder="{{ t.search }}" aria-label="{{ t.search }}" style="flex: 1; border: 0; outline: none; font: 15px Inter, 'Noto Sans Kannada', sans-serif; background: transparent; min-width: 0">
+</label>
+<button onClick="{{ toggleLang }}" aria-label="Switch language" style="width: 56px; height: 48px; border-radius: 12px; border: 0; background: #16232A; color: #fff; font: 700 14px Inter, 'Noto Sans Kannada', sans-serif; cursor: pointer">{{ t.langBtn }}</button>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="chip" onClick="{{ toggleRadius }}" aria-pressed="{{ radiusOn }}" style="{{ radiusChip }}">{{ t.radius }}</button>
+<button class="chip" onClick="{{ togglePending }}" aria-pressed="{{ showPending }}" style="{{ pendingChip }}">{{ t.pending }}</button>
+<button class="chip" style="border: 1px solid #DAD5CB; background: #fff; color: #16232A">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>{{ t.layers }}</button>
+</div>
+</div>
+
+<div style="position: absolute; left: 12px; right: 12px; bottom: 76px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(22,35,42,0.18); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start">
+<div style="min-width: 0">
+<div style="font: 700 17px 'Space Grotesk', 'Noto Sans Kannada', sans-serif; line-height: 1.25">{{ sel.name }}</div>
+<div style="font-size: 13px; color: #4E5A60; margin-top: 2px">{{ sel.meta }}</div>
+</div>
+<button onClick="{{ clearSel }}" aria-label="Close" style="width: 44px; height: 44px; margin: -10px -12px 0 0; border: 0; background: none; cursor: pointer; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5A60" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="{{ sel.tierStyle }}">{{ sel.tier }}</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F1EEE7; font-size: 12px; font-weight: 600; color: #2A363C">{{ sel.prot }}</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F1EEE7; font-size: 12px; font-weight: 600; color: #2A363C">{{ sel.srcs }}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="Site.dc.html" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #A3431C; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none">{{ t.open }}</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.8731,77.6216" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #DAD5CB; color: #16232A; font-weight: 700; font-size: 14px; text-decoration: none">{{ t.directions }}</a>
+</div>
+</div>
+</sc-if>
+
+<div style="background: #fff; border-radius: 16px; padding: 12px 12px 10px; box-shadow: 0 4px 14px rgba(22,35,42,0.14)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 8px; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">{{ t.era }}: {{ eraLabel }}</span>
+<span style="font-size: 12px; color: #4E5A60; white-space: nowrap">{{ countLabel }}</span>
+</div>
+<div style="display: flex; gap: 3px">
+<sc-for list="{{ eras }}" as="e" hint-placeholder-count="7">
+<button onClick="{{ e.pick }}" aria-pressed="{{ e.on }}" style="{{ e.style }}">{{ e.short }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #DAD5CB; display: flex; padding: 0 4px">
+<a class="tab" href="Discover.dc.html" style="color: #A3431C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>{{ t.tab1 }}</a>
+<a class="tab" href="Nearby.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>{{ t.tab2 }}</a>
+<a class="tab" href="Capture.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><circle cx="12" cy="13.5" r="3.5"></circle><path d="M9 7l1.5-3h3L15 7"></path></svg>{{ t.tab3 }}</a>
+<a class="tab" href="Cases.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H4z"></path><path d="M8 20h8M12 16v4"></path><path d="M9 10l3 3 3-3M12 6v7"></path></svg>{{ t.tab4 }}</a>
+<a class="tab" href="Profile.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>{{ t.tab5 }}</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { lang: 'en', radiusOn: true, showPending: false, from: 0, to: 6, sel: 0 }; }
+renderVals() {
+const s = this.state; const kn = s.lang === 'kn';
+const T = kn ? {
+search: 'ಸ್ಥಳ, ಶಾಸನ, ಗ್ರಾಮ ಹುಡುಕಿ', langBtn: 'EN', radius: '5 ಕಿಮೀ ಒಳಗೆ', pending: 'ಪರಿಶೀಲಿಸದವು', layers: 'ಪದರಗಳು', era: 'ಯುಗ', open: 'ತೆರೆಯಿರಿ', directions: 'ದಾರಿ', masked: 'ಸಂರಕ್ಷಿತ ಪ್ರದೇಶ', maskedLabel: 'ಅಪಾಯದಲ್ಲಿರುವ ತಾಣ, ಸ್ಥಳ ಮರೆಮಾಡಲಾಗಿದೆ',
+tab1: 'ಅನ್ವೇಷಿಸಿ', tab2: 'ಹತ್ತಿರ', tab3: 'ದಾಖಲಿಸಿ', tab4: 'ನನ್ನ ಪ್ರಕರಣಗಳು', tab5: 'ಪ್ರೊಫೈಲ್', sites: 'ತಾಣಗಳು',
+t1: 'ಒಂದೇ ಮೂಲ, ಪರಿಶೀಲಿಸಿಲ್ಲ', t2: 'ಉಲ್ಲೇಖಿತ ಮೂಲ', src: 'ಮೂಲಗಳು', t3: 'ವಿದ್ವಾಂಸರಿಂದ ಪರಿಶೀಲಿತ', asi: 'ASI ಸಂರಕ್ಷಿತ', st: 'ರಾಜ್ಯ ಸಂರಕ್ಷಿತ', un: 'ಅಸಂರಕ್ಷಿತ', km: 'ಕಿಮೀ'
+} : {
+search: 'Search sites, inscriptions, villages', langBtn: 'ಕನ್ನಡ', radius: 'Within 5 km', pending: 'Show unchecked', layers: 'Layers', era: 'Era', open: 'Open site', directions: 'Directions', masked: 'Protected area', maskedLabel: 'At-risk site, location hidden',
+tab1: 'Explore', tab2: 'Nearby', tab3: 'Capture', tab4: 'My cases', tab5: 'Profile', sites: 'sites',
+t1: 'Single source, unchecked', t2: 'Cited source', src: 'Sources', t3: 'Scholar verified', asi: 'ASI protected', st: 'State protected', un: 'Unprotected', km: 'km'
+};
+const ERAS = kn ? ['6ನೇ ಶ. ಪೂರ್ವ', 'ಕದಂಬ-ಗಂಗ', 'ಚಾಲುಕ್ಯ', 'ಗಂಗ-ಚೋಳ', 'ಹೊಯ್ಸಳ', 'ವಿಜಯನಗರ', 'ನಂತರದ'] : ['Pre-6th C.', 'Kadamba-Ganga', 'Chalukya', 'Ganga-Chola', 'Hoysala', 'Vijayanagara', 'Later'];
+const SHORT = kn ? ['ಪೂರ್ವ', 'ಗಂಗ', 'ಚಾಲು.', 'ಚೋಳ', 'ಹೊಯ್.', 'ವಿಜ.', 'ನಂತರ'] : ['Pre-6', 'Ganga', 'Chalu.', 'Chola', 'Hoys.', 'Vijay.', 'Later'];
+const SITES = [
+{ en: 'Panchalingeshwara Temple, Begur', kn: 'ಪಂಚಲಿಂಗೇಶ್ವರ ದೇವಾಲಯ, ಬೇಗೂರು', x: 232, y: 432, era: 1, prot: 'st', tier: 2, d: 1.8, src: 4 },
+{ en: 'Hero stone, Hulimavu', kn: 'ವೀರಗಲ್ಲು, ಹುಳಿಮಾವು', x: 150, y: 330, era: 4, prot: 'un', tier: 1, d: 2.6, src: 2 },
+{ en: 'Kalyani, Bommanahalli', kn: 'ಕಲ್ಯಾಣಿ, ಬೊಮ್ಮನಹಳ್ಳಿ', x: 262, y: 300, era: 5, prot: 'un', tier: 3, d: 3.1, src: 3 },
+{ en: 'Inscription slab, Arakere', kn: 'ಶಾಸನ ಕಲ್ಲು, ಅರಕೆರೆ', x: 110, y: 470, era: 3, prot: 'un', tier: 2, d: 3.4, src: 1 },
+{ en: 'Chola inscription, Agara', kn: 'ಚೋಳ ಶಾಸನ, ಅಗರ', x: 252, y: 490, era: 3, prot: 'un', tier: 1, d: 2.9, src: 1 },
+{ en: 'Kempegowda Tower, Lalbagh', kn: 'ಕೆಂಪೇಗೌಡ ಗೋಪುರ, ಲಾಲ್‌ಬಾಗ್', x: 172, y: 196, era: 6, prot: 'st', tier: 2, d: 7.6, src: 3 },
+{ en: 'Tipu Sultan Summer Palace', kn: 'ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಬೇಸಿಗೆ ಅರಮನೆ', x: 120, y: 172, era: 6, prot: 'asi', tier: 2, d: 9.8, src: 4 },
+{ en: 'Bangalore Fort', kn: 'ಬೆಂಗಳೂರು ಕೋಟೆ', x: 82, y: 136, era: 6, prot: 'asi', tier: 2, d: 10.4, src: 5 }
+];
+const tierStyles = {
+1: 'padding: 2px 9px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-size: 12px; font-weight: 600',
+2: 'padding: 3px 9px; border-radius: 999px; background: #E6EEF8; color: #164C86; font-size: 12px; font-weight: 600',
+3: 'padding: 3px 9px; border-radius: 999px; background: #E3F1EC; color: #0F5A47; font-size: 12px; font-weight: 600'
+};
+const visible = SITES.map((x, i) => ({ ...x, i })).filter((x) => x.era >= s.from && x.era <= s.to && (!s.radiusOn || x.d <= 5) && (s.showPending || x.tier > 1));
+const pins = visible.map((x) => ({
+name: x[s.lang], pos: 'left: ' + x.x + 'px; top: ' + x.y + 'px',
+isAsi: x.prot === 'asi', isState: x.prot === 'st', isUnprot: x.prot === 'un',
+ringColor: x.tier === 1 ? '#8A5A00' : '#3F4A4F', dash: x.tier === 1 ? '4 3' : 'none',
+pick: () => this.setState({ sel: x.i })
+}));
+const selSite = s.sel === null ? null : SITES[s.sel];
+const hasSel = !!selSite && visible.some((v) => v.i === s.sel);
+const sel = selSite ? {
+name: selSite[s.lang], meta: ERAS[selSite.era] + ' · ' + selSite.d + ' ' + T.km,
+srcs: T.src + ' ' + selSite.src, tier: T['t' + selSite.tier], tierStyle: tierStyles[selSite.tier], prot: T[selSite.prot]
+} : {};
+const eras = SHORT.map((label, i) => {
+const on = i >= s.from && i <= s.to;
+return { short: label, on, style: 'flex: 1; min-width: 0; min-height: 44px; border-radius: 8px; border: 0; cursor: pointer; font: 600 10.5px Inter, \'Noto Sans Kannada\', sans-serif; padding: 0 1px; ' + (on ? 'background: #16232A; color: #fff' : 'background: #F1EEE7; color: #4E5A60'),
+pick: () => { const { from, to } = this.state; if (i < from) this.setState({ from: i }); else if (i > to) this.setState({ to: i }); else this.setState({ from: i, to: i }); } };
+});
+const on = 'border: 1px solid #16232A; background: #16232A; color: #fff';
+const off = 'border: 1px solid #DAD5CB; background: #fff; color: #16232A';
+return {
+t: T, pins, sel, hasSel, eras,
+eraLabel: s.from === s.to ? ERAS[s.from] : ERAS[s.from] + ' – ' + ERAS[s.to],
+countLabel: visible.length + ' ' + T.sites,
+radiusOn: s.radiusOn, showPending: s.showPending,
+radiusChip: s.radiusOn ? on : off, pendingChip: s.showPending ? on : off,
+toggleLang: () => this.setState({ lang: kn ? 'en' : 'kn' }),
+toggleRadius: () => this.setState({ radiusOn: !s.radiusOn }),
+togglePending: () => this.setState({ showPending: !s.showPending }),
+clearSel: () => this.setState({ sel: null })
+};
+}
+}
+</script>
+</body>
+</html>

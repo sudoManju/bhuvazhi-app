@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sensitive site, masked</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.seg{flex:1;min-height:40px;border:0;border-radius:8px;cursor:pointer;font:600 13px Inter,sans-serif}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, sans-serif; color: #16232A">
+<div style="position: absolute; inset: 0; overflow-y: auto; padding-bottom: 24px">
+
+<div style="position: relative; height: 300px; background: #EDE8DD; overflow: hidden">
+<svg width="390" height="300" viewBox="0 0 390 300" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M0 220 L390 170" stroke="#fff" stroke-width="8"></path>
+<path d="M90 0 L140 300" stroke="#fff" stroke-width="5"></path>
+<path d="M300 0 L270 300" stroke="#fff" stroke-width="5"></path>
+<ellipse cx="320" cy="250" rx="40" ry="22" fill="#C6DDE8"></ellipse>
+<path d="M195 70 L265 110 L265 190 L195 230 L125 190 L125 110Z" fill="rgba(179,38,30,0.15)" stroke="#B3261E" stroke-width="2" stroke-dasharray="6 4"></path>
+</svg>
+<sc-if value="{{ scholar }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 212px; top: 128px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #3F4A4F; box-sizing: border-box"></div>
+<div style="position: absolute; left: 140px; top: 158px; padding: 4px 8px; border-radius: 6px; background: #16232A; color: #fff; font-size: 11px; font-weight: 600">12.79xx° N, 77.70xx° E</div>
+</sc-if>
+<a href="Discover.dc.html" aria-label="Back to map" style="position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<span style="position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.92); font-size: 12px; font-weight: 600; color: #8E1D17">{{ mapNote }}</span>
+</div>
+
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 4px; background: #E9E5DC; border-radius: 10px; padding: 3px" role="group" aria-label="Prototype: view as">
+<button class="seg" onClick="{{ asPublic }}" aria-pressed="{{ public }}" style="{{ pubStyle }}">View as public</button>
+<button class="seg" onClick="{{ asScholar }}" aria-pressed="{{ scholar }}" style="{{ schStyle }}">View as scholar</button>
+</div>
+
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #A3431C">Megalith · Pre-6th C.</div>
+<h1 style="margin: 4px 0 0; font: 700 24px/1.2 'Space Grotesk', sans-serif">{{ title }}</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px">
+<span style="padding: 3px 9px; border-radius: 999px; background: #E3F1EC; color: #0F5A47; font-size: 12px; font-weight: 600">Scholar verified</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #FBE9E7; color: #8E1D17; font-size: 12px; font-weight: 600">Location protected</span>
+</div>
+</div>
+
+<sc-if value="{{ public }}" hint-placeholder-val="{{ true }}">
+<div style="background: #fff; border: 1px solid #E8C4C0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E1D17" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="font-weight: 700; font-size: 16px">Why we hide this location</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Sites like this have been dug up by treasure hunters. We show the area within about 1 km so you know it exists, but not the exact spot or directions.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Researchers can request access through their institution.</p>
+<a href="#" style="font-weight: 700; font-size: 14px; min-height: 44px; display: flex; align-items: center">Request research access</a>
+</div>
+<div style="background: #fff; border: 1px solid #E2DDD2; border-radius: 14px; padding: 16px">
+<h2 style="margin: 0 0 8px; font: 700 16px 'Space Grotesk', sans-serif">The story</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2A363C">[Verified summary of the burial site and what it tells us about early life in the region. Photos below have location data removed, and captions do not name the village.]</p>
+</div>
+<div style="padding: 12px 14px; border-radius: 12px; background: #F1EEE7; font-size: 13px; color: #3F4A4F; line-height: 1.5">No directions button, no village name, and shared links carry no coordinates.</div>
+</sc-if>
+
+<sc-if value="{{ scholar }}" hint-placeholder-val="{{ false }}">
+<div style="background: #fff; border: 1px solid #DAD5CB; border-radius: 14px; padding: 4px 16px">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EAE6DD; font-size: 14px"><span style="color: #4E5A60">Village</span><span style="font-weight: 600">[Village], Anekal taluk</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EAE6DD; font-size: 14px"><span style="color: #4E5A60">Exact point</span><span style="font-weight: 600">± 3 m</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EAE6DD; font-size: 14px"><span style="color: #4E5A60">Masked since</span><span style="font-weight: 600">14 Oct 2026</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 14px"><span style="color: #4E5A60">Reason</span><span style="font-weight: 600">Illegal digging reported</span></div>
+</div>
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #E6EEF8; color: #123F70; font-size: 13px; line-height: 1.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span>Your view of this location is logged. Do not share coordinates outside the platform.</span></div>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.79,77.70" style="min-height: 52px; border-radius: 12px; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; text-decoration: none">Directions (scholar only)</a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { scholar: false }; }
+renderVals() {
+const sc = this.state.scholar;
+const on = 'background: #fff; color: #16232A'; const off = 'background: transparent; color: #4E5A60';
+return {
+scholar: sc, public: !sc,
+title: sc ? 'Megalithic burial site, [Village]' : 'Megalithic burial site, Anekal taluk',
+mapNote: sc ? 'Exact point shown to you' : 'Shown within ~1 km',
+pubStyle: sc ? off : on, schStyle: sc ? on : off,
+asPublic: () => this.setState({ scholar: false }), asScholar: () => this.setState({ scholar: true })
+};
+}
+}
+</script>
+</body>
+</html>

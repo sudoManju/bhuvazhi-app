@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site detail with audio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.sec{background:#fff;border:1px solid #E2DDD2;border-radius:14px;padding:16px}
+.sec h2{margin:0 0 10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+.seg{flex:1;min-height:40px;border:0;border-radius:8px;cursor:pointer;font:600 13px Inter,'Noto Sans Kannada',sans-serif}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+<div style="position: absolute; inset: 0 0 0 0; overflow-y: auto; padding-bottom: 96px; box-sizing: border-box">
+
+<div style="position: relative; height: 210px; background: #7A3A1E; overflow: hidden">
+<svg width="390" height="210" viewBox="0 0 390 210" aria-hidden="true" style="position: absolute; inset: 0">
+<rect width="390" height="210" fill="#6E3419"></rect>
+<path d="M0 210 L0 170 L390 160 L390 210Z" fill="#5A2A14"></path>
+<g fill="none" stroke="#E9B48F" stroke-width="2" opacity="0.8">
+<path d="M150 170 V110 H240 V170"></path>
+<path d="M160 110 V92 H230 V110"></path>
+<path d="M170 92 V76 H220 V92"></path>
+<path d="M180 76 L195 56 L210 76"></path>
+<path d="M185 170 V138 Q195 126 205 138 V170"></path>
+<path d="M120 170 V132 H150 M240 132 H270 V170"></path>
+</g>
+</svg>
+<a href="Discover.dc.html" aria-label="Back to map" style="position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<button aria-label="Save site" style="position: absolute; right: 64px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<button aria-label="Share site" style="position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"></path></svg></button>
+<span style="position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px">Photo: Wikimedia Commons · [author] · CC-BY-SA 4.0</span>
+</div>
+
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #A3431C">Temple · Western Ganga</div>
+<h1 style="margin: 4px 0 2px; font: 700 24px/1.2 'Space Grotesk', sans-serif">Panchalingeshwara Temple, Begur</h1>
+<div style="font: 600 16px 'Noto Sans Kannada', sans-serif; color: #4E5A60">ಪಂಚಲಿಂಗೇಶ್ವರ ದೇವಾಲಯ, ಬೇಗೂರು</div>
+<div style="font-size: 13px; color: #4E5A60; margin-top: 4px">Also listed as Nageshwara Temple (Wikidata)</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px">
+<a href="#sources" style="padding: 3px 9px; border-radius: 999px; background: #E6EEF8; color: #164C86; font-size: 12px; font-weight: 600; text-decoration: none">4 sources merged</a>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F1EEE7; color: #2A363C; font-size: 12px; font-weight: 600">State protected</span>
+<span style="padding: 3px 9px; border-radius: 999px; background: #F1EEE7; color: #2A363C; font-size: 12px; font-weight: 600">1.8 km away</span>
+</div>
+</div>
+
+<div style="background: #16232A; color: #fff; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 13px; font-weight: 600; color: #F3C9AE">Listen · 90 second story</span>
+<div style="display: flex; gap: 4px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 3px">
+<button onClick="{{ setKn }}" style="{{ knBtn }}">ಕನ್ನಡ</button>
+<button onClick="{{ setEn }}" style="{{ enBtn }}">English</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<button onClick="{{ togglePlay }}" aria-label="{{ playLabel }}" style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%; border: 0; background: #E9875B; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16232A" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16232A" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></sc-if>
+</button>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 600; font-size: 15px">{{ trackTitle }}</div>
+<div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); margin: 10px 0 6px; overflow: hidden"><div style="{{ barStyle }}"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #C9D2D6"><span>{{ elapsed }}</span><span>1:30</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #E3F1EC; color: #0F5A47; font-size: 12px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>Narration verified</span>
+<span style="font-size: 12px; color: #C9D2D6">by [Scholar name], [Institution]</span>
+</div>
+<button onClick="{{ toggleTx }}" aria-expanded="{{ showTx }}" style="min-height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">{{ txLabel }}</button>
+<sc-if value="{{ showTx }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #E4E9EB">[Verified narration transcript, around 220 words, in the selected language. Written for listening at the site: what you are looking at, who built it, and why the Begur inscription matters to the history of Bengaluru.]</p>
+</sc-if>
+</div>
+
+<div class="sec">
+<h2>The story</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2A363C">A Western Ganga period temple complex with five shrines. A hero-stone inscription found here is often cited as one of the earliest written mentions of the name Bengaluru.</p>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EAE6DD; font-size: 12px; color: #4E5A60"><span>Summarised from Epigraphia Carnatica [Vol., No.] · checked by [Scholar]</span><a href="#" style="font-weight: 600">Read the original</a></div>
+</div>
+
+<div class="sec">
+<h2>Inscription</h2>
+<div style="display: flex; gap: 4px; background: #F1EEE7; border-radius: 10px; padding: 3px; margin-bottom: 12px">
+<sc-for list="{{ insTabs }}" as="it" hint-placeholder-count="3">
+<button class="seg" onClick="{{ it.pick }}" aria-pressed="{{ it.on }}" style="{{ it.style }}">{{ it.label }}</button>
+</sc-for>
+</div>
+<div style="padding: 12px; border-radius: 10px; background: #FBFAF7; border: 1px dashed #DAD5CB; font-size: 14px; line-height: 1.6; color: #2A363C; min-height: 72px">{{ insText }}</div>
+</div>
+
+<div class="sec" id="sources">
+<h2 style="margin-bottom: 4px">Sources</h2>
+<p style="margin: 0 0 12px; font-size: 13px; color: #4E5A60; line-height: 1.45">4 records describe this site. BhuVazhi links them into one page and points back to each.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ sources }}" as="sr" hint-placeholder-count="4">
+<div style="border: 1px solid #E2DDD2; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 10px; align-items: center">
+<span style="{{ sr.badgeStyle }}">{{ sr.abbr }}</span>
+<div style="min-width: 0; flex: 1"><div style="font-weight: 700; font-size: 14px">{{ sr.name }}</div><div style="font-size: 12px; color: #4E5A60">{{ sr.ref }}</div></div>
+</div>
+<div style="font-size: 13px; color: #2A363C; line-height: 1.45"><span style="color: #4E5A60">Listed as</span> {{ sr.listedAs }}</div>
+<div style="font-size: 13px; color: #2A363C; line-height: 1.45"><span style="color: #4E5A60">Gives us</span> {{ sr.gives }}</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #4E5A60"><span>{{ sr.sync }}</span><a href="#" style="font-weight: 700; font-size: 13px; min-height: 36px; display: flex; align-items: center">Open source</a></div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F0D7B8; font-size: 13px; line-height: 1.45; color: #5C3A00">Sources differ on the name. Points are within 40 m of each other, so they were merged.</div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px">
+<a href="#" style="font-weight: 600; font-size: 14px; min-height: 44px; display: flex; align-items: center">These are not the same site</a>
+<a href="#" style="font-weight: 600; font-size: 14px; min-height: 44px; display: flex; align-items: center">Suggest a source</a>
+</div>
+</div>
+
+<div class="sec">
+<h2>Condition today</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div><div style="font-weight: 700; color: #0F5A47">Intact</div><div style="font-size: 13px; color: #4E5A60">Checked 3 Nov 2026 · 3 citizen checks this year</div></div>
+<a href="Capture.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 10px; background: #16232A; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none; flex-shrink: 0">Check this site</a>
+</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #4E5A60; line-height: 1.45">Condition is the one thing BhuVazhi records itself. Urgent reports go to DAMH and the INTACH Bengaluru chapter.</p>
+</div>
+
+<div class="sec">
+<h2>Visiting</h2>
+<p style="margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: #2A363C">Open daily. Footwear off inside the shrines. The inscription stone stands in the outer courtyard.</p>
+<div style="padding: 12px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F0D7B8; font-size: 13px; line-height: 1.5; color: #5C3A00">State-protected monument. Construction near it may need permission from the Department of Archaeology, Museums and Heritage. Information only, not legal advice.</div>
+</div>
+
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; background: #fff; border-top: 1px solid #DAD5CB; display: flex; gap: 10px">
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.8731,77.6216" style="flex: 1; min-height: 52px; border-radius: 12px; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>Directions in Google Maps</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { lang: 'kn', playing: false, showTx: false, ins: 1 }; }
+renderVals() {
+const s = this.state;
+const B = (bg, fg) => 'flex-shrink: 0; width: 40px; height: 32px; border-radius: 6px; background: ' + bg + '; color: ' + fg + '; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center';
+const segOn = 'min-height: 36px; padding: 0 10px; border: 0; border-radius: 6px; cursor: pointer; font: 600 12px Inter, \'Noto Sans Kannada\', sans-serif; background: #fff; color: #16232A';
+const segOff = 'min-height: 36px; padding: 0 10px; border: 0; border-radius: 6px; cursor: pointer; font: 600 12px Inter, \'Noto Sans Kannada\', sans-serif; background: transparent; color: #fff';
+const labels = ['Original', 'Transliteration', 'Translation'];
+const texts = ['[Inscription in Old Kannada script, as published]', '[Roman transliteration, as published in Epigraphia Carnatica]', '[English and Kannada translation, scholar verified]'];
+const pct = s.playing ? 38 : 0;
+return {
+playing: s.playing, paused: !s.playing, showTx: s.showTx,
+playLabel: s.playing ? 'Pause narration' : 'Play narration',
+trackTitle: s.lang === 'kn' ? 'ಬೆಂಗಳೂರಿನ ಮೊದಲ ಉಲ್ಲೇಖ' : 'The first mention of Bengaluru',
+elapsed: s.playing ? '0:34' : '0:00',
+barStyle: 'height: 100%; width: ' + pct + '%; background: #E9875B',
+knBtn: s.lang === 'kn' ? segOn : segOff, enBtn: s.lang === 'en' ? segOn : segOff,
+setKn: () => this.setState({ lang: 'kn' }), setEn: () => this.setState({ lang: 'en' }),
+togglePlay: () => this.setState({ playing: !s.playing }),
+toggleTx: () => this.setState({ showTx: !s.showTx }),
+txLabel: s.showTx ? 'Hide transcript' : 'Read transcript',
+insTabs: labels.map((l, i) => ({ label: l, on: s.ins === i, style: s.ins === i ? 'background: #fff; color: #16232A' : 'background: transparent; color: #4E5A60', pick: () => this.setState({ ins: i }) })),
+insText: texts[s.ins],
+sources: [
+{ abbr: 'DAMH', name: 'Karnataka DAMH · KDH-GIS', ref: 'State monument [ID]', listedAs: 'Panchalingeshwara Temple, Begur', gives: 'Protection status, boundary', sync: 'Synced 2 Dec 2026', badgeStyle: B('#FFF1DE', '#6B4600') },
+{ abbr: 'WD', name: 'Wikidata', ref: 'Q[number] · Commons category', listedAs: 'Nageshwara Temple', gives: 'Coordinates, 14 photos, Kannada label', sync: 'Synced 10 Dec 2026', badgeStyle: B('#E6EEF8', '#164C86') },
+{ abbr: 'EC', name: 'Epigraphia Carnatica', ref: 'Vol. [X], [Taluk] [No.], p. [page]', listedAs: 'Begur inscription', gives: 'Inscription text and translation', sync: 'Added by [Scholar], 2026', badgeStyle: B('#E3F1EC', '#0F5A47') },
+{ abbr: 'MS', name: 'Inscription Stones of Bengaluru', ref: 'The Mythic Society · [ID]', listedAs: 'Begur hero stone', gives: 'Survival status: found, 3D scanned', sync: 'Synced 28 Nov 2026', badgeStyle: B('#F1EEE7', '#2A363C') }
+]
+};
+}
+}
+</script>
+</body>
+</html>

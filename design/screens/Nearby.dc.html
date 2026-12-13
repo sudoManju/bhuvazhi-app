@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nearby list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.sec{background:#fff;border:1px solid #E2DDD2;border-radius:14px;padding:16px;box-sizing:border-box}
+.sec h2{margin:0 0 10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.mbtn{min-height:48px;border-radius:12px;font:700 15px Inter,'Noto Sans Kannada',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;box-sizing:border-box;padding:0 14px}
+.mp{background:#A3431C;color:#fff;border:0}
+.mp:hover{color:#fff}
+.md{background:#16232A;color:#fff;border:0}
+.md:hover{color:#fff}
+.mg{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.mg:hover{color:#16232A}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:46px;border-radius:10px;border:1px solid #C9C3B6;padding:10px 12px;font:15px Inter,'Noto Sans Kannada',sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,'Noto Sans Kannada',sans-serif;color:#16232A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+<div style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; background: #fff; border-bottom: 1px solid #E2DDD2"><div><div style="font: 700 20px 'Space Grotesk', sans-serif">Nearby</div><div style="font: 600 12px 'Noto Sans Kannada', sans-serif; color: #4E5A60">ಹತ್ತಿರದ ತಾಣಗಳು</div></div><a href="Discover.dc.html" class="mbtn mg" style="min-height: 40px; font-size: 13px">Map view</a></div>
+<div style="position: absolute; top: 64px; left: 0; right: 0; bottom: 64px; overflow-y: auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div class="sec" style="display: flex; flex-direction: column; gap: 10px; background: #16232A; color: #fff; border-color: #16232A">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 700">Offline packs</span><span style="font-size: 12px; color: #C9D2D6">Works with no signal</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 14px"><span>Bengaluru Urban · 38 MB</span><span style="color: #9FD8C3; font-weight: 700">Saved · 2 Dec</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 14px"><span>Ramanagara · 21 MB</span>
+<button onClick="{{ dl }}" style="{{ dlStyle }}">{{ dlLabel }}</button></div>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<a href="Site.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Panchalingeshwara Temple, Begur</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Temple · State protected · 4 sources</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">1.8 km</span></a>
+<a href="Site.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Hero stone, Hulimavu</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Hero stone · Unprotected · single source</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">2.6 km</span></a>
+<a href="Site.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Chola inscription, Agara</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Inscription · Unprotected</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">2.9 km</span></a>
+<a href="CaseMobile.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Kalyani, Bommanahalli</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Stepped tank · protection case open</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">3.1 km</span></a>
+<a href="Sensitive.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Megalith area, Anekal taluk</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Location hidden · 1 km area</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">~9 km</span></a>
+<a href="Site.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E2DDD2; text-decoration: none; color: #16232A"><span style="width: 52px; height: 52px; border-radius: 10px; background: #E9E4D8; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 15px">Kempegowda Tower, Lalbagh</span><span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">Watchtower · State protected</span></span><span style="font-size: 13px; font-weight: 700; color: #4E5A60">7.6 km</span></a>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #DAD5CB; display: flex; padding: 0 4px">
+<a href="Discover.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; text-decoration: none; color: #4E5A60; font: 600 11px Inter, 'Noto Sans Kannada', sans-serif"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>Explore</a>
+<a href="Nearby.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; text-decoration: none; color: #A3431C; font: 600 11px Inter, 'Noto Sans Kannada', sans-serif"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Nearby</a>
+<a href="Capture.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; text-decoration: none; color: #4E5A60; font: 600 11px Inter, 'Noto Sans Kannada', sans-serif"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><circle cx="12" cy="13.5" r="3.5"></circle><path d="M9 7l1.5-3h3L15 7"></path></svg>Capture</a>
+<a href="Cases.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; text-decoration: none; color: #4E5A60; font: 600 11px Inter, 'Noto Sans Kannada', sans-serif"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20h14M7 20v-4h10v4M8 16l1-6h6l1 6M10 10V7a2 2 0 0 1 4 0v3"></path></svg>My cases</a>
+<a href="Profile.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; text-decoration: none; color: #4E5A60; font: 600 11px Inter, 'Noto Sans Kannada', sans-serif"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sort: 0, dl: 0 }; }
+renderVals() {
+const s = this.state;
+const L = ['Closest', 'Open cases', 'Inscriptions', 'Protected'];
+const lbl = ['Download', 'Downloading 40%', 'Saved now'];
+return {
+chips: L.map((l, i) => ({ label: l, on: s.sort === i, pick: () => this.setState({ sort: i }), style: 'flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; font: 600 13px Inter, sans-serif; ' + (s.sort === i ? 'background: #16232A; color: #fff; border: 1px solid #16232A' : 'background: #fff; color: #16232A; border: 1px solid #DAD5CB') })),
+dlLabel: lbl[s.dl], dl: () => this.setState({ dl: Math.min(2, s.dl + 1) }),
+dlStyle: 'min-height: 36px; padding: 0 12px; border-radius: 8px; border: 0; cursor: pointer; font: 700 13px Inter, sans-serif; ' + (s.dl === 2 ? 'background: transparent; color: #9FD8C3' : 'background: #E9875B; color: #16232A')
+};
+}
+}
+</script>
+</body>
+</html>

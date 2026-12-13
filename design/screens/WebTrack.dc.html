@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public case tracker</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+body{background:#F6F4EF}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px;box-sizing:border-box}
+.pane h2{margin:0;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.pane h3{margin:0;font:700 15px Inter,sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#A3431C}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#A3431C;color:#fff;border:1px solid #A3431C}
+.btn-p:hover{color:#fff;background:#8C3815}
+.btn-d{background:#16232A;color:#fff;border:1px solid #16232A}
+.btn-d:hover{color:#fff}
+.btn-g{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.btn-g:hover{color:#16232A;background:#FBFAF7}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff;width:100%}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:top;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EFEBE3;font-size:14px;line-height:1.45}
+.chk:last-child{border-bottom:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,sans-serif;color:#16232A;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:42px;border-radius:8px;border:1px solid #C9C3B6;padding:8px 10px;font:14px Inter,sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.steps a{text-decoration:none;color:#16232A}
+.log{display:flex;gap:10px;font-size:13px;line-height:1.45;padding:8px 0;border-bottom:1px solid #EFEBE3}
+.log:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A; background: #F6F4EF; min-height: 1000px; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 24px; background: #fff; border-bottom: 1px solid #DAD5CB"><a href="WebHome.dc.html" style="text-decoration: none; color: #16232A; display: flex; align-items: baseline; gap: 8px"><span style="font: 700 22px 'Space Grotesk', sans-serif">BhuVazhi</span><span style="font: 600 15px 'Noto Sans Kannada', sans-serif; color: #4E5A60">ಭೂವழಿ</span></a><nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto"><a href="WebHome.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Explore map</a><a href="WebReport.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Report a site</a><a href="WebTrack.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #A3431C; background: #FFF1E8">Track a case</a></nav><button style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DAD5CB; background: #fff; font: 700 14px 'Noto Sans Kannada', Inter, sans-serif; cursor: pointer">ಕನ್ನಡ</button><a class="btn btn-d" href="SignIn.dc.html" style="min-height: 40px">Staff sign in</a></header>
+<main style="width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<form style="display: flex; gap: 8px; flex-wrap: wrap" onSubmit="{{ noSubmit }}"><label class="fld" style="flex: 1 1 320px">Case number<input value="CASE-KA-BLR-0142" style="font-family: ui-monospace, Menlo, monospace"></label><button class="btn btn-d" style="align-self: flex-end">Find case</button></form>
+<div class="pane" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
+<div style="width: 150px; flex-shrink: 0"><dc-import name="Emblem" done="{{ done }}" live="{{ live }}" size="{{ 150 }}" hint-size="150px,175px"></dc-import></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="eyebrow">CASE-KA-BLR-0142 · public view</div>
+<h1 style="margin: 0; font: 700 28px/1.2 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #F1EEE7; color: #2A363C">Bengaluru Urban</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #FFF1DE; color: #6B4600">Found by [Contributor display name]</span><span style="display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #16232A; color: #fff">{{ stage }}</span></div>
+<div style="font-size: 15px; line-height: 1.55">{{ summary }}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-p">Follow this case</button><button class="btn btn-g">Share progress card</button></div>
+</div></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #4E5A60"><span>Prototype: show the case at gate</span>
+<sc-for list="{{ jump }}" as="j" hint-placeholder-count="6"><button onClick="{{ j.go }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0" aria-label="Gates">
+<sc-for list="{{ gates }}" as="g" hint-placeholder-count="6">
+<li style="display: flex; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 32px; flex-shrink: 0"><span style="{{ g.dot }}">{{ g.mark }}</span><span style="{{ g.line }}"></span></div>
+<div style="flex: 1; min-width: 0; padding-bottom: 18px">
+<div style="display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span style="font-weight: 700; font-size: 16px">{{ g.name }}</span><span style="font: 600 13px 'Noto Sans Kannada', sans-serif; color: #4E5A60">{{ g.kn }}</span><span style="font-size: 13px; color: #4E5A60">{{ g.when }}</span></div>
+<div style="font-size: 14px; line-height: 1.55; color: #2A363C; margin-top: 2px">{{ g.text }}</div>
+</div></li>
+</sc-for>
+</ol>
+<div class="pane" style="display: flex; flex-direction: column; gap: 10px">
+<h2>Official references</h2>
+<div class="sub">Numbers from government portals, recorded so anyone can follow up.</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 14px">
+<div><div style="font-size: 12px; color: #4E5A60">Department file</div><div style="font-weight: 700">[DAMH file no.]</div></div>
+<div><div style="font-size: 12px; color: #4E5A60">iPGRS acknowledgement</div><div style="font-weight: 700">[iPGRS ack no.]</div></div>
+<div><div style="font-size: 12px; color: #4E5A60">Gazette notification</div><div style="font-weight: 700">Not yet</div></div>
+</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F0D7B8; font-size: 14px; color: #5C3A00"><span style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>The exact location stays hidden until a custodian is assigned.</span><a href="Escalate.dc.html" style="margin-left: auto; font-weight: 700">Case stuck? File a grievance</a></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { gate: 4 }; }
+renderVals() {
+const g = this.state.gate;
+const G = [
+['Triage', 'ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ', '14 to 16 Nov', 'Photos checked and no existing record found nearby.'],
+['Revenue check', 'ಕಂದಾಯ ಪರಿಶೀಲನೆ', '16 to 27 Nov', 'The Tahsildar confirmed the land is government tank bed.'],
+['Scholar review', 'ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ', '27 Nov to 3 Dec', 'Two scholars dated it to the 12th to 13th century.'],
+['Government action', 'ಸರ್ಕಾರದ ಕ್ರಮ', 'Since 3 Dec', 'Proposal sent to the Department of Archaeology, Museums and Heritage to protect it.'],
+['Custody assigned', 'ಸುಪರ್ದಿ ನಿಯೋಜನೆ', 'Next', 'A custodian takes charge and decides when the location can be shown.'],
+['Discovery live', 'ಸಾರ್ವಜನಿಕ ಅನ್ವೇಷಣೆ', 'Last', 'The site gets a public page, directions and a place in tourism listings.']];
+const done = g === 6 ? 5 : g - 1;
+const summary = g === 6 ? 'Protected, cared for and now on the public map. All five pieces of the emblem are in place.' : 'Now at gate ' + g + ' of 6: ' + G[g - 1][0].toLowerCase() + '. ' + done + ' of 5 emblem pieces are in place.';
+return {
+done: done, live: g === 6, stage: G[g - 1][0], summary: summary, noSubmit: (e) => e.preventDefault(),
+jump: [1,2,3,4,5,6].map((n) => ({ n: n, on: n === g, go: () => this.setState({ gate: n }), style: 'width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font: 700 13px Inter, sans-serif; ' + (n === g ? 'background: #16232A; color: #fff; border: 1px solid #16232A' : 'background: #fff; color: #16232A; border: 1px solid #DAD5CB') })),
+gates: G.map((x, i) => {
+ const n = i + 1; const isDone = n < g || (g === 6 && n === 6); const isCur = n === g && g !== 6;
+ return { name: x[0], kn: x[1], when: n < g ? x[2] : (isCur ? 'In progress' : (isDone ? 'Live' : 'Not started')), text: x[3], mark: isDone ? '✓' : String(n),
+  dot: 'width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 14px Inter, sans-serif; box-sizing: border-box; ' + (isDone ? 'background: #A3431C; color: #fff' : isCur ? 'background: #fff; color: #A3431C; border: 2px solid #A3431C' : 'background: transparent; color: #4E5A60; border: 1.5px dashed #9AA3A7'),
+  line: 'flex: 1; width: 2px; min-height: 18px; background: ' + (i === 5 ? 'transparent' : (n < g ? '#A3431C' : '#D8D2C6')) };
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case gate 4, government action</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+body{background:#F6F4EF}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px;box-sizing:border-box}
+.pane h2{margin:0;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.pane h3{margin:0;font:700 15px Inter,sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#A3431C}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#A3431C;color:#fff;border:1px solid #A3431C}
+.btn-p:hover{color:#fff;background:#8C3815}
+.btn-d{background:#16232A;color:#fff;border:1px solid #16232A}
+.btn-d:hover{color:#fff}
+.btn-g{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.btn-g:hover{color:#16232A;background:#FBFAF7}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff;width:100%}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:top;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EFEBE3;font-size:14px;line-height:1.45}
+.chk:last-child{border-bottom:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,sans-serif;color:#16232A;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:42px;border-radius:8px;border:1px solid #C9C3B6;padding:8px 10px;font:14px Inter,sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.steps a{text-decoration:none;color:#16232A}
+.log{display:flex;gap:10px;font-size:13px;line-height:1.45;padding:8px 0;border-bottom:1px solid #EFEBE3}
+.log:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A; background: #F6F4EF; display: flex; flex-wrap: wrap; min-height: 1000px">
+<aside style="flex: 1 1 220px; max-width: 260px; background: #16232A; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 0 12px"><div style="font: 700 20px 'Space Grotesk', sans-serif; color: #fff">BhuVazhi</div><div style="font-size: 12px; color: #A9B6BB">Case console · Bengaluru Urban</div></div>
+<nav class="nav" aria-label="Console" style="display: flex; flex-direction: column; gap: 2px">
+<a href="CaseBoard.dc.html" aria-current="page" style="background: rgba(255,255,255,0.12); color: #fff">Case board <span style="padding: 1px 8px; border-radius: 999px; background: #E9875B; color: #16232A; font-size: 12px">23</span></a>
+<a href="Verify.dc.html">Citizen checks <span style="padding: 1px 8px; border-radius: 999px; background: #F2B8B5; color: #5A0F0B; font-size: 12px">3</span></a>
+<a href="Merge.dc.html">Merge review <span>7</span></a>
+<a href="Dossier.dc.html">Dossiers </a>
+<a href="Planner.dc.html">Planner view </a>
+</nav>
+<div style="margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 12px; line-height: 1.5; color: #C9D2D6">Signed in as [Your name]<br>State coordinator · <a href="SignIn.dc.html" style="color: #F3C9AE">Sign out</a></div>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; color: #4E5A60"><a href="CaseBoard.dc.html">Case board</a> › CASE-KA-BLR-0142</div>
+<div class="pane" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+<div style="flex-shrink: 0; width: 84px; display: flex; justify-content: center"><dc-import name="Emblem" done="{{ 3 }}" live="{{ false }}" size="{{ 84 }}" hint-size="84px,98px"></dc-import></div>
+<div style="flex: 1 1 360px; min-width: 0">
+<div class="eyebrow">CASE-KA-BLR-0142 · Gate 4 of 6 · GOVT_ACTION</div>
+<h1 style="margin: 4px 0 8px; font: 700 26px/1.2 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #F1EEE7; color: #2A363C">Bengaluru Urban · Bengaluru East taluk</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #FFF1DE; color: #6B4600">From a citizen lead</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #F1EEE7; color: #2A363C">Opened 14 Nov 2026</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E6EEF8; color: #164C86">Track A · KAMASR s.4</span></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a class="btn btn-g" href="WebTrack.dc.html">Public tracker</a>
+<a class="btn btn-d" href="Dossier.dc.html">Export dossier PDF</a>
+</div>
+</div>
+<nav class="steps" aria-label="Case gates" style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="GateTriage.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px solid #E6D3C8; background: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 50%; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Triage</span><span style="display: block; font-size: 11px; color: #4E5A60">ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ · Passed 16 Nov</span></span></a>
+<a href="GateRevenue.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px solid #E6D3C8; background: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 50%; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Revenue check</span><span style="display: block; font-size: 11px; color: #4E5A60">ಕಂದಾಯ ಪರಿಶೀಲನೆ · Passed 27 Nov</span></span></a>
+<a href="GateScholar.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px solid #E6D3C8; background: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 50%; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Scholar review</span><span style="display: block; font-size: 11px; color: #4E5A60">ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ · Passed 3 Dec</span></span></a>
+<a href="GateGovt.dc.html" aria-current="step" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 2px solid #A3431C; background: #FFF8F3"><span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #A3431C; color: #A3431C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; background: #FFF">4</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Government action</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸರ್ಕಾರದ ಕ್ರಮ · Current gate</span></span></a>
+<a href="GateCustody.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">5</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Custody assigned</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸುಪರ್ದಿ ನಿಯೋಜನೆ · Not started</span></span></a>
+<a href="GateLive.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">6</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Discovery live</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸಾರ್ವಜನಿಕ ಅನ್ವೇಷಣೆ · Not started</span></span></a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="pane" style="display: flex; flex-direction: column; gap: 12px">
+<h2>Track</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ tracks }}" as="tr" hint-placeholder-count="2">
+<button class="opt" role="radio" aria-checked="{{ tr.on }}" onClick="{{ tr.pick }}" style="{{ tr.style }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #16232A; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{ tr.on }}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3431C"></span></sc-if></span><span><span style="display: block; font-weight: 700">{{ tr.title }}</span><span class="sub" style="display: block">{{ tr.law }}</span><span style="display: block; font-size: 13px; margin-top: 4px">To: {{ tr.to }}</span></span></button>
+</sc-for></div>
+</div>
+<div class="pane" style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+<div style="width: 64px; height: 84px; border-radius: 6px; border: 1px solid #C9C3B6; background: #fff; flex-shrink: 0; display: flex; flex-direction: column; gap: 5px; padding: 10px 8px; box-sizing: border-box" aria-hidden="true"><span style="height: 5px; background: #A3431C; width: 60%"></span><span style="height: 3px; background: #CFC8BB"></span><span style="height: 3px; background: #CFC8BB"></span><span style="height: 3px; background: #CFC8BB; width: 70%"></span><span style="height: 18px; background: #E9E4D8; margin-top: 4px"></span></div>
+<div style="flex: 1 1 260px; min-width: 0"><h3>Dossier v3 · 9 pages</h3><div class="sub">Built 3 Dec from the case: cover letter for {{ to }}, site summary with exact location (restricted), photos with EXIF, revenue finding with RTC, scholar report, case log. SHA-256 [hash] printed on every page.</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn btn-g" href="Dossier.dc.html">Preview</a><a class="btn btn-d" href="Dossier.dc.html">Download PDF</a></div>
+</div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><h2>Sent to the department</h2><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E3F1EC; color: #0F5A47">Acknowledged</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13px">
+<div><div style="color: #4E5A60">Secure link sent</div><div style="font-weight: 700">3 Dec 2026</div></div>
+<div><div style="color: #4E5A60">Opened</div><div style="font-weight: 700">4 Dec 2026</div></div>
+<div><div style="color: #4E5A60">Department file no.</div><div style="font-weight: 700">[DAMH file no.]</div></div>
+</div>
+<div class="sub">Next step on their side: a preliminary notification of intent to protect, open for objections for two months, then the final notification.</div>
+<a class="btn btn-g" href="Officer.dc.html" style="align-self: flex-start">See what the officer sees</a>
+</div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 10px">
+<h2>Grievance bridge</h2>
+<div class="sub">BhuVazhi drafts the complaint and attaches the dossier. Staff or the contributor file it on the portal, then paste the acknowledgement number here so the case can follow it.</div>
+<div style="overflow-x: auto"><table class="t" style="min-width: 600px">
+<thead><tr><th scope="col">Channel</th><th scope="col">Filed</th><th scope="col">Acknowledgement</th><th scope="col">Status</th><th scope="col">Follow up</th></tr></thead>
+<tbody>
+<tr><th scope="row">iPGRS (Karnataka)</th><td>8 Dec</td><td style="font-family: ui-monospace, Menlo, monospace">[iPGRS ack no.]</td><td><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E6EEF8; color: #164C86">Forwarded to DAMH</span></td><td>22 Dec</td></tr>
+<tr><th scope="row">Janaspandana</th><td>Not filed</td><td>–</td><td>Not needed yet</td><td>–</td></tr>
+<tr><th scope="row">CPGRAMS (Union)</th><td>Not filed</td><td>–</td><td>Only for ASI referrals</td><td>–</td></tr>
+<tr><th scope="row">RTI application</th><td>Planned</td><td>–</td><td>Unlocks 30 days after the dossier</td><td>2 Jan</td></tr>
+</tbody></table></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end">
+<label class="fld" style="flex: 1 1 160px">Channel<select onChange="{{ setChannel }}"><option>Janaspandana</option><option>CPGRAMS</option><option>RTI application</option></select></label>
+<label class="fld" style="flex: 2 1 220px">Acknowledgement number<input onInput="{{ setAck }}" placeholder="Paste it as shown on the portal"></label>
+<button class="btn btn-d" onClick="{{ saveAck }}">Record</button>
+</div>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 12px; border-radius: 10px; background: #E3F1EC; color: #0F5A47; font-size: 14px; font-weight: 600">Saved {{ ackChannel }} acknowledgement {{ ackNo }}. BhuVazhi will remind you to follow up in 14 days.</div></sc-if>
+</div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 12px">
+<h2>Department outcome</h2>
+<div role="radiogroup" aria-label="Department outcome" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+<button class="opt" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #16232A; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3431C"></span></sc-if></span><span style="min-width: 0"><span style="display: block; font-weight: 700">{{ o.title }}</span><span class="sub" style="display: block; margin-top: 2px">{{ o.desc }}</span></span></button>
+</sc-for>
+</div>
+<label class="fld">Gazette notification reference<input placeholder="[Gazette no., date]"></label>
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-p" onClick="{{ confirm }}">Record outcome</button></div></sc-if>
+<sc-if value="{{ advanced }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px; border-radius: 12px; background: #E3F1EC; color: #0F5A47; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 600; line-height: 1.5">{{ toast }}</div><div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn btn-p" href="GateCustody.dc.html">Open custody</a><button class="btn btn-g" onClick="{{ undo }}">Undo</button></div></div></sc-if>
+<sc-if value="{{ closedOther }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F0D7B8; color: #5C3A00; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 600; line-height: 1.5">{{ toast }}</div><div><button class="btn btn-g" onClick="{{ undo }}">Undo</button></div></div></sc-if>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="pane" style="display: flex; flex-direction: column; gap: 6px; background: #16232A; color: #fff; border-color: #16232A"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F3C9AE">Waiting on</div><div style="font-weight: 700; font-size: 16px">Deputy Director, DAMH</div><div style="font-size: 13px; color: #C9D2D6; line-height: 1.5">Acknowledged 4 Dec. iPGRS follow-up due 22 Dec. RTI unlocks 2 Jan if nothing moves.</div></div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 8px; align-items: center; color: #8E1D17; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Exact location locked</div><div style="font: 600 14px ui-monospace, Menlo, monospace">12.9xxx° N, 77.6xxx° E</div><div class="sub">Staff and named officers see the exact point; every view is logged. The public tracker shows a 1 km area until custody is assigned.</div><a href="Sensitive.dc.html" style="font-size: 13px; font-weight: 600">How public masking looks</a></div>
+<div class="pane"><h3 style="margin-bottom: 6px">Case log</h3>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">3 Dec</span><span>Scholar verdict signed. Track A chosen.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">3 Dec</span><span>Dossier v3 built and sent by secure link.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">4 Dec</span><span>Opened and acknowledged by DAMH, file no. recorded.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">8 Dec</span><span>iPGRS complaint filed by [Coordinator]; acknowledgement saved.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">12 Dec</span><span>Contributor shared the case card (14 views).</span></div>
+<div class="sub" style="margin-top: 8px">Every action is stamped with who, when and from which link. The log is part of the dossier.</div></div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { pick: 0, done: false, track: 0, ackChannel: "Janaspandana", ackNo: "", saved: false }; }
+renderVals() {
+const s = this.state;
+const optOn = 'border: 2px solid #A3431C; background: #FFF8F3';
+const optOff = 'border: 1px solid #DAD5CB; background: #fff';
+const O = [{"title": "Final notification issued", "desc": "Record the Gazette reference. The case moves to custody.", "toast": "Notification recorded. The custodian has been sent a secure link to accept custody."}, {"title": "Department asked for more information", "desc": "Returns the case to scholar review with the department's question.", "toast": "Sent back to scholar review with the department's question attached."}, {"title": "Department declined", "desc": "Closes the track. You can switch tracks or file an RTI for the reasons.", "toast": "Track closed. Switch tracks above or file an RTI to ask for the reasons."}];
+const v = {
+opts: O.map((o, i) => ({ title: o.title, desc: o.desc, on: s.pick === i, style: s.pick === i ? optOn : optOff, pick: () => this.setState({ pick: i, done: false }) })),
+notDone: !s.done, advanced: s.done && s.pick === 0, closedOther: s.done && s.pick !== 0,
+toast: s.done ? O[s.pick].toast : '',
+confirm: () => this.setState({ done: true }), undo: () => this.setState({ done: false })
+};
+
+const T = [
+ { title: 'Track A · KAMASR 1961, s.4', law: 'Declare a protected monument (state).', to: 'Deputy Director, DAMH, Bengaluru circle' },
+ { title: 'Track B · KHRI&CE 1997, s.53', law: 'Muzrai referral for temple property.', to: 'Assistant Commissioner, Muzrai, Bengaluru Urban' }];
+v.tracks = T.map((t, i) => ({ ...t, on: s.track === i, style: s.track === i ? optOn : optOff, pick: () => this.setState({ track: i }) }));
+v.to = T[s.track].to;
+v.saved = s.saved; v.ackChannel = s.ackChannel; v.ackNo = s.ackNo || '[number]';
+v.setChannel = (e) => this.setState({ ackChannel: e.target.value, saved: false });
+v.setAck = (e) => this.setState({ ackNo: e.target.value, saved: false });
+v.saveAck = () => this.setState({ saved: true });
+
+return v;
+}
+}
+</script>
+</body>
+</html>

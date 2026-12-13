@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.sec{background:#fff;border:1px solid #E2DDD2;border-radius:14px;padding:16px;box-sizing:border-box}
+.sec h2{margin:0 0 10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.mbtn{min-height:48px;border-radius:12px;font:700 15px Inter,'Noto Sans Kannada',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;box-sizing:border-box;padding:0 14px}
+.mp{background:#A3431C;color:#fff;border:0}
+.mp:hover{color:#fff}
+.md{background:#16232A;color:#fff;border:0}
+.md:hover{color:#fff}
+.mg{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.mg:hover{color:#16232A}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:46px;border-radius:10px;border:1px solid #C9C3B6;padding:10px 12px;font:15px Inter,'Noto Sans Kannada',sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,'Noto Sans Kannada',sans-serif;color:#16232A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+<div style="height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #fff; border-bottom: 1px solid #E2DDD2; flex-shrink: 0"><a href="Cases.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="flex: 1; min-width: 0; font: 700 17px 'Space Grotesk', 'Noto Sans Kannada', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">CASE-KA-BLR-0142</div><button aria-label="Share progress card" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"></path></svg></button></div>
+<div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0px; overflow-y: auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #16232A; color: #fff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="background: #F6F4EF; border-radius: 16px; padding: 12px 18px"><dc-import name="Emblem" done="{{ done }}" live="{{ live }}" size="{{ 120 }}" hint-size="120px,140px"></dc-import></div>
+<div style="font: 700 19px/1.3 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</div>
+<div style="font-size: 14px; color: #E4E9EB">{{ headline }}</div>
+<div style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #C9D2D6"><span>Prototype: gate</span>
+<sc-for list="{{ jump }}" as="j" hint-placeholder-count="6"><button onClick="{{ j.go }}" aria-label="{{ j.label }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
+</div>
+<div class="sec" style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #A3431C">Now</div>
+<div style="font-weight: 700; font-size: 16px">{{ nowTitle }}</div>
+<div class="sub">{{ nowText }}</div>
+</div>
+<div class="sec">
+<h2>Progress</h2>
+<ol style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ gates }}" as="g" hint-placeholder-count="6">
+<li style="display: flex; gap: 12px">
+<div style="display: flex; flex-direction: column; align-items: center; width: 26px; flex-shrink: 0"><span style="{{ g.dot }}">{{ g.mark }}</span><span style="{{ g.line }}"></span></div>
+<div style="flex: 1; min-width: 0; padding-bottom: 14px"><div style="font-weight: 700; font-size: 14px">{{ g.name }} <span style="font: 600 12px 'Noto Sans Kannada', sans-serif; color: #4E5A60">{{ g.kn }}</span></div><div style="font-size: 13px; color: #4E5A60; line-height: 1.45">{{ g.when }}</div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+<div class="sec" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0">Location</h2>
+<div style="display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; color: {{ locColor }}">{{ locTitle }}</div>
+<div class="sub">{{ locText }}</div>
+</div>
+<div class="sec" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0">Official references</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4E5A60">DAMH file</span><b>[DAMH file no.]</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4E5A60">iPGRS</span><b>[iPGRS ack no.]</b></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px">
+<a class="mbtn mp" href="Capture.dc.html">Add photos or a new check</a>
+<a class="mbtn mg" href="Escalate.dc.html">Case stuck? File a grievance</a>
+<a class="mbtn mg" href="WebTrack.dc.html">Open the public tracker</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { gate: 4 }; }
+renderVals() {
+const g = this.state.gate;
+const G = [
+['Triage', 'ಪ್ರಾಥಮಿಕ', '14 to 16 Nov · photos checked, nothing listed within 150 m'],
+['Revenue check', 'ಕಂದಾಯ', '16 to 27 Nov · Tahsildar confirmed government tank land'],
+['Scholar review', 'ವಿದ್ವಾಂಸರು', '27 Nov to 3 Dec · dated to the 12th to 13th century'],
+['Government action', 'ಸರ್ಕಾರ', 'Since 3 Dec · proposal with DAMH'],
+['Custody assigned', 'ಸುಪರ್ದಿ', 'A custodian takes charge'],
+['Discovery live', 'ಅನ್ವೇಷಣೆ', 'Public page, directions and listings']];
+const NOW = [
+['A moderator is checking your photos', 'Urgent reports are checked within 24 hours.'],
+['Waiting on the Tahsildar', 'They confirm who owns the land. Due within 15 days; you can escalate after that.'],
+['Two scholars are reviewing', 'They check that it is at least 100 years old and read the inscription.'],
+['Waiting on DAMH', 'They acknowledged the proposal on 4 Dec. A follow-up on iPGRS is due 22 Dec.'],
+['A custodian is taking charge', 'DAMH accepted on 19 Dec. The local caretaker has a week to accept.'],
+['Protected and live', 'Thank you. Your find is on the map, with you credited as the person who found it.']];
+const done = g === 6 ? 5 : g - 1;
+const unlocked = g >= 5;
+return {
+done: done, live: g === 6,
+headline: g === 6 ? 'All five pieces in place. The site is live.' : done + ' of 5 pieces in place · gate ' + g + ' of 6',
+nowTitle: NOW[g - 1][0], nowText: NOW[g - 1][1],
+jump: [1,2,3,4,5,6].map((n) => ({ n: n, label: 'Show gate ' + n, on: n === g, go: () => this.setState({ gate: n }), style: 'width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font: 700 12px Inter, sans-serif; ' + (n === g ? 'background: #E9875B; color: #16232A; border: 0' : 'background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35)') })),
+gates: G.map((x, i) => { const n = i + 1; const d = n < g || g === 6; const c = n === g && g !== 6;
+ return { name: x[0], kn: x[1], when: d || c ? x[2] : 'Not started', mark: d ? '✓' : String(n),
+ dot: 'width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 12px Inter, sans-serif; box-sizing: border-box; ' + (d ? 'background: #A3431C; color: #fff' : c ? 'background: #fff; color: #A3431C; border: 2px solid #A3431C' : 'color: #4E5A60; border: 1.5px dashed #9AA3A7'),
+ line: 'flex: 1; width: 2px; min-height: 14px; background: ' + (i === 5 ? 'transparent' : (n < g ? '#A3431C' : '#D8D2C6')) }; }),
+locColor: unlocked ? '#0F5A47' : '#8E1D17',
+locTitle: unlocked ? 'Custodian decides when to show it' : 'Exact location hidden',
+locText: unlocked ? 'Custody is assigned. The exact point and directions appear once the custodian releases them.' : 'Until a custodian is assigned, others see only a 1 km area. You and the officers on the case can see the point.'
+};
+}
+}
+</script>
+</body>
+</html>

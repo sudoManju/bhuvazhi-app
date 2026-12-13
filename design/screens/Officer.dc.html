@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Officer secure link</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.sec{background:#fff;border:1px solid #E2DDD2;border-radius:14px;padding:16px;box-sizing:border-box}
+.sec h2{margin:0 0 10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.mbtn{min-height:48px;border-radius:12px;font:700 15px Inter,'Noto Sans Kannada',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;box-sizing:border-box;padding:0 14px}
+.mp{background:#A3431C;color:#fff;border:0}
+.mp:hover{color:#fff}
+.md{background:#16232A;color:#fff;border:0}
+.md:hover{color:#fff}
+.mg{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.mg:hover{color:#16232A}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:46px;border-radius:10px;border:1px solid #C9C3B6;padding:10px 12px;font:15px Inter,'Noto Sans Kannada',sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,'Noto Sans Kannada',sans-serif;color:#16232A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+<div style="position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column">
+<div style="padding: 10px 12px; background: #EAE6DD; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11px; font-weight: 700; color: #4E5A60; letter-spacing: 0.05em; text-transform: uppercase">Prototype: officer</div>
+<div style="display: flex; gap: 4px; flex-wrap: wrap">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="{{ r.style }}">{{ r.short }}</button></sc-for>
+<button onClick="{{ toggleExpired }}" aria-pressed="{{ expired }}" style="{{ expStyle }}">Expired link</button>
+</div></div>
+<div style="background: #16232A; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 700 18px 'Space Grotesk', sans-serif">BhuVazhi</span><span style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #9FD8C3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Secure link</span></div>
+<div style="font-size: 13px; color: #C9D2D6">Request for {{ role.title }}</div>
+</div>
+<sc-if value="{{ expired }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 20px 'Space Grotesk', sans-serif">This link has expired</div>
+<div class="sub" style="font-size: 14px">Links work for 14 days and only for one case. We can send a fresh one to the official number and email on record for your office.</div>
+<button class="mbtn mp">Send me a new link</button>
+<div class="sub">Not you? Forward this message to [district helpdesk email]. Nothing on this case can be changed from an expired link.</div>
+</div></sc-if>
+<sc-if value="{{ active }}" hint-placeholder-val="{{ true }}"><div style="padding: 16px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><span style="{{ b.style }}"></span></sc-for>
+</div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 20px/1.3 'Space Grotesk', sans-serif">{{ role.ask }}</div>
+<div class="sub" style="font-size: 14px">CASE-KA-BLR-0142 · Inscribed hero stone, Agara lake edge. No login or app needed. This link works for this case only, until {{ role.until }}.</div>
+<div class="sec" style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; color: #4E5A60">Sent to</div><div style="font-weight: 700">[Officer name], {{ role.title }}</div><div style="font-size: 12px; color: #4E5A60">Official mobile ending [21] · [office email]</div></div>
+<button class="mbtn mp" onClick="{{ next }}">This is me, continue</button>
+<button class="mbtn mg">Forward to a colleague in my office</button>
+</div></sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 18px 'Space Grotesk', sans-serif">The case so far</div>
+<div style="height: 150px; border-radius: 12px; background: #EDE8DD; position: relative; overflow: hidden"><svg width="100%" height="100%" viewBox="0 0 358 150" aria-hidden="true"><path d="M220 0 L358 0 L358 110 L250 80 Z" fill="#C6DDE8"></path><path d="M60 40 L220 10 L250 80 L180 130 L80 110 Z" fill="#F4E7DD" stroke="#A3431C" stroke-width="2"></path></svg><span style="position: absolute; left: 186px; top: 52px; width: 14px; height: 14px; border-radius: 50%; background: #A3431C; border: 3px solid #fff"></span><span style="position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.6); color: #fff; font-size: 11px">Exact point · shown to officers only</span></div>
+<div style="display: flex; gap: 8px"><div style="flex: 1; aspect-ratio: 4 / 3; border-radius: 10px; background: #7E6E58"></div><div style="flex: 1; aspect-ratio: 4 / 3; border-radius: 10px; background: #5C4B3B"></div></div>
+<div class="sec" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div><span style="color: #4E5A60">Village · survey no.</span> <b>Agara · Sy. No. [XX]</b></div>
+<div><span style="color: #4E5A60">Found</span> <b>14 Nov 2026, by a citizen</b></div>
+<div><span style="color: #4E5A60">So far</span> <b>{{ role.sofar }}</b></div>
+</div>
+<a class="mbtn mg" href="Dossier.dc.html">Open the dossier PDF</a>
+<button class="mbtn mp" onClick="{{ next }}">Respond</button>
+</div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 18px 'Space Grotesk', sans-serif">{{ role.formTitle }}</div>
+<div role="radiogroup" aria-label="{{ role.formTitle }}" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ answers }}" as="a" hint-placeholder-count="4">
+<button class="opt" role="radio" aria-checked="{{ a.on }}" onClick="{{ a.pick }}" style="{{ a.style }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #16232A; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{ a.on }}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3431C"></span></sc-if></span><span style="font-weight: 600">{{ a.label }}</span></button>
+</sc-for></div>
+<label class="fld">{{ role.refLabel }}<input placeholder="{{ role.refHint }}"></label>
+<div style="min-height: 52px; border-radius: 12px; border: 2px dashed #C9C3B6; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #4E5A60">{{ role.attach }}</div>
+<label class="fld">Remarks (optional)<textarea style="min-height: 70px"></textarea></label>
+<button class="mbtn mp" onClick="{{ next }}">Sign and send</button>
+<div class="sub">Your answer, name, time and this link are stamped on the case log and the dossier.</div>
+</div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding-top: 24px">
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E3F1EC"></circle><path d="M19 33l9 9 17-19" fill="none" stroke="#0F5A47" stroke-width="4"></path></svg>
+<div style="font: 700 20px 'Space Grotesk', sans-serif">Thank you. It is recorded.</div>
+<div class="sub" style="font-size: 14px">{{ role.done }}</div>
+<div class="sub">You can close this page. The link stays open for corrections until {{ role.until }}.</div>
+</div></sc-if>
+</div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { role: 0, step: 0, ans: 0, expired: false }; }
+renderVals() {
+const s = this.state;
+const R = [
+{ short: 'Tahsildar', title: 'Tahsildar, Bengaluru East', ask: 'Please confirm the land status for this heritage find (Form-R)', until: '30 Nov 2026', sofar: 'Photos checked; no listed site within 150 m', formTitle: 'Land status', answers: ['Government land', 'Private land', 'Gomala or other common land', 'Temple (Muzrai) land', 'Forest land', 'Need a field check'], refLabel: 'Survey number', refHint: 'Sy. No.', attach: 'Attach RTC (photo or PDF)', done: 'The case moves to scholar review. The contributor and the moderator have been told.' },
+{ short: 'DAMH', title: 'Deputy Director, DAMH, Bengaluru circle', ask: 'Proposal to protect a hero stone under KAMASR 1961, section 4', until: '17 Dec 2026', sofar: 'Government land confirmed; two scholars date it 12th to 13th C.', formTitle: 'Your action', answers: ['Received, under examination', 'Preliminary notification issued', 'Final notification issued', 'Need more information', 'Not taken up'], refLabel: 'Department file no. or Gazette ref.', refHint: 'As in your file', attach: 'Attach notice or letter (optional)', done: 'Your file number is on the case. We will send this same link when the next step is due.' },
+{ short: 'Muzrai', title: 'Assistant Commissioner, Muzrai', ask: 'Referral of temple property under KHRI&CE Act 1997, section 53', until: '17 Dec 2026', sofar: 'Temple land confirmed; scholar verified', formTitle: 'Your action', answers: ['Received, under examination', 'Referred to the temple committee', 'Need more information', 'Not under this department'], refLabel: 'File number', refHint: 'As in your file', attach: 'Attach order or letter (optional)', done: 'Your reference is on the case. The state coordinator will follow up through this link.' },
+{ short: 'Custodian', title: 'Assistant Director, DAMH (custodian)', ask: 'Please accept custody of a newly protected hero stone', until: '26 Dec 2026', sofar: 'Final notification issued: [Gazette ref.]', formTitle: 'Custody', answers: ['I accept custody', 'Accept, with a local caretaker', 'Another office should hold custody'], refLabel: 'Local caretaker (if any)', refHint: 'Name of body', attach: 'Add baseline condition photos', done: 'Custody is recorded. You decide when the exact location is shown to the public.' }];
+const r = R[s.role];
+const on = 'border: 2px solid #A3431C; background: #FFF8F3'; const off = 'border: 1px solid #DAD5CB; background: #fff';
+const chip = (b) => 'min-height: 34px; padding: 0 10px; border-radius: 8px; cursor: pointer; font: 600 12px Inter, sans-serif; ' + (b ? 'background: #16232A; color: #fff; border: 1px solid #16232A' : 'background: #fff; color: #16232A; border: 1px solid #C9C3B6');
+return {
+roles: R.map((x, i) => ({ short: x.short, on: s.role === i && !s.expired, style: chip(s.role === i && !s.expired), pick: () => this.setState({ role: i, step: 0, ans: 0, expired: false }) })),
+expired: s.expired, active: !s.expired, expStyle: chip(s.expired), toggleExpired: () => this.setState({ expired: !s.expired }),
+role: r,
+answers: r.answers.map((a, i) => ({ label: a, on: s.ans === i, style: s.ans === i ? on : off, pick: () => this.setState({ ans: i }) })),
+bars: [0,1,2,3].map((i) => ({ style: 'flex: 1; height: 5px; border-radius: 3px; background: ' + (i <= s.step ? '#A3431C' : '#DAD5CB') })),
+s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+next: () => this.setState({ step: Math.min(3, s.step + 1) })
+};
+}
+}
+</script>
+</body>
+</html>

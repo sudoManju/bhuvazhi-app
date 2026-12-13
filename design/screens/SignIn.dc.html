@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+body{background:#F6F4EF}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px;box-sizing:border-box}
+.pane h2{margin:0;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.pane h3{margin:0;font:700 15px Inter,sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#A3431C}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#A3431C;color:#fff;border:1px solid #A3431C}
+.btn-p:hover{color:#fff;background:#8C3815}
+.btn-d{background:#16232A;color:#fff;border:1px solid #16232A}
+.btn-d:hover{color:#fff}
+.btn-g{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.btn-g:hover{color:#16232A;background:#FBFAF7}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff;width:100%}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:top;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EFEBE3;font-size:14px;line-height:1.45}
+.chk:last-child{border-bottom:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,sans-serif;color:#16232A;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:42px;border-radius:8px;border:1px solid #C9C3B6;padding:8px 10px;font:14px Inter,sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.steps a{text-decoration:none;color:#16232A}
+.log{display:flex;gap:10px;font-size:13px;line-height:1.45;padding:8px 0;border-bottom:1px solid #EFEBE3}
+.log:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A; background: #F6F4EF; min-height: 800px; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 24px; background: #fff; border-bottom: 1px solid #DAD5CB"><a href="WebHome.dc.html" style="text-decoration: none; color: #16232A; display: flex; align-items: baseline; gap: 8px"><span style="font: 700 22px 'Space Grotesk', sans-serif">BhuVazhi</span><span style="font: 600 15px 'Noto Sans Kannada', sans-serif; color: #4E5A60">ಭೂವழಿ</span></a><nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto"><a href="WebHome.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Explore map</a><a href="WebReport.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Report a site</a><a href="WebTrack.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Track a case</a></nav><button style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DAD5CB; background: #fff; font: 700 14px 'Noto Sans Kannada', Inter, sans-serif; cursor: pointer">ಕನ್ನಡ</button><a class="btn btn-d" href="SignIn.dc.html" style="min-height: 40px">Staff sign in</a></header>
+<main style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; width: 100%; max-width: 1080px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; align-items: flex-start">
+<div class="pane" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px">
+<h1 style="margin: 0; font: 700 28px 'Space Grotesk', sans-serif">Staff sign in</h1>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="sub" style="font-size: 15px">For moderators, scholars and state coordinators. We send a sign-in link; there is no password.</div>
+<label class="fld">Work email or phone<input placeholder="name@institution.in"></label>
+<button class="btn btn-p" onClick="{{ send }}">Send sign-in link</button>
+</div>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 14px; border-radius: 12px; background: #E3F1EC; color: #0F5A47; font-size: 15px; line-height: 1.5"><b>Check your inbox.</b> The link works once, for 15 minutes, on this browser.</div>
+<a class="btn btn-p" href="CaseBoard.dc.html">Prototype: open the link</a>
+<button class="btn btn-g" onClick="{{ reset }}">Use a different email or phone</button>
+</div>
+</sc-if>
+<div class="sub">Access is by invitation from a state coordinator. Each role sees only its districts.</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font: 700 18px 'Space Grotesk', sans-serif">Who uses what</h2>
+<div class="pane"><h3>Moderator</h3><div class="sub">Triage, revenue check, citizen checks and merges for assigned districts.</div></div>
+<div class="pane"><h3>Scholar</h3><div class="sub">Scholar review: age test, readings and track recommendation. Two sign-offs per case.</div></div>
+<div class="pane"><h3>State coordinator</h3><div class="sub">Government action, grievance bridge, custody and go-live. Invites the other roles.</div></div>
+<div class="pane" style="background: #FBFAF7"><h3>Government officers do not sign in</h3><div class="sub">Tahsildars, DAMH, ASI and Muzrai officers act from a secure single-case link sent by SMS and email. <a href="Officer.dc.html">See an officer link</a></div></div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 800}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sent: false }; }
+renderVals() {
+return { ask: !this.state.sent, sent: this.state.sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+}
+}
+</script>
+</body>
+</html>

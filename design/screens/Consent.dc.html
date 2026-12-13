@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding and consent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;min-height:44px;background:#fff;border:1px solid #DAD5CB;border-radius:12px;font-size:14px;line-height:1.45;cursor:pointer}
+.opt input{width:22px;height:22px;margin:0;flex-shrink:0;accent-color:#A3431C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<div style="height: 844px; display: flex; flex-direction: column; box-sizing: border-box">
+<div style="height: 360px; background: #16232A; position: relative; overflow: hidden">
+<svg width="390" height="360" viewBox="0 0 390 360" aria-hidden="true" style="position: absolute; inset: 0">
+<g fill="none" stroke="#E9875B" stroke-width="2" opacity="0.9">
+<path d="M150 330 V210 Q150 170 195 170 Q240 170 240 210 V330"></path>
+<path d="M165 330 V215 Q165 188 195 188 Q225 188 225 215 V330"></path>
+<path d="M172 236 H218 M172 258 H218 M172 280 H218 M172 302 H218"></path>
+</g>
+<g fill="none" stroke="#5E7A86" stroke-width="1.5"><path d="M0 330 H390"></path><path d="M40 330 L80 290 L120 330 M270 330 L310 280 L350 330"></path></g>
+</svg>
+<div style="position: absolute; left: 24px; top: 48px">
+<div style="font: 700 40px 'Space Grotesk', sans-serif; color: #fff">BhuVazhi</div>
+<div style="font: 600 24px 'Noto Sans Kannada', sans-serif; color: #F3C9AE; margin-top: 2px">ಭೂವழி</div>
+</div>
+</div>
+<div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font: 700 22px/1.3 'Space Grotesk', 'Noto Sans Kannada', sans-serif">The history around you, told by people who know it.</h1>
+<div style="font-size: 14px; font-weight: 600; color: #4E5A60">Choose language · ಭಾಷೆ ಆರಿಸಿ</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{ pickKn }}" aria-pressed="{{ isKn }}" style="{{ knStyle }}">ಕನ್ನಡ</button>
+<button onClick="{{ pickEn }}" aria-pressed="{{ isEn }}" style="{{ enStyle }}">English</button>
+</div>
+<div style="flex: 1"></div>
+<a href="Discover.dc.html" style="min-height: 52px; border-radius: 12px; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; text-decoration: none">Start exploring</a>
+<button onClick="{{ goContrib }}" style="min-height: 48px; border-radius: 12px; border: 1px solid #DAD5CB; background: #fff; color: #16232A; font: 700 15px Inter, sans-serif; cursor: pointer">I want to contribute</button>
+<p style="margin: 0; font-size: 12px; color: #4E5A60; text-align: center">No account needed to explore.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="height: 844px; display: flex; flex-direction: column">
+<div style="padding: 8px 16px; display: flex; align-items: center; gap: 4px; background: #fff; border-bottom: 1px solid #DAD5CB">
+<button onClick="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span style="font-weight: 700; font-size: 15px">Become a contributor</span>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Phone number or email
+<input type="text" inputmode="email" placeholder="+91 or name@example.com" style="min-height: 48px; border-radius: 10px; border: 1px solid #DAD5CB; padding: 0 12px; font: 15px Inter, sans-serif"></label>
+<div style="background: #fff; border: 1px solid #DAD5CB; border-radius: 14px; padding: 14px 16px">
+<div style="font-weight: 700; font-size: 15px; margin-bottom: 8px">What we keep, and why</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #2A363C">
+<li><b>Phone or email</b>: to sign you in and tell you about reviews</li>
+<li><b>Photos with location and time</b>: so scholars can find and date the site</li>
+<li><b>Not kept</b>: phone model, contacts, other photo data</li>
+</ul>
+<a href="#" style="display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; font-size: 13px">Read the full privacy notice (ಕನ್ನಡ / English)</a>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #4E5A60">Optional. You can change these any time in Profile.</div>
+<label class="opt"><input type="checkbox" checked="{{ c1 }}" onChange="{{ t1 }}"><span>Show my display name on sites I help document</span></label>
+<label class="opt"><input type="checkbox" checked="{{ c2 }}" onChange="{{ t2 }}"><span>Let verified researchers contact me about my submissions</span></label>
+<div style="padding: 12px 14px; border-radius: 12px; background: #F1EEE7; font-size: 13px; line-height: 1.5; color: #3F4A4F">Under the DPDP Act 2023 you can download or delete your data from Profile › My data. Deleting your account keeps verified heritage records but removes your name from them.</div>
+</div>
+<div style="padding: 12px 16px 16px; background: #fff; border-top: 1px solid #DAD5CB">
+<a href="Capture.dc.html" style="min-height: 52px; border-radius: 12px; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; text-decoration: none">Agree and send code</a>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { step: 1, lang: 'kn', c1: false, c2: false }; }
+renderVals() {
+const s = this.state;
+const on = 'flex: 1; min-height: 56px; border-radius: 12px; border: 2px solid #16232A; background: #16232A; color: #fff; font: 700 17px Inter, \'Noto Sans Kannada\', sans-serif; cursor: pointer';
+const off = 'flex: 1; min-height: 56px; border-radius: 12px; border: 1px solid #DAD5CB; background: #fff; color: #16232A; font: 700 17px Inter, \'Noto Sans Kannada\', sans-serif; cursor: pointer';
+return {
+s1: s.step === 1, s2: s.step === 2,
+isKn: s.lang === 'kn', isEn: s.lang === 'en',
+knStyle: s.lang === 'kn' ? on : off, enStyle: s.lang === 'en' ? on : off,
+pickKn: () => this.setState({ lang: 'kn' }), pickEn: () => this.setState({ lang: 'en' }),
+goContrib: () => this.setState({ step: 2 }), back: () => this.setState({ step: 1 }),
+c1: s.c1, c2: s.c2, t1: () => this.setState({ c1: !s.c1 }), t2: () => this.setState({ c2: !s.c2 })
+};
+}
+}
+</script>
+</body>
+</html>

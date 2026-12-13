@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public web map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+body{background:#F6F4EF}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px;box-sizing:border-box}
+.pane h2{margin:0;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.pane h3{margin:0;font:700 15px Inter,sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#A3431C}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#A3431C;color:#fff;border:1px solid #A3431C}
+.btn-p:hover{color:#fff;background:#8C3815}
+.btn-d{background:#16232A;color:#fff;border:1px solid #16232A}
+.btn-d:hover{color:#fff}
+.btn-g{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.btn-g:hover{color:#16232A;background:#FBFAF7}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff;width:100%}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:top;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EFEBE3;font-size:14px;line-height:1.45}
+.chk:last-child{border-bottom:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,sans-serif;color:#16232A;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:42px;border-radius:8px;border:1px solid #C9C3B6;padding:8px 10px;font:14px Inter,sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.steps a{text-decoration:none;color:#16232A}
+.log{display:flex;gap:10px;font-size:13px;line-height:1.45;padding:8px 0;border-bottom:1px solid #EFEBE3}
+.log:last-child{border-bottom:0}
+
+.pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A; background: #F6F4EF; min-height: 900px; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 24px; background: #fff; border-bottom: 1px solid #DAD5CB"><a href="WebHome.dc.html" style="text-decoration: none; color: #16232A; display: flex; align-items: baseline; gap: 8px"><span style="font: 700 22px 'Space Grotesk', sans-serif">BhuVazhi</span><span style="font: 600 15px 'Noto Sans Kannada', sans-serif; color: #4E5A60">ಭೂವழಿ</span></a><nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto"><a href="WebHome.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #A3431C; background: #FFF1E8">Explore map</a><a href="WebReport.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Report a site</a><a href="WebTrack.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: #16232A; ">Track a case</a></nav><button style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DAD5CB; background: #fff; font: 700 14px 'Noto Sans Kannada', Inter, sans-serif; cursor: pointer">ಕನ್ನಡ</button><a class="btn btn-d" href="SignIn.dc.html" style="min-height: 40px">Staff sign in</a></header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 0">
+<aside style="flex: 1 1 340px; max-width: 420px; background: #fff; border-right: 1px solid #DAD5CB; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid #C9C3B6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E5A60" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search sites, inscriptions, villages" aria-label="Search" style="flex: 1; border: 0; outline: none; font: 15px Inter, sans-serif; min-width: 0"></label>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.flip }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+<div style="font-size: 13px; color: #4E5A60">{{ count }} sites in view · Bengaluru Urban</div>
+<div style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto">
+<sc-for list="{{ list }}" as="it" hint-placeholder-count="6">
+<button onClick="{{ it.pick }}" aria-pressed="{{ it.on }}" style="{{ it.style }}">
+<span style="display: block; font-weight: 700; font-size: 14px">{{ it.name }}</span>
+<span style="display: block; font-size: 12px; color: #4E5A60; margin-top: 2px">{{ it.meta }}</span>
+</button>
+</sc-for>
+</div>
+</aside>
+<div style="flex: 999 1 560px; min-width: 0; position: relative; min-height: 760px; background: #EDE8DD; overflow: hidden">
+<svg width="100%" height="100%" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0">
+<rect width="1000" height="800" fill="#EDE8DD"></rect>
+<path d="M-10 250 C 200 220, 360 300, 560 260 S 880 200, 1010 240" fill="none" stroke="#B9D3E0" stroke-width="14"></path>
+<ellipse cx="720" cy="430" rx="90" ry="50" fill="#C6DDE8"></ellipse><ellipse cx="220" cy="600" rx="70" ry="40" fill="#C6DDE8"></ellipse>
+<path d="M0 520 L1000 430" stroke="#fff" stroke-width="12"></path><path d="M470 0 L520 800" stroke="#fff" stroke-width="14"></path><path d="M0 360 L1000 390" stroke="#fff" stroke-width="8"></path><path d="M120 0 L300 800" stroke="#fff" stroke-width="7"></path><path d="M860 0 L790 800" stroke="#fff" stroke-width="7"></path>
+<rect x="360" y="170" width="120" height="80" rx="8" fill="#D5E3C8"></rect><rect x="600" y="600" width="170" height="110" rx="10" fill="#D5E3C8"></rect>
+</svg>
+<div style="position: absolute; left: 690px; top: 520px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(179,38,30,0.12); border: 1.5px dashed #B3261E" aria-hidden="true"></div>
+<span style="position: absolute; left: 640px; top: 510px; padding: 4px 8px; border-radius: 6px; background: #fff; border: 1px solid #E8C4C0; color: #8E1D17; font-size: 12px; font-weight: 700">Protection case in progress</span>
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+<button class="pin" style="{{ p.pos }}" onClick="{{ p.pick }}" aria-label="{{ p.name }}">
+<sc-if value="{{ p.isAsi }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#1D5FA6" stroke="#fff" stroke-width="2.5"></circle></svg></sc-if>
+<sc-if value="{{ p.isState }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="3" fill="#9A5300" stroke="#fff" stroke-width="2.5"></rect></svg></sc-if>
+<sc-if value="{{ p.isUnprot }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="#fff" stroke="#3F4A4F" stroke-width="3.5"></circle></svg></sc-if>
+</button>
+</sc-for>
+<div style="position: absolute; left: 16px; bottom: 16px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.95); font-size: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#1D5FA6"></circle></svg>ASI protected</span>
+<span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="#9A5300"></rect></svg>State protected</span>
+<span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#fff" stroke="#3F4A4F" stroke-width="2.5"></circle></svg>Unprotected, verified</span>
+<span style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="rgba(179,38,30,0.14)" stroke="#B3261E" stroke-dasharray="2 2"></circle></svg>Location hidden (1 km area)</span>
+</div>
+<div style="position: absolute; right: 16px; top: 16px; width: 360px; max-width: calc(100% - 32px); background: #fff; border-radius: 16px; box-shadow: 0 8px 28px rgba(22,35,42,0.2); padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div class="eyebrow">{{ sel.kind }}</div>
+<h2 style="margin: 0; font: 700 21px/1.25 'Space Grotesk', sans-serif">{{ sel.name }}</h2>
+<div style="font: 600 15px 'Noto Sans Kannada', sans-serif; color: #4E5A60">{{ sel.kn }}</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 3px 9px; border-radius: 999px; background: #E6EEF8; color: #164C86; font-size: 12px; font-weight: 600">{{ sel.srcs }}</span><span style="padding: 3px 9px; border-radius: 999px; background: #F1EEE7; font-size: 12px; font-weight: 600">{{ sel.prot }}</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">{{ sel.story }}</p>
+<div style="padding: 10px 12px; border-radius: 10px; background: #FBFAF7; border: 1px solid #EAE6DD; font-size: 13px"><b>Condition:</b> {{ sel.cond }}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn btn-p" href="Site.dc.html" style="flex: 1">Open site page</a><a class="btn btn-g" href="WebReport.dc.html" style="flex: 1">Report a problem</a></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: 0, f: [true, true, true, false] }; }
+renderVals() {
+const s = this.state;
+const S = [
+{ name: 'Panchalingeshwara Temple, Begur', kn: 'ಪಂಚಲಿಂಗೇಶ್ವರ ದೇವಾಲಯ, ಬೇಗೂರು', kind: 'Temple · Western Ganga', prot: 'State protected', p: 'st', srcs: '4 sources', x: 560, y: 470, story: 'Temple complex with five shrines. An inscription here is often cited as one of the earliest written mentions of Bengaluru.', cond: 'Intact · checked 3 Nov 2026' },
+{ name: 'Bangalore Fort', kn: 'ಬೆಂಗಳೂರು ಕೋಟೆ', kind: 'Fort · Later', prot: 'ASI protected', p: 'asi', srcs: '5 sources', x: 330, y: 160, story: 'Surviving section of the 18th-century fort, with the Delhi gate and a Ganesha shrine.', cond: 'Intact · checked 28 Nov 2026' },
+{ name: 'Tipu Sultan Summer Palace', kn: 'ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಬೇಸಿಗೆ ಅರಮನೆ', kind: 'Palace · Later', prot: 'ASI protected', p: 'asi', srcs: '4 sources', x: 380, y: 230, story: 'Two-storey teak palace completed in 1791.', cond: 'Intact · checked 1 Dec 2026' },
+{ name: 'Kalyani, Bommanahalli', kn: 'ಕಲ್ಯಾಣಿ, ಬೊಮ್ಮನಹಳ್ಳಿ', kind: 'Stepped tank · Vijayanagara', prot: 'Unprotected', p: 'un', srcs: '3 sources', x: 650, y: 330, story: 'Stepped temple tank. A protection case is open after an encroachment report.', cond: 'Encroachment threat · case CASE-KA-BLR-0157' },
+{ name: 'Hero stones, Kammasandra', kn: 'ವೀರಗಲ್ಲುಗಳು, ಕಮ್ಮಸಂದ್ರ', kind: 'Hero stones · Hoysala', prot: 'State protected since 2026', p: 'st', srcs: '3 sources', x: 820, y: 600, story: 'Three hero stones protected after a citizen case went live on 2 Dec 2026.', cond: 'Intact · custodian check monthly' },
+{ name: 'Kempegowda Tower, Lalbagh', kn: 'ಕೆಂಪೇಗೌಡ ಗೋಪುರ, ಲಾಲ್‌ಬಾಗ್', kind: 'Watchtower · Vijayanagara', prot: 'State protected', p: 'st', srcs: '3 sources', x: 440, y: 330, story: 'One of the boundary towers traditionally linked to the city founder.', cond: 'Intact · checked 18 Nov 2026' }];
+const keep = (x) => (x.p === 'asi' && s.f[0]) || (x.p === 'st' && s.f[1]) || (x.p === 'un' && s.f[2]);
+const vis = S.map((x, i) => ({ ...x, i })).filter(keep);
+const L = ['ASI', 'State', 'Unprotected', 'Unchecked'];
+return {
+filters: L.map((l, i) => ({ label: l, on: s.f[i], style: 'min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; font: 600 13px Inter, sans-serif; ' + (s.f[i] ? 'background: #16232A; color: #fff; border: 1px solid #16232A' : 'background: #fff; color: #16232A; border: 1px solid #DAD5CB'), flip: () => { const n = s.f.slice(); n[i] = !n[i]; this.setState({ f: n }); } })),
+count: vis.length,
+list: vis.map((x) => ({ name: x.name, meta: x.kind + ' · ' + x.prot, on: s.sel === x.i, pick: () => this.setState({ sel: x.i }),
+  style: 'text-align: left; width: 100%; padding: 12px 14px; border-radius: 12px; cursor: pointer; font-family: Inter, sans-serif; color: #16232A; ' + (s.sel === x.i ? 'border: 2px solid #A3431C; background: #FFF8F3' : 'border: 1px solid #DAD5CB; background: #fff') })),
+pins: vis.map((x) => ({ name: x.name, pos: 'left: ' + (x.x / 10) + '%; top: ' + (x.y / 8) + '%', isAsi: x.p === 'asi', isState: x.p === 'st', isUnprot: x.p === 'un', pick: () => this.setState({ sel: x.i }) })),
+sel: S[s.sel]
+};
+}
+}
+</script>
+</body>
+</html>

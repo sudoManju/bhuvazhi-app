@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Escalate a stuck case</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.sec{background:#fff;border:1px solid #E2DDD2;border-radius:14px;padding:16px;box-sizing:border-box}
+.sec h2{margin:0 0 10px;font:700 16px 'Space Grotesk',Inter,sans-serif}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.mbtn{min-height:48px;border-radius:12px;font:700 15px Inter,'Noto Sans Kannada',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;box-sizing:border-box;padding:0 14px}
+.mp{background:#A3431C;color:#fff;border:0}
+.mp:hover{color:#fff}
+.md{background:#16232A;color:#fff;border:0}
+.md:hover{color:#fff}
+.mg{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.mg:hover{color:#16232A}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:46px;border-radius:10px;border:1px solid #C9C3B6;padding:10px 12px;font:15px Inter,'Noto Sans Kannada',sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,'Noto Sans Kannada',sans-serif;color:#16232A;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A">
+<div style="height: 60px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #fff; border-bottom: 1px solid #E2DDD2; flex-shrink: 0"><a href="CaseMobile.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16232A" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="flex: 1; min-width: 0; font: 700 17px 'Space Grotesk', 'Noto Sans Kannada', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">File a grievance</div></div>
+<div style="position: absolute; top: 60px; left: 0; right: 0; bottom: 0px; overflow-y: auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><span style="{{ b.style }}"></span></sc-for>
+</div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 14px; border-radius: 14px; background: #FBE9E7; color: #8E1D17; font-size: 14px; line-height: 1.5"><b>CASE-KA-BLR-0147 is overdue.</b> The Tahsildar, Anekal has not answered the land request for 18 days. The limit is 15.</div>
+<div style="font: 700 18px 'Space Grotesk', sans-serif">Where should it go?</div>
+<div role="radiogroup" aria-label="Channel" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ chans }}" as="c" hint-placeholder-count="4">
+<button class="opt" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #16232A; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3431C"></span></sc-if></span><span><span style="display: block; font-weight: 700">{{ c.title }}</span><span class="sub" style="display: block">{{ c.desc }}</span></span></button>
+</sc-for></div>
+</div></sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 18px 'Space Grotesk', sans-serif">We wrote it for you</div>
+<div class="sub">Check it, then copy it into {{ chan }}. The dossier PDF goes as the attachment.</div>
+<div style="padding: 14px; border-radius: 12px; background: #fff; border: 1px solid #DAD5CB; font-size: 14px; line-height: 1.6">Subject: No reply on land status for a heritage stone, Singasandra (CASE-KA-BLR-0147)<br><br>On 25 Nov a request was sent to the Tahsildar, Anekal to confirm the land status of Sy. No. [XX], where an old step well is at risk. No reply has been received in 18 days. Please direct the office to respond. The dossier is attached.<br><br>[Your name]</div>
+<div style="display: flex; gap: 8px"><button class="mbtn mg" style="flex: 1">Copy text</button><button class="mbtn mg" style="flex: 1">Dossier PDF</button></div>
+<a class="mbtn md" href="#">Open {{ chan }}</a>
+</div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font: 700 18px 'Space Grotesk', sans-serif">Paste the acknowledgement number</div>
+<div class="sub">{{ chan }} shows it after you submit. With it, we can remind you and the moderators to follow up.</div>
+<label class="fld">Acknowledgement number<input placeholder="As shown on the portal" style="font-family: ui-monospace, Menlo, monospace"></label>
+<label class="fld">Filed on<input value="13 Dec 2026"></label>
+</div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding-top: 30px">
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E3F1EC"></circle><path d="M19 33l9 9 17-19" fill="none" stroke="#0F5A47" stroke-width="4"></path></svg>
+<div style="font: 700 20px 'Space Grotesk', sans-serif">Saved on the case</div>
+<div class="sub" style="font-size: 14px">Moderators can see your {{ chan }} number. We will remind you in 14 days if nothing moves, and suggest an RTI application after 30.</div>
+<a class="mbtn mp" href="Cases.dc.html" style="align-self: stretch">Back to my cases</a>
+</div></sc-if>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="mbtn mp" onClick="{{ next }}" style="margin-top: 4px">{{ nextLabel }}</button></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { step: 0, ch: 0 }; }
+renderVals() {
+const s = this.state;
+const C = [
+{ title: 'iPGRS (Karnataka)', desc: 'State grievance system. Best for revenue and DAMH delays.', q: 'iPGRS Karnataka grievance' },
+{ title: 'Janaspandana', desc: 'Karnataka public grievance channel run with district offices.', q: 'Janaspandana Karnataka' },
+{ title: 'CPGRAMS', desc: 'Union grievance system. Use for ASI cases.', q: 'CPGRAMS' },
+{ title: 'RTI application', desc: 'Ask for the file status in writing. Rs 10 fee. Reply due in 30 days.', q: 'RTI online Karnataka' }];
+const on = 'border: 2px solid #A3431C; background: #FFF8F3'; const off = 'border: 1px solid #DAD5CB; background: #fff';
+const st = s.step;
+return {
+bars: [0,1,2,3].map((i) => ({ style: 'flex: 1; height: 5px; border-radius: 3px; background: ' + (i <= st ? '#A3431C' : '#DAD5CB') })),
+chans: C.map((c, i) => ({ title: c.title, desc: c.desc, on: s.ch === i, style: s.ch === i ? on : off, pick: () => this.setState({ ch: i }) })),
+chan: C[s.ch].title, chanQ: encodeURIComponent(C[s.ch].q),
+s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, notLast: st < 3,
+nextLabel: ['Prepare complaint', 'I have filed it', 'Save to case'][st] || '',
+next: () => this.setState({ step: Math.min(3, st + 1) })
+};
+}
+}
+</script>
+</body>
+</html>

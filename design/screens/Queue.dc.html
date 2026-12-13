@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.item{display:flex;gap:12px;padding:12px;background:#fff;border:1px solid #E2DDD2;border-radius:14px}
+.th{width:56px;height:56px;flex-shrink:0;border-radius:10px;background:#6E3419}
+.sh{margin:6px 0 0;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4E5A60}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;color:#4E5A60;font:600 11px Inter,sans-serif}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F6F4EF; font-family: Inter, sans-serif; color: #16232A">
+<div style="position: absolute; inset: 0 0 64px 0; overflow-y: auto; padding: 20px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font: 700 26px 'Space Grotesk', sans-serif">Uploads</h1>
+
+<div style="{{ bannerStyle }}">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<sc-if value="{{ offline }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B4600" stroke-width="2.2" style="flex-shrink: 0" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"></path><path d="M3 3l18 18"></path></svg></sc-if>
+<sc-if value="{{ online }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5A47" stroke-width="2.4" style="flex-shrink: 0" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+<div><div style="font-weight: 700; font-size: 15px">{{ bannerTitle }}</div><div style="font-size: 13px; line-height: 1.45; margin-top: 2px">{{ bannerText }}</div></div>
+</div>
+<sc-if value="{{ offline }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 14px; font-weight: 600">Also upload on mobile data
+<input type="checkbox" checked="{{ useData }}" onChange="{{ toggleData }}" style="width: 22px; height: 22px; accent-color: #A3431C"></label>
+<button onClick="{{ goOnline }}" style="width: 100%; min-height: 44px; margin-top: 4px; border-radius: 10px; border: 1px solid #C9A46A; background: #fff; color: #5C3A00; font: 700 14px Inter, sans-serif; cursor: pointer">Prototype: simulate Wi-Fi back</button>
+</sc-if>
+</div>
+
+<sc-if value="{{ offline }}" hint-placeholder-val="{{ true }}">
+<h2 class="sh">Waiting to upload · 3</h2>
+<div class="item"><div class="th"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Check · Hero stone, Hulimavu</div><div style="font-size: 13px; color: #4E5A60">Today 10:42 · Neglected · 2 photos · 5.1 MB</div><div style="font-size: 12px; font-weight: 600; color: #6B4600; margin-top: 4px">Saved on phone</div></div></div>
+<div class="item"><div class="th" style="background: #8A6A4A"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Condition · Kalyani, Bommanahalli</div><div style="font-size: 13px; color: #4E5A60">Today 09:15 · Encroachment threat · 2 photos</div><div style="font-size: 12px; font-weight: 600; color: #6B4600; margin-top: 4px">Saved on phone · urgent</div></div></div>
+<div class="item"><div class="th" style="background: #5C4B3B"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Lead · unlisted carved stone</div><div style="font-size: 13px; color: #4E5A60">Yesterday 17:30 · 1 photo · note</div><div style="font-size: 12px; font-weight: 600; color: #6B4600; margin-top: 4px">Saved on phone</div></div></div>
+</sc-if>
+
+<sc-if value="{{ online }}" hint-placeholder-val="{{ false }}">
+<h2 class="sh">Just uploaded · 3</h2>
+<div class="item"><div class="th"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Check · Hero stone, Hulimavu</div><div style="font-size: 13px; color: #4E5A60">Uploaded just now</div><span style="display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-size: 12px; font-weight: 600">Pending review</span></div></div>
+<div class="item"><div class="th" style="background: #8A6A4A"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Condition · Kalyani, Bommanahalli</div><div style="font-size: 13px; color: #4E5A60">Uploaded just now · district moderator alerted</div><span style="display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-size: 12px; font-weight: 600">Pending review</span></div></div>
+<div class="item"><div class="th" style="background: #5C4B3B"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Lead · unlisted carved stone</div><div style="font-size: 13px; color: #4E5A60">Uploaded just now · sent to district scholars</div><span style="display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-size: 12px; font-weight: 600">Pending review</span></div></div>
+</sc-if>
+
+<h2 class="sh">Reviewed</h2>
+<div class="item" style="flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px"><div class="th" style="background: #4A5A3A"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Check · Viragal, Kammasandra</div><div style="font-size: 13px; color: #4E5A60">Neglected · confirmed 2 Dec by [Scholar name]</div><span style="display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #E3F1EC; color: #0F5A47; font-size: 12px; font-weight: 600">Confirmed · DAMH notified</span></div></div>
+<a href="Site.dc.html" style="font-weight: 700; font-size: 14px; min-height: 44px; display: flex; align-items: center">See the site page</a>
+</div>
+<div class="item" style="flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px"><div class="th" style="background: #6A5A4A"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Lead · stone with carving, Hosur Road</div><div style="font-size: 13px; color: #4E5A60">28 Nov</div><span style="display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #FFF1DE; color: #6B4600; font-size: 12px; font-weight: 600">More info needed</span></div></div>
+<div style="padding: 10px 12px; border-radius: 10px; background: #F6F4EF; font-size: 13px; line-height: 1.5; color: #2A363C">"Could you add a close-up of the lower panel, in morning light? The script is hard to read." · Moderator</div>
+<button style="min-height: 44px; border-radius: 10px; border: 0; background: #A3431C; color: #fff; font: 700 14px Inter, sans-serif; cursor: pointer">Add photo</button>
+</div>
+<div class="item"><div class="th" style="background: #7A7064"></div><div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">Lead · old well, Singasandra</div><div style="font-size: 13px; color: #4E5A60">20 Nov</div><span style="display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #F1EEE7; color: #3F4A4F; font-size: 12px; font-weight: 600">Not added</span><div style="font-size: 13px; color: #4E5A60; margin-top: 6px; line-height: 1.45">Reason: modern structure (after 1950). Thank you for looking.</div></div></div>
+</div>
+
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #DAD5CB; display: flex; padding: 0 4px">
+<a class="tab" href="Discover.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>Explore</a>
+<a class="tab" href="Nearby.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Nearby</a>
+<a class="tab" href="Capture.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><circle cx="12" cy="13.5" r="3.5"></circle><path d="M9 7l1.5-3h3L15 7"></path></svg>Capture</a>
+<a class="tab" href="Cases.dc.html" style="color: #A3431C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H4z"></path><path d="M8 20h8M12 16v4"></path><path d="M9 10l3 3 3-3M12 6v7"></path></svg>My cases</a>
+<a class="tab" href="Profile.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { online: false, useData: false }; }
+renderVals() {
+const s = this.state;
+return {
+online: s.online, offline: !s.online, useData: s.useData,
+bannerStyle: 'padding: 14px; border-radius: 14px; ' + (s.online ? 'background: #E3F1EC; color: #0F4A3B; border: 1px solid #B9DCCF' : 'background: #FFF6EC; color: #5C3A00; border: 1px solid #F0D7B8'),
+bannerTitle: s.online ? 'All uploaded' : 'No connection · 3 waiting',
+bannerText: s.online ? 'Your 3 items reached the review team. You will be notified when a scholar reviews them.' : (s.useData ? 'Will upload as soon as any network is found.' : 'Everything is safe on this phone. It uploads by itself when you are on Wi-Fi.'),
+toggleData: () => this.setState({ useData: !s.useData }),
+goOnline: () => this.setState({ online: true })
+};
+}
+}
+</script>
+</body>
+</html>

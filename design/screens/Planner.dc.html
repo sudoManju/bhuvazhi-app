@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Civic planner overlay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.lyr{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.lyr:hover{background:#F1EEE7}
+.lyr input{width:18px;height:18px;margin:0;accent-color:#16232A}
+.ov{position:absolute;inset:0;width:100%;height:100%}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #16232A; background: #F6F4EF; min-height: 900px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; background: #16232A; color: #fff">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font: 700 20px 'Space Grotesk', sans-serif">BhuVazhi</span><span style="font-size: 13px; color: #C9D2D6">Planner view · Bruhat Bengaluru</span></div>
+<a href="CaseBoard.dc.html" style="min-height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; color: #F3C9AE; font-weight: 600; font-size: 14px">Back to case board</a>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; background: rgba(255,255,255,0.1); flex: 0 1 360px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9D2D6" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Survey number, ward, or monument" aria-label="Search parcels and monuments" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; font: 14px Inter, sans-serif; outline: none"></label>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; box-sizing: border-box">
+<aside style="flex: 1 1 240px; max-width: 280px; background: #fff; border: 1px solid #DAD5CB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+<h2 style="margin: 4px 10px 6px; font: 700 16px 'Space Grotesk', sans-serif">Layers</h2>
+<label class="lyr"><input type="checkbox" checked="{{ L.asi }}" onChange="{{ T.asi }}"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#1D5FA6"></circle></svg>ASI monuments</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.p100 }}" onChange="{{ T.p100 }}"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="rgba(179,38,30,0.25)" stroke="#B3261E"></circle></svg>Prohibited area, 100 m</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.r200 }}" onChange="{{ T.r200 }}"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="rgba(154,83,0,0.15)" stroke="#9A5300" stroke-dasharray="2 2"></circle></svg>Regulated area, 200 m</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.state }}" onChange="{{ T.state }}"><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="#9A5300"></rect></svg>State protected</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.unp }}" onChange="{{ T.unp }}"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#3F4A4F" stroke-width="2.5"></circle></svg>Unprotected, verified</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.lakes }}" onChange="{{ T.lakes }}"><svg width="16" height="16" aria-hidden="true"><rect x="1" y="4" width="14" height="8" rx="4" fill="#9CC3D6"></rect></svg>Lakes and kalyanis (KGIS)</label>
+<label class="lyr"><input type="checkbox" checked="{{ L.ward }}" onChange="{{ T.ward }}"><svg width="16" height="16" aria-hidden="true"><path d="M2 8h12" stroke="#6B5B95" stroke-width="2" stroke-dasharray="3 2"></path></svg>Ward boundaries (KGIS)</label>
+<div style="margin: 10px 10px 0; padding-top: 12px; border-top: 1px solid #EAE6DD; font-size: 12px; line-height: 1.5; color: #4E5A60">Base map: OpenStreetMap. Overlays: Bhuvan and KGIS WMS. No satellite imagery.</div>
+</aside>
+
+<section style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 620px; border-radius: 14px; overflow: hidden; border: 1px solid #DAD5CB; background: #EDE8DD">
+<svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="800" height="620" fill="#EDE8DD"></rect>
+<path d="M0 300 L800 270" stroke="#fff" stroke-width="12"></path>
+<path d="M330 0 L380 620" stroke="#fff" stroke-width="10"></path>
+<path d="M0 470 L800 520" stroke="#fff" stroke-width="7"></path>
+<path d="M600 0 L560 620" stroke="#fff" stroke-width="6"></path>
+<path d="M120 0 L170 620" stroke="#fff" stroke-width="5"></path>
+</svg>
+<sc-if value="{{ L.lakes }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="660" cy="420" rx="80" ry="46" fill="#C6DDE8"></ellipse><rect x="232" y="408" width="30" height="30" fill="#9CC3D6" stroke="#5E8FA8"></rect></svg></sc-if>
+<sc-if value="{{ L.ward }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 160 L260 140 L480 200 L800 150 M480 200 L460 620" fill="none" stroke="#6B5B95" stroke-width="2" stroke-dasharray="8 5"></path></svg></sc-if>
+<sc-if value="{{ L.r200 }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="420" cy="330" r="120" fill="rgba(154,83,0,0.10)" stroke="#9A5300" stroke-width="2" stroke-dasharray="8 6"></circle></svg></sc-if>
+<sc-if value="{{ L.p100 }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="420" cy="330" r="60" fill="rgba(179,38,30,0.18)" stroke="#B3261E" stroke-width="2"></circle></svg></sc-if>
+<svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 600 C 250 480, 380 380, 470 300 S 700 120, 790 60" fill="none" stroke="#16232A" stroke-width="5" stroke-dasharray="14 8"></path></svg>
+<sc-if value="{{ L.asi }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="420" cy="330" r="11" fill="#1D5FA6" stroke="#fff" stroke-width="3"></circle></svg></sc-if>
+<sc-if value="{{ L.state }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="190" y="200" width="20" height="20" rx="3" fill="#9A5300" stroke="#fff" stroke-width="3"></rect></svg></sc-if>
+<sc-if value="{{ L.unp }}" hint-placeholder-val="{{ true }}"><svg class="ov" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="250" cy="455" r="9" fill="#fff" stroke="#3F4A4F" stroke-width="4"></circle><circle cx="560" cy="250" r="9" fill="#fff" stroke="#3F4A4F" stroke-width="4"></circle><circle cx="680" cy="150" r="9" fill="#fff" stroke="#3F4A4F" stroke-width="4"></circle></svg></sc-if>
+<div style="position: absolute; left: 14px; top: 14px; padding: 8px 12px; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 2px 8px rgba(22,35,42,0.12); display: flex; align-items: center; gap: 8px"><svg width="22" height="8" aria-hidden="true"><path d="M0 4h22" stroke="#16232A" stroke-width="4" stroke-dasharray="7 4"></path></svg>Proposed alignment · uploaded KML</div>
+<div style="position: absolute; right: 14px; bottom: 14px; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.92); font-size: 12px; color: #2A363C">0 ──── 200 m</div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" style="border: 1px solid #DAD5CB; background: #fff; color: #16232A">Upload alignment (KML, GeoJSON, SHP)</button>
+<button class="btn" style="border: 1px solid #DAD5CB; background: #fff; color: #16232A">Draw a buffer</button>
+<button class="btn" onClick="{{ runCheck }}" style="border: 0; background: #A3431C; color: #fff">Check against heritage</button>
+</div>
+</section>
+
+<aside style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #fff; border: 1px solid #DAD5CB; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font: 700 18px 'Space Grotesk', sans-serif">Heritage check</h2>
+<sc-if value="{{ notRun }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4E5A60">Upload or draw a project footprint, then run the check to list every protected zone and recorded site it touches.</p>
+</sc-if>
+<sc-if value="{{ ran }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px; border-radius: 10px; background: #FBE9E7; color: #5A0F0B"><div style="font-weight: 700; font-size: 15px">Crosses 1 prohibited area</div><div style="font-size: 13px; margin-top: 2px">ASI monument [name] · 38 m from protected limit</div></div>
+<div style="padding: 12px; border-radius: 10px; background: #FFF1DE; color: #5C3A00"><div style="font-weight: 700; font-size: 15px">Crosses 1 regulated area</div><div style="font-size: 13px; margin-top: 2px">Same monument · 640 m of alignment inside</div></div>
+<div style="padding: 12px; border-radius: 10px; background: #F1EEE7; color: #2A363C"><div style="font-weight: 700; font-size: 15px">3 unprotected sites within 50 m</div><div style="font-size: 13px; margin-top: 2px">2 hero stones, 1 kalyani · all scholar verified</div></div>
+<div style="padding: 12px; border-radius: 10px; background: #F1EEE7; color: #2A363C"><div style="font-weight: 700; font-size: 15px">1 masked site in the area</div><div style="font-size: 13px; margin-top: 2px">Exact point visible to you · access logged</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" style="flex: 1; border: 1px solid #DAD5CB; background: #fff; color: #16232A">Export PDF</button>
+<button class="btn" style="flex: 1; border: 1px solid #DAD5CB; background: #fff; color: #16232A">Export GeoJSON</button>
+</div>
+</sc-if>
+</div>
+<div style="padding: 14px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F0D7B8; font-size: 13px; line-height: 1.5; color: #5C3A00">Information only, not legal advice. Permission for work in AMASR prohibited or regulated areas comes from the National Monuments Authority and the competent authority. Zone lines follow published data and may lag recent notifications.</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { asi: true, p100: true, r200: true, state: true, unp: true, lakes: true, ward: false, ran: true }; }
+renderVals() {
+const s = this.state; const keys = ['asi', 'p100', 'r200', 'state', 'unp', 'lakes', 'ward'];
+const L = {}; const T = {};
+keys.forEach((k) => { L[k] = s[k]; T[k] = () => this.setState({ [k]: !this.state[k] }); });
+return { L, T, ran: s.ran, notRun: !s.ran, runCheck: () => this.setState({ ran: true }) };
+}
+}
+</script>
+</body>
+</html>

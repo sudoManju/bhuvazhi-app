@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scholar verification queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#A3431C}a:hover{color:#7A2F12}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:middle;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
+.rv{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #DAD5CB;background:#fff;font:600 13px Inter,sans-serif;cursor:pointer;color:#16232A}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #16232A; background: #F6F4EF; display: flex; flex-wrap: wrap; min-height: 960px">
+
+<aside style="flex: 1 1 220px; max-width: 260px; background: #16232A; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 0 12px"><div style="font: 700 20px 'Space Grotesk', sans-serif; color: #fff">BhuVazhi</div><div style="font-size: 12px; color: #A9B6BB">Moderation · Bengaluru Urban</div></div>
+<nav class="nav" style="display: flex; flex-direction: column; gap: 2px">
+<a href="CaseBoard.dc.html">Case board <span style="padding: 1px 8px; border-radius: 999px; background: #E9875B; color: #16232A; font-size: 12px">23</span></a>
+<a href="#" style="background: rgba(255,255,255,0.12); color: #fff">Condition reports <span style="padding: 1px 8px; border-radius: 999px; background: #F2B8B5; color: #5A0F0B; font-size: 12px">3</span></a>
+<a href="#">Leads for unlisted sites <span>6</span></a>
+<a href="Merge.dc.html">Merge review <span style="padding: 1px 8px; border-radius: 999px; background: #E9875B; color: #16232A; font-size: 12px">7</span></a>
+<a href="#">Summaries to check <span>11</span></a>
+<a href="#">Sensitive sites</a>
+<a href="#">Source sync log</a>
+<a href="Planner.dc.html">Planner view</a>
+</nav>
+<div style="margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 12px; line-height: 1.5; color: #C9D2D6">Median review time this month: 6 days. Target: under 14.</div>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div><h1 style="margin: 0; font: 700 28px 'Space Grotesk', sans-serif">Citizen checks</h1><div style="font-size: 14px; color: #4E5A60; margin-top: 4px">Condition reports and leads in your districts, urgent first</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<select aria-label="District" style="min-height: 40px; border-radius: 8px; border: 1px solid #DAD5CB; padding: 0 10px; font: 14px Inter, sans-serif; background: #fff"><option>All my districts</option><option>Bengaluru Urban</option><option>Ramanagara</option></select>
+<select aria-label="Type" style="min-height: 40px; border-radius: 8px; border: 1px solid #DAD5CB; padding: 0 10px; font: 14px Inter, sans-serif; background: #fff"><option>All</option><option>Condition reports</option><option>Leads</option></select>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 460px">
+<thead><tr><th scope="col" style="width: 40%">Submission</th><th scope="col" style="width: 18%">Waiting</th><th scope="col" style="width: 24%">Flags</th><th scope="col" style="width: 18%"><br></th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 400"><div style="font-weight: 700">Kalyani, Bommanahalli</div><div style="color: #4E5A60; font-size: 12px">Intact → Encroachment threat · 2 photos</div></th><td>1 day</td><td><span style="padding: 2px 8px; border-radius: 999px; background: #FBE9E7; color: #8E1D17; font-size: 12px; font-weight: 600">Urgent</span></td><td><button class="rv" onClick="{{ pick0 }}">Review</button></td></tr>
+<tr><th scope="row" style="font-weight: 400"><div style="font-weight: 700">Inscription slab, Hulimavu tank</div><div style="color: #4E5A60; font-size: 12px">Found → Missing or destroyed · 2 photos</div></th><td>2 days</td><td><span style="padding: 2px 8px; border-radius: 999px; background: #FBE9E7; color: #8E1D17; font-size: 12px; font-weight: 600">Urgent</span></td><td><button class="rv" onClick="{{ pick1 }}">Review</button></td></tr>
+<tr><th scope="row" style="font-weight: 400"><div style="font-weight: 700">Hero stone, Hulimavu</div><div style="color: #4E5A60; font-size: 12px">Intact → Neglected · 2 photos</div></th><td>6 days</td><td><span style="padding: 2px 8px; border-radius: 999px; background: #F1EEE7; color: #3F4A4F; font-size: 12px; font-weight: 600">3 agree</span></td><td><button class="rv">Review</button></td></tr>
+<tr><th scope="row" style="font-weight: 400"><div style="font-weight: 700">Lead · carved stone near Agara</div><div style="color: #4E5A60; font-size: 12px">Not in any source · 1 photo</div></th><td>9 days</td><td><span style="padding: 2px 8px; border-radius: 999px; background: #FFF1DE; color: #6B4600; font-size: 12px; font-weight: 600">Lead</span></td><td><button class="rv" onClick="{{ pick2 }}">Review</button></td></tr>
+<tr><th scope="row" style="font-weight: 400"><div style="font-weight: 700">Panchalingeshwara Temple, Begur</div><div style="color: #4E5A60; font-size: 12px">Intact → Intact · 2 photos</div></th><td>5 days</td><td><br></td><td><button class="rv">Review</button></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pane" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ decided }}" hint-placeholder-val="{{ false }}">
+<div style="{{ toastStyle }}">{{ toast }}</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #A3431C">{{ cur.kind }}</div><h2 style="margin: 2px 0 0; font: 700 22px 'Space Grotesk', sans-serif">{{ cur.title }}</h2><div style="font-size: 13px; color: #4E5A60; margin-top: 2px">{{ cur.meta }}</div></div>
+<span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-size: 12px; font-weight: 600">Pending check</span>
+</div>
+<div style="display: flex; gap: 8px">
+<div style="flex: 1; aspect-ratio: 4 / 3; border-radius: 10px; background: #8A7A64; position: relative"><span style="position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px">{{ cur.before }}</span></div>
+<div style="flex: 1; aspect-ratio: 4 / 3; border-radius: 10px; background: #5C4B3B; position: relative"><span style="position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px">{{ cur.after }}</span></div>
+</div>
+<sc-if value="{{ cur.isLead }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F0D7B8; font-size: 13px; line-height: 1.5; color: #5C3A00">No match in DAMH, ASI, Wikidata, Mythic Society or OSM within 150 m. Find it in a published source to create a page, or plan a field visit. Leads never appear on the public map.</div>
+</sc-if>
+<sc-if value="{{ cur.isReport }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13px; color: #2A363C; line-height: 1.5">Sources for this site: <b>{{ cur.sources }}</b>. Changing the status here does not edit those sources.</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Confirmed status
+<select style="min-height: 44px; border-radius: 8px; border: 1px solid #DAD5CB; padding: 0 10px; font: 14px Inter, sans-serif; background: #fff"><option>{{ cur.status }}</option><option>Intact</option><option>Neglected</option><option>Renovation risk</option></select></label>
+<fieldset style="flex: 1 1 200px; border: 1px solid #DAD5CB; border-radius: 8px; margin: 0; padding: 6px 12px"><legend style="font-size: 13px; font-weight: 700; padding: 0 4px">Notify</legend>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 32px; font-size: 13px"><input type="checkbox" checked style="accent-color: #A3431C">DAMH district office</label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 32px; font-size: 13px"><input type="checkbox" checked style="accent-color: #A3431C">INTACH Bengaluru chapter</label>
+</fieldset>
+</div>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 10px; border: 1px solid #DAD5CB; cursor: pointer">
+<input type="checkbox" checked="{{ sensitive }}" onChange="{{ toggleSens }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #B3261E">
+<span><span style="display: block; font-weight: 700; font-size: 14px">Mark as at-risk and hide exact location</span><span style="display: block; font-size: 13px; color: #4E5A60; margin-top: 2px">Public map shows a 1 km area with no directions. Scholars and planners still see the point.</span></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Note to contributor (shown in their queue)
+<textarea rows="2" placeholder="Thank them, or say what you need" style="border-radius: 8px; border: 1px solid #DAD5CB; padding: 8px 10px; font: 14px Inter, sans-serif; resize: vertical"></textarea></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn" onClick="{{ verify }}" style="border: 0; background: #17705A; color: #fff">Confirm and publish</button>
+<button class="btn" onClick="{{ askInfo }}" style="border: 1px solid #DAD5CB; background: #fff; color: #16232A">Request more info</button>
+<button class="btn" onClick="{{ reject }}" style="border: 1px solid #DAD5CB; background: #fff; color: #8E1D17">Not accurate</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: 0, sensitive: false, decision: null }; }
+renderVals() {
+const s = this.state;
+const R = [
+{ kind: 'Condition report · Urgent', title: 'Kalyani, Bommanahalli', meta: 'Reported 11 Dec · construction, dumping · 2 of 3 recent checks agree', before: 'Last photo, Aug 2026', after: 'This report', status: 'Encroachment threat', sources: 'OSM, Wikidata', isLead: false, isReport: true },
+{ kind: 'Condition report · Urgent', title: 'Inscription slab, Hulimavu tank', meta: 'Reported 10 Dec · stone not found at the spot', before: 'Mythic Society photo', after: 'This report', status: 'Missing or destroyed', sources: 'Epigraphia Carnatica, Mythic Society', isLead: false, isReport: true },
+{ kind: 'Lead · not in any source', title: 'Carved stone near Agara', meta: 'Sent 3 Dec by a new contributor · ± 5 m', before: 'Contributor photo', after: 'Map context', status: 'Not yet a site', sources: '', isLead: true, isReport: false }
+];
+const D = { v: ['Confirmed. The site page now shows the new status, and the bodies you ticked were notified.', 'background: #E3F1EC; color: #0F4A3B'], i: ['Sent back to the contributor with your note.', 'background: #FFF1DE; color: #5C3A00'], r: ['Marked not accurate. The contributor sees your note.', 'background: #F1EEE7; color: #2A363C'] };
+const d = s.decision ? D[s.decision] : null;
+const pick = (i) => () => this.setState({ sel: i, decision: null });
+return {
+cur: R[s.sel], sensitive: s.sensitive,
+pick0: pick(0), pick1: pick(1), pick2: pick(2),
+toggleSens: () => this.setState({ sensitive: !s.sensitive }),
+decided: !!d, toast: d ? d[0] + (s.sensitive && s.decision === 'v' ? ' Location masked.' : '') : '',
+toastStyle: 'padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; ' + (d ? d[1] : ''),
+verify: () => this.setState({ decision: 'v' }), askInfo: () => this.setState({ decision: 'i' }), reject: () => this.setState({ decision: 'r' })
+};
+}
+}
+</script>
+</body>
+</html>

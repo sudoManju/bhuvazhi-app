@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BhuVazhi UX overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Noto+Sans+Kannada:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#A3431C}a:hover{color:#7A2F12}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+.card{flex:1 1 260px;min-width:0;background:#fff;border:1px solid #DAD5CB;border-radius:12px;padding:20px;box-sizing:border-box}
+.kn{font-family:'Noto Sans Kannada',Inter,sans-serif}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff}
+.t th,.t td{padding:10px 14px;border-bottom:1px solid #E7E2D8;text-align:left;vertical-align:top;font-size:14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+ol.steps{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:#2A363C}
+ol.steps li{margin-bottom:4px}
+.screenlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DAD5CB;background:#fff;text-decoration:none;font-weight:600;font-size:14px;color:#16232A}
+.screenlink:hover{border-color:#A3431C;color:#A3431C}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #16232A; background: #F6F4EF; padding: 56px 24px 80px; box-sizing: border-box">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3431C">UX design · v2 draft · 12 Dec 2026</span>
+<span style="font-size: 13px; color: #4E5A60">Karnataka pilot · Kannada + English · Web + mobile</span>
+</div>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em">BhuVazhi <span class="kn" style="font-size: 44px; color: #4E5A60; font-weight: 600">ಭೂವழி</span></h1>
+<p style="margin: 0; max-width: 860px; font-size: 19px; line-height: 1.55; color: #2A363C">BhuVazhi is a layer on top of existing heritage records. It merges ASI, Karnataka DAMH, Wikidata, Epigraphia Carnatica, Mythic Society and OpenStreetMap entries into one page per site, shows every source side by side, and adds the one thing those sources lack: current condition, reported by citizens and confirmed by scholars. This canvas covers who uses it, how it is organised, the core flows, and clickable mockups of the key screens.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="screenlink" href="Consent.dc.html">Onboarding + consent</a>
+<a class="screenlink" href="Discover.dc.html">Discovery map</a>
+<a class="screenlink" href="Site.dc.html">Site detail + audio</a>
+<a class="screenlink" href="Capture.dc.html">Check a site</a>
+<a class="screenlink" href="Queue.dc.html">Offline queue</a>
+<a class="screenlink" href="Sensitive.dc.html">Sensitive site</a>
+<a class="screenlink" href="Verify.dc.html">Citizen checks queue</a>
+<a class="screenlink" href="Merge.dc.html">Merge review</a>
+<a class="screenlink" href="Planner.dc.html">Civic planner overlay</a>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">Design principles</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card"><h3 style="margin: 0 0 8px; font-size: 18px">Every fact shows its source</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Each site page lists the records it was merged from, with IDs and links back. BhuVazhi never edits a source; it points to it.</p></div>
+<div class="card"><h3 style="margin: 0 0 8px; font-size: 18px">Listen first, read second</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Site pages open on a 90-second narration in the user's language. Academic text and citations sit one tap below.</p></div>
+<div class="card"><h3 style="margin: 0 0 8px; font-size: 18px">Works with no signal</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Capture, reports and saved districts work offline. Sync state is shown in plain words on every queued item.</p></div>
+<div class="card"><h3 style="margin: 0 0 8px; font-size: 18px">Protect before we publish</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">At-risk sites show a fuzzed area, not a point, and no directions. Precise location is visible only to verified scholars and planners.</p></div>
+<div class="card"><h3 style="margin: 0 0 8px; font-size: 18px">Bilingual by default</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2A363C">Kannada and English are equal: one toggle switches the whole app, and search matches across scripts (Begur, Bempūr, <span class="kn">ಬೇಗೂರು</span>).</p></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">User roles</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 900px">
+<thead><tr>
+<th scope="col" style="width: 16%">Role</th>
+<th scope="col" style="width: 28%">What they need</th>
+<th scope="col" style="width: 16%">Main surface</th>
+<th scope="col" style="width: 22%">Can do</th>
+<th scope="col" style="width: 18%">Sees precise location of at-risk sites</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><div style="font-weight: 700">Citizen / visitor</div><div style="font-size: 12px; color: #4E5A60; font-weight: 400">No account needed</div></th><td>Find heritage nearby, understand it quickly, get there.</td><td>Mobile app, public web</td><td>Browse, search, listen, navigate, save, share</td><td>No. Fuzzed 1 km area</td></tr>
+<tr><th scope="row"><div style="font-weight: 700">Field contributor</div><div style="font-size: 12px; color: #4E5A60; font-weight: 400">Phone or email account</div></th><td>Report the condition of sites already on the map; flag a stone no source lists.</td><td>Mobile app (offline)</td><td>Everything above, plus condition checks and leads (leads never go on the map directly)</td><td>Only for their own submissions</td></tr>
+<tr><th scope="row"><div style="font-weight: 700">Scholar moderator</div><div style="font-size: 12px; color: #4E5A60; font-weight: 400">Invited: university, INTACH, DAMH</div></th><td>Confirm condition reports, settle uncertain merges, follow up leads, check summaries.</td><td>Web moderation portal</td><td>Confirm or reject reports, merge or split records, approve summaries, set sensitivity</td><td>Yes, within assigned districts</td></tr>
+<tr><th scope="row"><div style="font-weight: 700">Civic planner</div><div style="font-size: 12px; color: #4E5A60; font-weight: 400">Invited: municipal, BDA, PWD</div></th><td>See protected zones before approving works; export for project files.</td><td>Web planner view</td><td>View statutory overlays, check a parcel or alignment, export reports</td><td>Yes, read only</td></tr>
+<tr><th scope="row"><div style="font-weight: 700">Platform admin</div><div style="font-size: 12px; color: #4E5A60; font-weight: 400">Core team</div></th><td>Run imports, manage roles and languages, handle DPDP requests.</td><td>Web admin</td><td>Data imports, role grants, audit log, takedowns, data-subject requests</td><td>Yes, all access logged</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">Information architecture</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card">
+<h3 style="margin: 0 0 4px; font-size: 18px">Mobile app: 5 tabs</h3>
+<p style="margin: 0 0 10px; font-size: 13px; color: #4E5A60">Bottom navigation, same in Kannada and English</p>
+<ol class="steps">
+<li><b>Explore</b>: map, era timeline, 5 km radius, layers, search</li>
+<li><b>Nearby</b>: list view of the same results, sorted by distance</li>
+<li><b>Check</b>: condition of a nearby known site (4 steps), or send a lead for an unlisted stone</li>
+<li><b>My queue</b>: offline outbox, sync status, review outcomes</li>
+<li><b>Profile</b>: language, saved districts for offline, consent and data controls</li>
+</ol>
+</div>
+<div class="card">
+<h3 style="margin: 0 0 4px; font-size: 18px">Site page (shared object)</h3>
+<p style="margin: 0 0 10px; font-size: 13px; color: #4E5A60">One record, rendered on mobile and web</p>
+<ol class="steps">
+<li>Header: name, type, era, protection, verification tier</li>
+<li>Audio narration (90 s) + transcript</li>
+<li>Story: summary, inscription text and transliteration</li>
+<li>Sources: every merged record side by side, with IDs, sync date and links</li>
+<li>Condition: latest status and history</li>
+<li>Visit: directions handoff, access notes, AMASR zones</li>
+</ol>
+</div>
+<div class="card">
+<h3 style="margin: 0 0 4px; font-size: 18px">Web: public + workspaces</h3>
+<p style="margin: 0 0 10px; font-size: 13px; color: #4E5A60">Workspaces appear only for the roles that have them</p>
+<ol class="steps">
+<li><b>Map</b> and <b>Search</b> (public)</li>
+<li><b>Districts</b>: State › District › Taluk › Village browse</li>
+<li><b>Moderation</b>: condition reports, leads, merge review, summaries, sensitivity</li>
+<li><b>Planner</b>: overlays, parcel and alignment check, export</li>
+<li><b>Admin</b>: source harvesters and sync log, roles, languages, audit, DPDP requests</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">Core flows</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card"><h3 style="margin: 0; font-size: 18px">1 · Discover nearby heritage</h3>
+<ol class="steps"><li>Open app: map centres on user, 5 km ring on (with location permission) or on Bengaluru (without)</li><li>Drag the era timeline; pins filter live</li><li>Tap a pin: preview card with tier and distance</li><li>Open site or tap Directions (Google Maps handoff)</li></ol>
+<p style="margin: 10px 0 0"><a href="Discover.dc.html">Open mockup</a></p></div>
+<div class="card"><h3 style="margin: 0; font-size: 18px">2 · Listen at the monument</h3>
+<ol class="steps"><li>Site page auto-offers narration in app language</li><li>Play, scrub, or read the transcript</li><li>Expand inscription: original script, transliteration, translation</li><li>Sources list shows volume and page</li></ol>
+<p style="margin: 10px 0 0"><a href="Site.dc.html">Open mockup</a></p></div>
+<div class="card"><h3 style="margin: 0; font-size: 18px">3 · Check a site's condition</h3>
+<ol class="steps"><li>Check tab: GPS matches you to known sites nearby</li><li>Pick status: Intact, Neglected, Encroachment, Renovation risk, Missing</li><li>"Do not clean" warning, then 2 photos (one lined up with the last photo)</li><li>Optional: add photos to Wikimedia Commons</li><li>Saved offline; uploads on Wi-Fi; urgent ones alert DAMH and INTACH</li><li>Not listed? Send a lead to scholars instead</li></ol>
+<p style="margin: 10px 0 0"><a href="Capture.dc.html">Open mockup</a></p></div>
+<div class="card"><h3 style="margin: 0; font-size: 18px">4 · Review an uncertain merge</h3>
+<ol class="steps"><li>Harvesters auto-merge records within 150 m with near-identical names</li><li>Unclear pairs go to a scholar: fields side by side, both points on a map</li><li>Pick which name and point the page shows; other names become "Also listed as"</li><li>Merge, keep separate, or ask a second scholar. Undoable</li></ol>
+<p style="margin: 10px 0 0"><a href="Merge.dc.html">Open mockup</a></p></div>
+<div class="card"><h3 style="margin: 0; font-size: 18px">5 · Confirm a condition report</h3>
+<ol class="steps"><li>Urgent reports first; last known photo next to the new one</li><li>Confirm the status and choose who is notified (DAMH, INTACH)</li><li>Leads: search sources for a match, or plan a field visit</li><li>Set sensitivity; fuzzing applies on publish</li></ol>
+<p style="margin: 10px 0 0"><a href="Verify.dc.html">Open mockup</a></p></div>
+<div class="card"><h3 style="margin: 0; font-size: 18px">6 · Mask a sensitive site</h3>
+<ol class="steps"><li>Moderator flags At risk (theft, treasure-hunting, vandalism)</li><li>Public sees a 1 km shaded area, no pin, no directions</li><li>Photos have GPS stripped; captions omit village</li><li>Planners and scholars see the exact point, logged</li></ol>
+<p style="margin: 10px 0 0"><a href="Sensitive.dc.html">Open mockup</a></p></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">Map and trust language</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card">
+<h3 style="margin: 0 0 12px; font-size: 18px">Pins: protection status (shape + colour)</h3>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#1D5FA6" stroke="#fff" stroke-width="2"></circle></svg><span><b>ASI</b> centrally protected (filled circle)</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="16" height="16" rx="3" fill="#9A5300" stroke="#fff" stroke-width="2"></rect></svg><span><b>State</b> protected, DAMH (filled square)</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#fff" stroke="#3F4A4F" stroke-width="3"></circle></svg><span><b>Unprotected</b> (ring)</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#B3261E" fill-opacity="0.18" stroke="#B3261E" stroke-dasharray="3 2"></circle></svg><span><b>At-risk, masked</b> (shaded area, no pin)</span></div>
+</div>
+</div>
+<div class="card">
+<h3 style="margin: 0 0 12px; font-size: 18px">Record trust (badge on every site)</h3>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #E3F1EC; color: #0F5A47; font-weight: 600; font-size: 13px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>Scholar verified</span><span>A named scholar checked the merged page</span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #E6EEF8; color: #164C86; font-weight: 600; font-size: 13px">Cited source</span><span>From ASI, DAMH, EC, gazette or Mythic Society</span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1.5px dashed #8A5A00; color: #6B4600; font-weight: 600; font-size: 13px">Single source, unchecked</span><span>Auto-imported from one open source only</span></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #4E5A60">Unchecked pins are hidden by default; "Show unchecked" reveals them with dashed rings. Citizen leads never appear as pins.</p>
+</div>
+<div class="card">
+<h3 style="margin: 0 0 12px; font-size: 18px">Era timeline stops</h3>
+<ol class="steps" style="list-style: none; padding: 0">
+<li>Pre-6th C. (megaliths, early inscriptions)</li>
+<li>Kadamba and Western Ganga (4th–10th C.)</li>
+<li>Chalukya and Rashtrakuta (6th–10th C.)</li>
+<li>Ganga-Chola (10th–12th C.)</li>
+<li>Hoysala (11th–14th C.)</li>
+<li>Vijayanagara (14th–17th C.)</li>
+<li>Nayaka, Maratha, Sultanate, Mysore (16th–19th C.)</li>
+</ol>
+<p style="margin: 8px 0 0; font-size: 13px; color: #4E5A60">A range slider, not single-select, because eras overlap.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px">Guardrails in the interface</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 760px">
+<thead><tr><th scope="col" style="width: 26%">Guardrail</th><th scope="col" style="width: 74%">Where it shows up</th></tr></thead>
+<tbody>
+<tr><th scope="row">Provenance</th><td>Every page lists its source records with IDs and sync dates; summaries name the volume they come from. Source records are never edited, and merges can be undone.</td></tr>
+<tr><th scope="row">Pending vs verified</th><td>Trust badge on pin, card, page header and share image. Condition reports show as "Report under review" until confirmed. Leads never reach the public map.</td></tr>
+<tr><th scope="row">Coordinate fuzzing</th><td>At-risk sites render as a 1 km shaded hexagon, the site page drops directions and village name, and share links carry no coordinates.</td></tr>
+<tr><th scope="row">DPDP consent</th><td>Browsing needs no account. Contributing asks for phone or email only, with separate opt-ins for public credit and research contact. Profile › My data offers export and delete.</td></tr>
+<tr><th scope="row">EXIF stripping</th><td>Capture review screen states "Device and personal data removed; location and time kept". Only GPS and timestamp survive.</td></tr>
+<tr><th scope="row">Safe handling</th><td>Before photos: "Do not clean, chalk, wet or rub the stone. Photograph it as you find it." Must be acknowledged once per session.</td></tr>
+<tr><th scope="row">AMASR zones</th><td>Site page and planner show the 100 m prohibited and 200 m regulated rings with an "Information only, not legal advice" note and a link to the competent authority.</td></tr>
+<tr><th scope="row">CC-BY-SA uploads</th><td>Licence shown on the final step. Pushing photos to Wikimedia Commons is opt-in, per check.</td></tr>
+<tr><th scope="row">Geospatial guidelines</th><td>Only approved public base maps and Bhuvan/KGIS layers; no satellite imagery layer in the public app.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card" style="flex: 1 1 460px">
+<h2 style="margin: 0 0 12px; font-size: 24px">Assumptions I made</h2>
+<ol class="steps">
+<li>Browsing is fully anonymous; an account is needed only to contribute.</li>
+<li>The fuzz radius is 1 km, shown as an area, for every site a moderator marks At risk.</li>
+<li>Citizens add only condition checks, plus leads for unlisted stones that scholars follow up (confirmed 12 Dec).</li>
+<li>Records from a single open source show as "unchecked" and are hidden by default.</li>
+<li>Navigation hands off to Google Maps; there is no in-app turn-by-turn.</li>
+<li>Planners and scholars are invited by an admin, not self-registered.</li>
+<li>The mobile app ships Kannada and English together; other languages follow in Phase 4.</li>
+<li>Visual style (stone ground, laterite accent, Space Grotesk + Inter + Noto Sans Kannada) is a first proposal, not a brand.</li>
+</ol>
+</div>
+<div class="card" style="flex: 1 1 460px">
+<h2 style="margin: 0 0 12px; font-size: 24px">Open questions for you</h2>
+<ol class="steps">
+<li>Should contributors earn visible credit (name on the site page) or stay anonymous by default?</li>
+<li>Who decides a site is At risk: moderators only, or also automatic rules (e.g. any Encroachment report)?</li>
+<li>Should Wikimedia Commons upload be on by default, or opt-in per check as drawn?</li>
+<li>Do planners need to upload their own alignments (KML/shapefile), or only view and export?</li>
+<li>Is a gamified layer (badges, district leaderboards) wanted, or does it risk noisy submissions?</li>
+<li>Will audio be recorded by scholars, by voice artists, or generated and then verified?</li>
+</ol>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

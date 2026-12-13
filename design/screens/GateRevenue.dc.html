@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case gate 2, revenue check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+body{background:#F6F4EF}
+.nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:#D6DEE1;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+.pane{background:#fff;border:1px solid #DAD5CB;border-radius:14px;padding:18px;box-sizing:border-box}
+.pane h2{margin:0;font:700 18px 'Space Grotesk',Inter,sans-serif}
+.pane h3{margin:0;font:700 15px Inter,sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#A3431C}
+.sub{font-size:13px;color:#4E5A60;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#A3431C;color:#fff;border:1px solid #A3431C}
+.btn-p:hover{color:#fff;background:#8C3815}
+.btn-d{background:#16232A;color:#fff;border:1px solid #16232A}
+.btn-d:hover{color:#fff}
+.btn-g{background:#fff;color:#16232A;border:1px solid #DAD5CB}
+.btn-g:hover{color:#16232A;background:#FBFAF7}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DAD5CB;border-radius:12px;background:#fff;width:100%}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #EAE6DD;text-align:left;vertical-align:top;font-size:13px}
+.t thead th{font-size:12px;color:#4E5A60;font-weight:700;background:#FBFAF7}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EFEBE3;font-size:14px;line-height:1.45}
+.chk:last-child{border-bottom:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font:14px Inter,sans-serif;color:#16232A;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{min-height:42px;border-radius:8px;border:1px solid #C9C3B6;padding:8px 10px;font:14px Inter,sans-serif;background:#fff;color:#16232A;box-sizing:border-box}
+.steps a{text-decoration:none;color:#16232A}
+.log{display:flex;gap:10px;font-size:13px;line-height:1.45;padding:8px 0;border-bottom:1px solid #EFEBE3}
+.log:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, 'Noto Sans Kannada', sans-serif; color: #16232A; background: #F6F4EF; display: flex; flex-wrap: wrap; min-height: 1000px">
+<aside style="flex: 1 1 220px; max-width: 260px; background: #16232A; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 0 12px"><div style="font: 700 20px 'Space Grotesk', sans-serif; color: #fff">BhuVazhi</div><div style="font-size: 12px; color: #A9B6BB">Case console · Bengaluru Urban</div></div>
+<nav class="nav" aria-label="Console" style="display: flex; flex-direction: column; gap: 2px">
+<a href="CaseBoard.dc.html" aria-current="page" style="background: rgba(255,255,255,0.12); color: #fff">Case board <span style="padding: 1px 8px; border-radius: 999px; background: #E9875B; color: #16232A; font-size: 12px">23</span></a>
+<a href="Verify.dc.html">Citizen checks <span style="padding: 1px 8px; border-radius: 999px; background: #F2B8B5; color: #5A0F0B; font-size: 12px">3</span></a>
+<a href="Merge.dc.html">Merge review <span>7</span></a>
+<a href="Dossier.dc.html">Dossiers </a>
+<a href="Planner.dc.html">Planner view </a>
+</nav>
+<div style="margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 12px; line-height: 1.5; color: #C9D2D6">Signed in as [Your name]<br>State coordinator · <a href="SignIn.dc.html" style="color: #F3C9AE">Sign out</a></div>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; color: #4E5A60"><a href="CaseBoard.dc.html">Case board</a> › CASE-KA-BLR-0142</div>
+<div class="pane" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+<div style="flex-shrink: 0; width: 84px; display: flex; justify-content: center"><dc-import name="Emblem" done="{{ 1 }}" live="{{ false }}" size="{{ 84 }}" hint-size="84px,98px"></dc-import></div>
+<div style="flex: 1 1 360px; min-width: 0">
+<div class="eyebrow">CASE-KA-BLR-0142 · Gate 2 of 6 · REVENUE_CHECK</div>
+<h1 style="margin: 4px 0 8px; font: 700 26px/1.2 'Space Grotesk', sans-serif">Inscribed hero stone, Agara lake edge</h1>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #F1EEE7; color: #2A363C">Bengaluru Urban · Bengaluru East taluk</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #FFF1DE; color: #6B4600">From a citizen lead</span><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #F1EEE7; color: #2A363C">Opened 14 Nov 2026</span></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a class="btn btn-g" href="WebTrack.dc.html">Public tracker</a>
+<a class="btn btn-d" href="Dossier.dc.html">Export dossier PDF</a>
+</div>
+</div>
+<nav class="steps" aria-label="Case gates" style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="GateTriage.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px solid #E6D3C8; background: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 50%; background: #A3431C; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Triage</span><span style="display: block; font-size: 11px; color: #4E5A60">ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ · Passed 16 Nov</span></span></a>
+<a href="GateRevenue.dc.html" aria-current="step" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 2px solid #A3431C; background: #FFF8F3"><span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #A3431C; color: #A3431C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; background: #FFF">2</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Revenue check</span><span style="display: block; font-size: 11px; color: #4E5A60">ಕಂದಾಯ ಪರಿಶೀಲನೆ · Current gate</span></span></a>
+<a href="GateScholar.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">3</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Scholar review</span><span style="display: block; font-size: 11px; color: #4E5A60">ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ · Not started</span></span></a>
+<a href="GateGovt.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">4</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Government action</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸರ್ಕಾರದ ಕ್ರಮ · Not started</span></span></a>
+<a href="GateCustody.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">5</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Custody assigned</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸುಪರ್ದಿ ನಿಯೋಜನೆ · Not started</span></span></a>
+<a href="GateLive.dc.html" style="flex: 1 1 120px; min-width: 0; min-height: 64px; padding: 10px 12px; border-radius: 12px; box-sizing: border-box; display: flex; gap: 10px; align-items: center; border: 1px dashed #CFC8BB; background: transparent"><span style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed #9AA3A7; color: #4E5A60; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">6</span><span style="min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px">Discovery live</span><span style="display: block; font-size: 11px; color: #4E5A60">ಸಾರ್ವಜನಿಕ ಅನ್ವೇಷಣೆ · Not started</span></span></a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="pane" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><h2>Parcel lookup</h2><span style="display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E6EEF8; color: #164C86">KGIS cadastral layer</span></div>
+<svg width="100%" viewBox="0 0 520 240" role="img" aria-label="Parcel map: the stone sits inside survey parcel XX, on the edge of the lake parcel" style="display: block; border-radius: 10px; background: #EDE8DD">
+<path d="M0 150 L120 120 L200 150 L260 240 L0 240 Z" fill="#E4DED0" stroke="#B9B2A5" stroke-width="1.5"></path>
+<path d="M120 120 L300 70 L380 120 L330 200 L200 150 Z" fill="#F4E7DD" stroke="#A3431C" stroke-width="2.5"></path>
+<path d="M300 70 L520 30 L520 160 L380 120 Z" fill="#C6DDE8" stroke="#7FA6BA" stroke-width="1.5"></path>
+<path d="M0 0 H300 L300 70 L120 120 L0 150 Z" fill="#E9E4D8" stroke="#B9B2A5" stroke-width="1.5"></path>
+<path d="M380 120 L520 160 L520 240 L260 240 L330 200 Z" fill="#E4DED0" stroke="#B9B2A5" stroke-width="1.5"></path>
+<text x="215" y="125" font-size="13" font-weight="700" fill="#7A2F12" font-family="Inter, sans-serif">Sy. No. [XX]</text>
+<text x="420" y="85" font-size="12" fill="#164C86" font-family="Inter, sans-serif">Agara Kere</text>
+<circle cx="312" cy="104" r="7" fill="#A3431C" stroke="#fff" stroke-width="3"></circle>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13px">
+<div><div style="color: #4E5A60">Village</div><div style="font-weight: 700">Agara</div></div>
+<div><div style="color: #4E5A60">Survey number</div><div style="font-weight: 700">Sy. No. [XX]</div></div>
+<div><div style="color: #4E5A60">Class on map</div><div style="font-weight: 700">Kere (tank) edge</div></div>
+</div>
+<div class="sub">If KGIS has no parcel here, Bhuvan is tried next, then the moderator types the survey number from the RTC.</div>
+</div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center"><h2>Form-R request to the Tahsildar</h2>
+<div style="display: flex; gap: 4px; background: #F1EEE7; border-radius: 10px; padding: 3px">
+<button onClick="{{ showWait }}" aria-pressed="{{ waiting }}" style="{{ waitBtn }}">Awaiting reply</button>
+<button onClick="{{ showReply }}" aria-pressed="{{ replied }}" style="{{ replyBtn }}">Reply received</button>
+</div></div>
+<sc-if value="{{ waiting }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sub">Sent 16 Nov to the Tahsildar, Bengaluru East, by SMS and official email. The link works for this case only and needs no login.</div>
+<div style="height: 8px; border-radius: 4px; background: #EAE6DD; overflow: hidden"><div style="width: 60%; height: 100%; background: #9A5300"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #4E5A60"><span>Opened 17 Nov · day 9 of 15</span><span>Due 1 Dec</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-g">Send a reminder</button><a class="btn btn-g" href="Officer.dc.html">See what the officer sees</a></div>
+<div class="sub">After day 15 the grievance bridge unlocks: BhuVazhi drafts an iPGRS complaint with this request attached.</div>
+</div>
+</sc-if>
+<sc-if value="{{ replied }}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px solid #DAD5CB; border-radius: 12px; overflow: hidden">
+<div style="padding: 10px 14px; background: #E3F1EC; color: #0F5A47; font-weight: 700; font-size: 14px">Answered 27 Nov 2026 by [Officer name], Tahsildar · through the secure link</div>
+<div style="padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 14px">
+<div><div style="font-size: 12px; color: #4E5A60">Land status</div><div style="font-weight: 700">Government land, tank bed (kere)</div></div>
+<div><div style="font-size: 12px; color: #4E5A60">Survey number</div><div style="font-weight: 700">Sy. No. [XX], Agara</div></div>
+<div><div style="font-size: 12px; color: #4E5A60">Religious institution on the parcel</div><div style="font-weight: 700">None recorded</div></div>
+<div><div style="font-size: 12px; color: #4E5A60">Attached</div><div style="font-weight: 700"><a href="#">RTC (pahani), 1 page</a></div></div>
+<div style="grid-column: 1 / -1"><div style="font-size: 12px; color: #4E5A60">Remarks</div><div>[Officer's remarks, as typed]</div></div>
+</div></div>
+</sc-if>
+</div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 12px">
+<h2>Revenue decision</h2>
+<div role="radiogroup" aria-label="Revenue decision" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+<button class="opt" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #16232A; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A3431C"></span></sc-if></span><span style="min-width: 0"><span style="display: block; font-weight: 700">{{ o.title }}</span><span class="sub" style="display: block; margin-top: 2px">{{ o.desc }}</span></span></button>
+</sc-for>
+</div>
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-p" onClick="{{ confirm }}">Confirm decision</button></div></sc-if>
+<sc-if value="{{ advanced }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px; border-radius: 12px; background: #E3F1EC; color: #0F5A47; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 600; line-height: 1.5">{{ toast }}</div><div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="btn btn-p" href="GateScholar.dc.html">Open scholar review</a><button class="btn btn-g" onClick="{{ undo }}">Undo</button></div></div></sc-if>
+<sc-if value="{{ closedOther }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F0D7B8; color: #5C3A00; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 600; line-height: 1.5">{{ toast }}</div><div><button class="btn btn-g" onClick="{{ undo }}">Undo</button></div></div></sc-if>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="pane" style="display: flex; flex-direction: column; gap: 6px; background: #16232A; color: #fff; border-color: #16232A"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F3C9AE">Waiting on</div><div style="font-weight: 700; font-size: 16px">You · moderator</div><div style="font-size: 13px; color: #C9D2D6; line-height: 1.5">The Tahsildar answered on 27 Nov, day 11 of 15. Accept the finding to move on.</div></div>
+<div class="pane" style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 8px; align-items: center; color: #8E1D17; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Exact location locked</div><div style="font: 600 14px ui-monospace, Menlo, monospace">12.9xxx° N, 77.6xxx° E</div><div class="sub">Staff and named officers see the exact point; every view is logged. The public tracker shows a 1 km area until custody is assigned.</div><a href="Sensitive.dc.html" style="font-size: 13px; font-weight: 600">How public masking looks</a></div>
+<div class="pane"><h3 style="margin-bottom: 6px">Case log</h3>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">16 Nov</span><span>Triage passed by [Moderator name].</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">16 Nov</span><span>KGIS lookup: Sy. No. [XX], Agara, kere edge.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">16 Nov</span><span>Form-R link sent to the Tahsildar, Bengaluru East.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">17 Nov</span><span>Link opened by the officer.</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">23 Nov</span><span>Reminder sent (day 7).</span></div>
+<div class="log"><span style="flex-shrink: 0; width: 52px; color: #4E5A60">27 Nov</span><span>Reply received with RTC attached.</span></div>
+<div class="sub" style="margin-top: 8px">Every action is stamped with who, when and from which link. The log is part of the dossier.</div></div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1600}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { pick: 0, done: false, view: "reply" }; }
+renderVals() {
+const s = this.state;
+const optOn = 'border: 2px solid #A3431C; background: #FFF8F3';
+const optOff = 'border: 1px solid #DAD5CB; background: #fff';
+const O = [{"title": "Accept the revenue finding", "desc": "Government tank land, no temple on the parcel. Sends the case to scholars.", "toast": "Revenue finding accepted. Two scholars in the epigraphy panel have been asked to review."}, {"title": "Ask the Tahsildar to clarify", "desc": "Re-opens the same link with your question. The 15-day clock restarts.", "toast": "Clarification sent through the same secure link."}, {"title": "No reply: use the grievance bridge", "desc": "Drafts an iPGRS complaint with the Form-R attached. You file it and record the acknowledgement number.", "toast": "Complaint drafted. File it on iPGRS and paste the acknowledgement number on the Government action gate."}];
+const v = {
+opts: O.map((o, i) => ({ title: o.title, desc: o.desc, on: s.pick === i, style: s.pick === i ? optOn : optOff, pick: () => this.setState({ pick: i, done: false }) })),
+notDone: !s.done, advanced: s.done && s.pick === 0, closedOther: s.done && s.pick !== 0,
+toast: s.done ? O[s.pick].toast : '',
+confirm: () => this.setState({ done: true }), undo: () => this.setState({ done: false })
+};
+
+const segOn = 'min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; font: 600 13px Inter, sans-serif; background: #fff; color: #16232A';
+const segOff = 'min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; font: 600 13px Inter, sans-serif; background: transparent; color: #4E5A60';
+v.waiting = s.view === 'wait'; v.replied = s.view === 'reply';
+v.waitBtn = v.waiting ? segOn : segOff; v.replyBtn = v.replied ? segOn : segOff;
+v.showWait = () => this.setState({ view: 'wait' }); v.showReply = () => this.setState({ view: 'reply' });
+
+return v;
+}
+}
+</script>
+</body>
+</html>

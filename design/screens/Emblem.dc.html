@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lingam progress emblem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3431C}a:hover{color:#7A2F12}
+
+</style>
+</helmet>
+<div style="width: {{ wpx }}; height: {{ hpx }}; position: relative; font-family: Inter, sans-serif">
+<svg width="100%" height="100%" viewBox="0 0 120 140" role="img" aria-label="{{ label }}">
+<circle cx="60" cy="74" r="62" fill="{{ halo }}"></circle>
+<path d="M40 42 V30 A20 20 0 0 1 80 30 V42 Z" fill="{{ f5 }}" stroke="{{ s5 }}" stroke-width="2.5" stroke-dasharray="{{ d5 }}" stroke-linejoin="round"></path>
+<rect x="40" y="46" width="40" height="30" rx="2" fill="{{ f4 }}" stroke="{{ s4 }}" stroke-width="2.5" stroke-dasharray="{{ d4 }}"></rect>
+<path d="M31 80 H89 a7 7 0 0 1 4 1.3 L114 86 V93 H31 a7 7 0 0 1 0 -13 Z" fill="{{ f3 }}" stroke="{{ s3 }}" stroke-width="2.5" stroke-dasharray="{{ d3 }}" stroke-linejoin="round"></path>
+<rect x="16" y="98" width="88" height="16" rx="8" fill="{{ f2 }}" stroke="{{ s2 }}" stroke-width="2.5" stroke-dasharray="{{ d2 }}"></rect>
+<rect x="8" y="118" width="104" height="16" rx="3" fill="{{ f1 }}" stroke="{{ s1 }}" stroke-width="2.5" stroke-dasharray="{{ d1 }}"></rect>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"done": {"editor": "int", "default": 3, "min": 0, "max": 5}, "live": {"editor": "boolean", "default": false}, "size": {"editor": "int", "default": 160, "min": 24, "max": 400}, "$preview": {"width": 160, "height": 187}}'>
+class Component extends DCLogic {
+renderVals() {
+const done = Math.max(0, Math.min(5, this.props.done ?? 3));
+const live = !!(this.props.live ?? false) && done === 5;
+const size = this.props.size ?? 160;
+const v = { wpx: size + 'px', hpx: Math.round(size * 140 / 120) + 'px', halo: live ? '#F8DCCB' : 'none' };
+for (let i = 1; i <= 5; i++) {
+  if (i <= done) { v['f' + i] = '#A3431C'; v['s' + i] = '#A3431C'; v['d' + i] = 'none'; }
+  else if (i === done + 1) { v['f' + i] = '#F6DCCD'; v['s' + i] = '#A3431C'; v['d' + i] = '4 3'; }
+  else { v['f' + i] = '#FFFFFF'; v['s' + i] = '#B9B2A5'; v['d' + i] = '4 3'; }
+}
+v.label = live ? 'Emblem complete: all five pieces in place, site is live' : done + ' of 5 emblem pieces in place';
+return v;
+}
+}
+</script>
+</body>
+</html>

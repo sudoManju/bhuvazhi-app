@@ -1,0 +1,46 @@
+BhuVazhi app
+Copyright (c) 2026 Manju (https://github.com/sudoManju) and BhuVazhi contributors
+
+This product is a prototype. It contains UX design and documentation only.
+See DISCLAIMER.md: provided "AS IS", without warranty of any kind. Not
+affiliated with or endorsed by ASI, DAMH, Muzrai, KSTDC or any government body.
+
+LICENSING
+---------
+Design files, documentation and images in this repository are licensed under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0). See LICENSE.
+Required attribution: "BhuVazhi by Manju (github.com/sudoManju), CC BY 4.0",
+with a link to https://github.com/sudoManju/bhuvazhi-app and a note of any changes.
+
+Source code added to this repository in future is licensed under the Apache
+License, Version 2.0. See LICENSES/Apache-2.0.txt.
+
+The name "BhuVazhi" and the Lingam progress emblem are not licensed under
+either licence for use as a trademark, name or logo of another product.
+
+THIRD-PARTY MATERIAL
+--------------------
+This repository does not include or redistribute third-party datasets, map
+tiles, photographs or font files. The design refers to the following, which
+remain the property of their owners and are licensed under their own terms:
+
+- Fonts referenced by the mockups and loaded from Google Fonts at view time:
+  Inter, Space Grotesk and Noto Sans Kannada, under the SIL Open Font License 1.1.
+- OpenStreetMap data: (c) OpenStreetMap contributors, Open Database License (ODbL) 1.0.
+- Wikidata: structured data under CC0 1.0.
+- Wikimedia Commons: each file under its own licence (often CC BY-SA); credit
+  is shown per file.
+- OpenHistoricalMap: data under CC0 1.0.
+- Government of India and Government of Karnataka data (ASI, DAMH, NMMA,
+  Bhuvan/NRSC, KGIS, LGD, data.gov.in and others): used, if at all, only under
+  each publisher's published terms, such as the Government Open Data
+  License - India, with attribution to the publisher.
+- Epigraphia Carnatica, Mythic Society and other scholarly sources: cited by
+  reference only. No scanned text or images are reproduced.
+
+The design boards in design/screens/ are source files for a design canvas tool.
+The canvas viewer runtime they load (support.js) is not part of this repository
+and is not licensed by it.
+
+All case numbers, people, dates and records shown in the design are fictional
+samples.
