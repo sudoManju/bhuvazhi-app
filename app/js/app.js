@@ -43,7 +43,9 @@ function publicHeader(active) {
   <button class="icon-btn menu-btn" type="button" data-act="toggleMenu" aria-label="${esc(t('menu'))}" aria-expanded="false">${icon('menu')}</button>
   <nav class="topnav" aria-label="Main">
     ${link('/explore', 'navExplore', 'explore')}${link('/report', 'navReport', 'report')}${link('/track', 'navTrack', 'track')}${link('/m', 'navApp', 'app')}${link('/about', 'navAbout', 'about')}
+    <span class="nav-extra">${link('/help', 'help', 'help')}${s.signedIn ? link('/console', 'navConsole', 'console') : link('/signin', 'navStaff', 'signin')}</span>
   </nav>
+  <div class="nav-scrim" data-act="toggleMenu" aria-hidden="true"></div>
   <div class="top-right">
     <button type="button" class="btn btn-g btn-sm lang-btn" data-act="lang" lang="${s.lang === 'en' ? 'kn' : 'en'}">${esc(t('langBtn'))}</button>
     ${s.signedIn ? `<a class="btn btn-d btn-sm" href="#/console">${esc(t('navConsole'))}</a>` : `<a class="btn btn-d btn-sm" href="#/signin">${esc(t('navStaff'))}</a>`}
@@ -89,7 +91,11 @@ window.__bv = { rerender, render };
 
 const globalActions = {
   lang() { store.s.lang = store.s.lang === 'en' ? 'kn' : 'en'; store.save(); rerender(); },
-  toggleMenu(el) { const open = document.body.classList.toggle('menu-open'); el.setAttribute('aria-expanded', open); },
+  toggleMenu() {
+    const open = document.body.classList.toggle('menu-open');
+    const b = document.querySelector('.menu-btn'); if (b) b.setAttribute('aria-expanded', open);
+    if (open) document.querySelector('.topnav a')?.focus(); else b?.focus();
+  },
   reset() { store.reset(); toast('Demo data reset.'); go('#/tour'); },
   skip() { const m = document.getElementById('main'); if (m) m.focus(); },
   back() { history.length > 1 ? history.back() : go('#/'); },
@@ -111,6 +117,7 @@ root.addEventListener('change', (e) => dispatch('change', e));
 root.addEventListener('input', (e) => dispatch('input', e));
 root.addEventListener('submit', (e) => { e.preventDefault(); dispatch('submit', e); });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { globalActions.toggleMenu(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-act][role="button"]')) { e.preventDefault(); e.target.click(); }
 });
 

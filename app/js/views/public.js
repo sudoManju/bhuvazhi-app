@@ -324,7 +324,7 @@ export function track(id) {
   const summary = c.status === 'closed' ? c.closedReason : live ? 'Protected, cared for and now on the public map. All six gates are passed.' : `Now at gate ${c.gate} of 6: ${GATES[c.gate - 1].en.toLowerCase()}. ${done} of 6 gates passed.`;
   return {
     active: 'track', title: c.id,
-    html: `<div class="page">${search}
+    html: `<div class="page"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">${esc(t('home'))}</a> › <a href="#/track">${esc(t('navTrack'))}</a> › <span aria-current="page" class="mono">${esc(c.id)}</span></nav>${search}
   <div class="track-grid">
     <section class="pane track-head">
       <div class="progress-big">${caseProgress(c, 120)}</div>
